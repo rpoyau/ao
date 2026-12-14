@@ -1,0 +1,3 @@
+substrate pure
+rule read() -> num:
+    yield 92.146

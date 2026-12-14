@@ -1,0 +1,7 @@
+substrate pure
+scope Wave over (0, 8]:
+    boundaries A <-> B
+    at A:
+        1 => observe seen
+    at B:
+        2 => observe other

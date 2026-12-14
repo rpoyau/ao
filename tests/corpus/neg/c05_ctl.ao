@@ -1,0 +1,4 @@
+substrate host
+scope Wave over (0, 8]:
+    at A:
+        ctl /input set (fd = 1)

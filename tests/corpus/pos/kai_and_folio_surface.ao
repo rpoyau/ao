@@ -1,0 +1,38 @@
+"""Fold the retained Kai rows into a bounded passive head."""
+substrate surface
+rule head_fold(pins: soliton<trit>, frontier: soliton<trit>) -> soliton<trit>:
+    yield (pins | 0_H | frontier)
+view Kai over Journal at SELF ⊢ e1 over (0, 16]:
+    tap /between/pins as soliton<trit>
+    tap /between/frontier as soliton<trit>
+    at Read:
+        tap /between/pins => observe pins
+        tap /between/frontier => observe frontier
+        head_fold(pins, frontier) => observe head
+        64 * #head => observe head_bytes
+        surface trace of head
+    audit:
+        head_bytes <= 1024
+binding Rows over Kai:
+    read entries from Kai.head as soliton<trit>
+    read size from Kai.head_bytes as num
+    require size <= 1024
+layout Base:
+    paper "iso-b5"
+layout Leaf from Base:
+    margin 16
+edition Boot:
+    title "Kai retained head"
+    use_layout Leaf
+    navigation local
+    section "Boot state":
+        anchor "anchor"
+        table "Retained entries" over Rows:
+            caption "Only rows admitted by the head fold"
+            columns "Key", "Value"
+            project Rows.entries stride 2: "{0}", "{1}"
+        reference "#anchor" "Boot state"
+    quarantine Q_ext:
+        note "Archived rows require an explicit history request."
+    citations "Retained evidence": "#anchor"
+    receipt graph

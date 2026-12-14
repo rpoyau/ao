@@ -1,0 +1,58 @@
+# Verify measured coordinates and bounds before accepting a frozen floor.
+use aod::sys:
+    cli_args, read_file, write_stdout
+use dec::stdlib::json:
+    JsonDoc, loads_zero_float, jobj_req, jreq_int, jreq_arr, jreq_str
+
+dec metric(doc: JsonDoc, obj: num, key: [num]) -> num:
+    jreq_int(doc,jobj_req(doc,obj,key))
+
+dec rows(doc: JsonDoc, obj: num, key: [num]) -> [num]:
+    jreq_arr(doc,jobj_req(doc,obj,key))
+
+dec tier(doc: JsonDoc, records: [num], i: num) -> num:
+    let r = records[i]
+    let sizes = [150,156,200]
+    let units = ["ns","tsc_ticks"]
+    assert metric(doc,r,"kernel_B") == sizes[i//2]
+    assert jreq_str(doc,jobj_req(doc,r,"unit")) == units[i%2]
+    let h = jreq_str(doc,jobj_req(doc,r,"kernel_sha256"))
+    assert len(h) == 64 and h == jreq_str(doc,jobj_req(doc,records[i-i%2],"kernel_sha256"))
+    let med = metric(doc,r,"p50")
+    let tail = metric(doc,r,"p99")
+    assert med > 0 and med <= tail and tail <= metric(doc,r,"max")
+    assert metric(doc,r,"p99_minus_p50") == tail-med
+    select(i == 5,1,tier(doc,records,i+1))
+
+dec profile(doc: JsonDoc, p: num, size: num) -> num:
+    assert metric(doc,p,"soft_stack_KiB") == size and metric(doc,p,"hard_stack_KiB") == size
+    let compiler = jobj_req(doc,p,"compiler")
+    assert metric(doc,compiler,"VmHWM_KiB") > 0 and metric(doc,compiler,"samples") > 0
+    assert metric(doc,compiler,"sequential_munmap") == 6
+    assert len(rows(doc,compiler,"reclaimed_bytes")) == 6
+    let arena = jobj_req(doc,p,"dimer")
+    assert metric(doc,arena,"scratch_peak_B") == 16 and metric(doc,arena,"retained_peak_B_per_owner") == 8192
+    let tree = jobj_req(doc,p,"pyramid")
+    assert metric(doc,tree,"centers") == 128 and metric(doc,tree,"contacts") == 127
+    assert metric(doc,tree,"comparisons") > 0 and metric(doc,tree,"comparisons") <= 9812
+    let m = jobj_req(doc,p,"markov")
+    assert metric(doc,m,"states") == 64 and metric(doc,m,"blocks") == 8
+    assert metric(doc,m,"edge_visits") > 0 and metric(doc,m,"edge_visits") <= 216
+    assert metric(doc,m,"block_tests") > 0 and metric(doc,m,"block_tests") <= 512
+    assert jreq_str(doc,jobj_req(doc,m,"TV")) == "37/288"
+    let records = rows(doc,p,"rx")
+    assert len(records) == 6
+    tier(doc,records,0)
+
+dec main() -> ():
+    let args = cli_args()
+    let doc = loads_zero_float(read_file(args[1]))
+    let p = rows(doc,doc.root,"profiles")
+    assert len(p) == 2 and profile(doc,p[0],8192) and profile(doc,p[1],2048)
+    let w = jobj_req(doc,doc.root,"window_reference")
+    let sensor = jobj_req(doc,w,"RC-027")
+    assert jreq_int(doc,rows(doc,sensor,"signature")[2]) == 31
+    assert metric(doc,sensor,"microslots") == 50 and metric(doc,sensor,"bips") == 0
+    assert len(rows(doc,jobj_req(doc,w,"RC-038"),"signatures")) == 10
+    assert metric(doc,jobj_req(doc,w,"Two-Monon"),"seat_cut") == 37
+    assert write_stdout("baseline profiles=2 tiers=3 clocks=2 PASS\n") > 0

@@ -1,0 +1,4 @@
+substrate surface
+import "aod::sys"
+rule id(x: num) -> num:
+    yield x

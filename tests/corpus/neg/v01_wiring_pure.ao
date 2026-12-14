@@ -1,0 +1,3 @@
+substrate pure
+wiring Shell:
+    mount fd_stream at /in as soliton<trit>

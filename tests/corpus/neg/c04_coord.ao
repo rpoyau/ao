@@ -1,0 +1,4 @@
+substrate pure
+scope Wave at coord 0 over (0, 8]:
+    at A:
+        1 => observe seen

@@ -1,0 +1,6 @@
+substrate pure
+scope Wave over (0, 8]:
+    input x as soliton<trit>
+    at Cut:
+        shed x at 4 => observe (seated, excess)
+        excess => next y

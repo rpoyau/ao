@@ -1,0 +1,4 @@
+substrate pure
+rule test(x: num) -> num:
+    loop x:
+        yield x

@@ -1,0 +1,3 @@
+substrate pure
+rule test(x: num) -> num:
+    yield select(x == 0, 1, 2)

@@ -1,0 +1,51 @@
+"""DN02 probes a .t3b relation without removing the stored witness."""
+substrate pure
+type Shedding:
+    | Kept
+    | Shedded
+type Coupling:
+    | Free
+    | Coupled
+type Mode:
+    | Coasting
+    | Sensor
+    | Standing
+    | Propagating
+    | Clipped
+type Flow:
+    | Beat(Shedding, Coupling, Mode)
+rule coupling(n: num) -> Coupling:
+    resonate n:
+        | 0 => Free
+        | recurrent => Coupled
+rule classify(x: soliton<trit>, shed_count: num) -> Flow:
+    let active = x.n_plus + x.n_minus
+    resonate shed_count:
+        | 0 =>
+            resonate active:
+                | 0 =>
+                    resonate x.n_open:
+                        | 0 => Beat(Kept, Free, Coasting)
+                        | flash => Beat(Shedded, Free, Sensor)
+                | occupied =>
+                    resonate x.n_plus - x.n_minus:
+                        | 0 => Beat(Kept, Coupled, Standing)
+                        | current => Beat(Kept, Coupled, Propagating)
+        | clipped => Beat(Shedded, coupling(x.lineages), Clipped)
+field DN02 at SELF ⊢ e1 over (0, 64]:
+    store R_k of soliton<trit> cap 1024
+    input s as soliton<trit>
+    input x as soliton<trit>
+    cadence on beat of x
+    num C_close = 96
+    at Probe:
+        R_k \ s => observe without_s
+        #R_k - #without_s => observe changed
+        shed x at C_close => observe (seated, excess)
+        classify(x, excess.n_open) => observe flow_state
+        (seated.n_plus - seated.n_minus) / 64 => observe current
+    audit:
+        #R_k <= 1024
+        x.n_plus == x.n_minus or x.lineages >= 1 or excess.n_open > 0
+        x.n_open == 0 or x.lineages == 0
+        changed >= 0

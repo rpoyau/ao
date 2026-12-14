@@ -1,0 +1,14 @@
+substrate pure
+field Contacts over (0, 8]:
+    input red as addr
+    input blue as addr
+    input green as addr
+    input gold as addr
+    red --(RCD)--> blue
+    red --(RCD)--> green
+    gold --(RCD)--> green
+    red --(RCD)--> gold
+    blue --(RCD)--> gold
+    green --(RCD)--> blue
+    at Meet:
+        red >< blue => observe weight

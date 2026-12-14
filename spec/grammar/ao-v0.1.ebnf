@@ -1,0 +1,222 @@
+(* spec/grammar/ao-v0.1.ebnf — Unified Unambiguous a|Ω (.ao) v0.1 Grammar *)
+(* Entry point: module. 126 reachable rules, unique derivation == 1.      *)
+module          = [ doc ], substrate_decl, { import_decl }, top_decl, { top_decl } ;
+doc             = docstring, eol ;
+substrate_decl  = "substrate", ( "pure" | "host" | "surface" ), eol ;
+import_decl     = "import", string, [ "as", id ], eol ;
+top_decl        = map_decl | type_decl | record_decl | rule_decl
+                | scope_decl | view_decl | layout_decl | binding_decl
+                | figure_decl | wiring_decl | edition_decl ;
+map_decl        = "map", path, "from", id, "to", id, "as", type_expr, eol ;
+(* 1. Five Orthogonal Primitives, Static open<T> (E20), ADTs, Records & Rules *)
+type_expr       = ( "soliton" | "open" ), "<", type_expr, ">"
+                | "store", "<", type_expr, ",", uint, ">"
+                | id ;
+type_decl       = "type", id, ":", eol,
+                  indent, [ doc ], variant_decl, { variant_decl }, dedent ;
+variant_decl    = "|", id, [ "(", type_list, ")" ], eol ;
+type_list       = type_expr, { ",", type_expr } ;
+record_decl     = "record", id, ":", eol,
+                  indent, [ doc ], field_sig, { field_sig }, dedent ;
+field_sig       = id, ":", type_expr, eol ;
+rule_decl       = "rule", id, "(", [ param_list ], ")", ( "->" | "→" ), type_expr, ":", eol,
+                  indent, [ doc ], rule_body, dedent ;
+param_list      = param_item, { ",", param_item } ;
+param_item      = id, ":", type_expr ;
+rule_body       = { let_stmt }, ( "yield", expr, eol
+                                | "resonate", expr, ":", eol, indent, res_arm, { res_arm }, dedent ) ;
+let_stmt        = "let", id, "=", expr, eol ;
+res_arm         = "|", res_pat, ( "=>" | "⇒" ), ( expr, eol | eol, indent, rule_body, dedent ) ;
+res_pat         = "0_D" | "0_H" | string | trit_lit | uint
+                | "(", id, "|", ( "0_H" | id ), "|", id, ")"
+                | id, ( "⊢" | "|-" ), id
+                | id, [ "(", id_list, ")" ] ;
+(* 2. Multi-Frame Self-Pruning Wave Scope at Relational Fractal-Tesseract `addr` *)
+scope_decl      = ( "scope" | "field" ), id, [ "at", addr_spine ], "over", window, ":", eol,
+                  indent, [ doc ],
+                  { scope_hdr },
+                  stage_or_lift, { stage_or_lift | blocked_blk },
+                  [ audit_blk ], [ quarantine_blk ],
+                  dedent ;
+addr_spine      = ( id | uint | trit_lit ), { ( "⊢" | "|-" ), ( id | uint | trit_lit ) } ;
+window          = "(", uint, ",", ( uint | "open" ), "]" ;
+scope_hdr       = enclose_decl | cadence_decl | port_decl | input_decl
+                | const_decl | carrier_decl | store_decl
+                | rcd_edge_decl | link_edge_decl | ring_decl | boundaries_decl ;
+enclose_decl    = "enclose", enclose_item, { ",", enclose_item }, eol ;
+enclose_item    = id, "as", id ;
+cadence_decl    = "cadence", "on", ( "cut" | "crossing" | "closure" | "beat" ), "of", id_list, eol ;
+port_decl       = ( "in" | "out" | "tap" ), path, "as", type_expr, eol ;
+input_decl      = "input", id, "as", type_expr, eol ;
+const_decl      = ( "num" | "literal" | "group" ), id, "=", expr, eol
+                | "nuclide", id, "=", nuclide_lit, eol ;
+carrier_decl    = "carrier", id, "as", type_expr, "=", expr, eol ;
+store_decl      = "store", id, "of", type_expr, "cap", uint, eol ;
+rcd_edge_decl   = id, "--(RCD)-->", id, eol ;
+link_edge_decl  = id, "-->", id, eol ;
+ring_decl       = "ring", id, "<~(", expr, ")~>", "(", id, ",", id, { ",", id }, ")", eol ;
+boundaries_decl = ( "boundaries" | "flow" ), id, order_op, id, { order_op, id }, eol ;
+order_op        = "→" | "->" ;
+stage_or_lift   = stage_blk | lift_blk ;
+stage_blk       = "at", id, ":", eol,
+                  indent, [ doc ], stmt, { stmt }, dedent ;
+lift_blk        = "lift", id, "from", id, "to", id, "radix", ( "4" | "8" ), ":", eol,
+                  indent, [ doc ], stmt, { stmt }, [ expose_top_stmt ], dedent ;
+blocked_blk     = "on", "block", id, ":", eol,
+                  indent, [ doc ], offer_stmt, { offer_stmt }, dedent ;
+stmt            = send_stmt | recv_stmt | unspool_stmt | shed_stmt
+                | commit_stmt | offer_stmt | refuse_stmt ;
+send_stmt       = "respool", expr, effect_op, ( "next" | "observe" ), path, eol ;
+recv_stmt       = "unspool", path, effect_op, ( "next" | "observe" ), bind_target, eol ;
+unspool_stmt    = "unspool", expr, "into", "(", id, "|", ( "0_H" | id ), "|", id, ")", effect_op, "next", id, eol ;
+shed_stmt       = "shed", expr, "at", expr, effect_op, ( "next" | "observe" ), bind_target, eol ;
+commit_stmt     = expr, effect_op, live_or_obs, bind_target, eol ;
+offer_stmt      = expr, effect_op, "offer", id, eol ;
+refuse_stmt     = predicate, ( "⊣" | "-|" ), id, eol ;
+expose_top_stmt = "expose_top", "when", predicate, eol ;
+effect_op       = "⇒" | "=>" ;
+live_or_obs     = "next" | "closure" | "beat" | "observe" ;
+bind_target     = id | "(", id, ",", id, ")" ;
+audit_blk       = ( "audit" | "verify" ), ":", eol,
+                  indent, [ doc ], predicate, eol, { predicate, eol }, dedent ;
+quarantine_blk  = "quarantine", id, ":", eol,
+                  indent, [ doc ], qext_stmt, { qext_stmt }, dedent ;
+qext_stmt       = obs_bind_stmt
+                | id, ( "⊣" | "-|" ), id, "until", predicate, eol
+                | "note", string, eol ;
+(* 3. Passive Surface & Full Folio Declarations (`substrate surface`: V04 = 304) *)
+view_decl       = "view", id, "over", id, [ "at", addr_spine ], "over", window, ":", eol,
+                  indent, [ doc ],
+                  { enclose_decl | cadence_decl | tap_port_decl | boundaries_decl },
+                  view_stage, { view_stage },
+                  [ audit_blk ], [ quarantine_blk ],
+                  dedent ;
+tap_port_decl   = "tap", path, "as", type_expr, eol ;
+view_stage      = "at", id, ":", eol,
+                  indent, [ doc ], view_stmt, { view_stmt }, dedent ;
+view_stmt       = tap_recv_stmt | obs_bind_stmt | surface_stmt ;
+tap_recv_stmt   = "tap", path, effect_op, "observe", bind_target, eol ;
+obs_bind_stmt   = expr, effect_op, "observe", id, eol ;
+surface_stmt    = "surface", surface_kind, "of", qual_id_list, [ flag_clause ], eol
+                | "surface", "gates", "of", "audit", eol ;
+surface_kind    = "topology" | "crossings" | "closures" | "waves" | "ledger" | "trace" ;
+flag_clause     = "flag", "when", predicate ;
+layout_decl     = "layout", id, [ "from", id ], ":", eol,
+                  indent, [ doc ], prop_row, { prop_row }, dedent ;
+binding_decl    = "binding", id, "over", id, ":", eol,
+                  indent, [ doc ], bind_row, { bind_row }, dedent ;
+bind_row        = "read", id, "from", qual_id, "as", type_expr, eol
+                | "require", predicate, eol ;
+figure_decl     = "figure", id, [ "over", id ], ":", eol,
+                  indent, [ doc ], prop_row, { prop_row }, dedent ;
+prop_row        = id, expr, { ",", expr }, eol ;
+edition_decl    = "edition", id, ":", eol,
+                  indent, [ doc ], edition_stmt, { edition_stmt }, dedent ;
+edition_stmt    = "title", string, eol
+                | "use_layout", id, eol
+                | "owners", string, eol
+                | "navigation", ( "local" | string ), eol
+                | "include", id_list, eol
+                | "embed", qual_id, eol
+                | "audit_all", id_list, eol
+                | "anchor", string, eol
+                | "text", string, eol
+                | "relation", string, string, eol
+                | "equation", string, string, eol
+                | "report", qual_id, uint, string, eol
+                | "reference", string, string, eol
+                | "citations", string, ":", string_list, eol
+                | "receipt", "graph", eol
+                | heading_blk
+                | table_blk
+                | chart_blk
+                | use_fig_stmt
+                | quarantine_blk ;
+heading_blk     = ( "part" | "section" | "subsection" | "paragraph" ), string, ":", eol,
+                  indent, [ doc ], edition_stmt, { edition_stmt }, dedent ;
+table_blk       = "table", string, [ "over", id ], ":", eol,
+                  indent, [ doc ], table_stmt, { table_stmt }, dedent ;
+table_stmt      = "caption", string, eol
+                | "columns", string_list, eol
+                | "widths", expr_list, eol
+                | "anchor", string, eol
+                | "map_labels", id, ":", string_list, eol
+                | "project", qual_id, "stride", uint, ":", string_list, eol ;
+chart_blk       = ( "ledger" | "rings" | "timeline" ), id, ":", eol,
+                  indent, [ doc ], chart_stmt, { chart_stmt }, dedent ;
+chart_stmt      = "anchor", string, eol
+                | "describe", string, eol
+                | "caption", string, eol
+                | "keys", string_list, eol
+                | "columns", string_list, eol
+                | "map_labels", id, ":", string_list, eol
+                | "project", qual_id, "stride", uint, ":", string_list, eol ;
+use_fig_stmt    = "show_figure", string, "use", id,
+                  ( ":", eol, indent, prop_row, { prop_row }, dedent | eol ) ;
+string_list     = string, { ",", string } ;
+(* 4. Host Supervisor & Mounted Plan 9 /ctl Wiring (`substrate host`, 0 aod::sys) *)
+wiring_decl     = "wiring", id, ":", eol,
+                  indent, [ doc ], wiring_stmt, { wiring_stmt }, dedent ;
+wiring_stmt     = "mount", endpoint, "at", path, "as", type_expr, eol
+                | "connect", id, path, "to", id, path, "as", type_expr, eol
+                | "ctl", path, "set", "(", opt_list, ")", eol
+                | "deploy", id, "to", endpoint, eol ;
+endpoint        = id, [ "(", [ opt_list ], ")" ] ;
+opt_list        = opt_item, { ",", opt_item } ;
+opt_item        = id, "=", expr ;
+(* 5. Stratified Unambiguous Predicates (Disjoint from value `expr`) *)
+predicate       = disj_pred ;
+disj_pred       = conj_pred, { ( "∨" | "or" ), conj_pred } ;
+conj_pred       = not_pred, { ( "∧" | "and" ), not_pred } ;
+not_pred        = ( "¬" | "not" ), not_pred
+                | "(", predicate, ")"
+                | qual_id, ( "==" | "!=" ), nuclide_lit
+                | expr, cmp_op, expr ;
+cmp_op          = "==" | "!=" | "<=" | ">=" | "<" | ">" | "≡" | "===_dig" ;
+(* 6. Stratified Value Expressions (Relational `⊢`, Six Cell Projectors, 0 Arrays/Floats) *)
+expr            = worldtube_expr ;
+worldtube_expr  = contact_expr, [ "@>", contact_expr ] ;
+contact_expr    = topo_expr, [ ( "⋈" | "><" ), topo_expr ] ;
+topo_expr       = add_expr, { topo_op, add_expr } ;
+topo_op         = "↦" | "|->" | "↔" | "<->" | "⇝" | "~>" | "@" | "↠" | "->>" ;
+add_expr        = mul_expr, { add_op, mul_expr } ;
+add_op          = "+" | ".+" | "-" | ".-"
+                | "⊕" | "@+" | "∖" | "\\"
+                | "⊖₃" | "@-3" | "⊖_tv" | "@-tv" ;
+mul_expr        = cluster_expr, { mul_op, cluster_expr } ;
+mul_op          = "*" | ".*" | "/" | "./" | "÷" | "div" | "%" | "⋅" | "dot" ;
+cluster_expr    = bath_expr, { ( "∥" | "||" ), bath_expr } ;
+bath_expr       = link_expr, { "~", link_expr } ;
+link_expr       = cut_expr, { ( "—" | "--" | "===" ), cut_expr } ;
+cut_expr        = fuse_expr, { "|", fuse_expr } ;
+fuse_expr       = addr_expr, { "++", addr_expr } ;
+addr_expr       = group_expr, { ( "⊢" | "|-" ), group_expr } ;
+group_expr      = range_expr, { ( ";" | "∶" | ":" ), range_expr }, [ "yro" | ":ring" ] ;
+range_expr      = unary_expr, [ "..", unary_expr ] ;
+unary_expr      = prefix_op, unary_expr | pow_expr ;
+prefix_op       = "∂" | "@d" | "∑" | "sum" | "#" | "-" ;
+pow_expr        = postfix_expr, [ "^", unary_expr ] ;
+postfix_expr    = primary_expr, { postfix_op } ;
+postfix_op      = ".", id | "↑" | "^kick" | "↓" | "vkick" ;
+primary_expr    = uint | trit_lit | string
+                | "0_D" | "0_H" | "0_sym" | "α" | "Ω"
+                | "↺" | "flip0H" | "⊙" | "pass0"
+                | branch_triple
+                | id, "(", [ expr_list ], ")"
+                | "(", expr, ")"
+                | id ;
+expr_list       = expr, { ",", expr } ;
+branch_triple   = ( "⟨" | "<|" ), expr, ",", expr, ",", expr, ( "⟩" | "|>" ) ;
+id_list         = id, { ",", id } ;
+qual_id         = id, { ".", id } ;
+qual_id_list    = qual_id, { ",", qual_id } ;
+id              = ? ID ? ;         (* [A-Za-z_][A-Za-z0-9_]* ; keywords contextual *)
+path            = ? PATH ? ;       (* cleanname (/seg)+ ; //, ./, ../ trap C02=202 *)
+uint            = ? UINT ? ;       (* 0 | [1-9][0-9]* ; floats/sci/0o... trap C01=201 *)
+trit_lit        = ? TRIT ? ;       (* 0t[+0-]+ balanced ternary literal *)
+nuclide_lit     = ? NUCLIDE ? ;    (* Z.N allowed ONLY in nuclide decl & ==/!= predicate *)
+string          = ? STRING ? ;     (* single-line UTF-8 JSON scalar -> immutable ro_lit soliton *)
+docstring       = ? DOCSTRING ? ;  (* """ ... """ passive AST block; # space / // trap C06=206 *)
+eol             = ? EOL ? ;
+indent          = ? INDENT ? ;
+dedent          = ? DEDENT ? ;

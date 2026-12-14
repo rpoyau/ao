@@ -1,0 +1,3 @@
+substrate host
+wiring Reader:
+    mount fd_stream at /a/../b as soliton<trit>

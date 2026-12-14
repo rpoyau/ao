@@ -1,0 +1,4 @@
+substrate host
+import "aod::sys"
+rule id(x: num) -> num:
+    yield x

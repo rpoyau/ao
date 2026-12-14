@@ -1,0 +1,4 @@
+substrate pure
+rule copy(x: num) -> num:
+    var y = x
+    yield y

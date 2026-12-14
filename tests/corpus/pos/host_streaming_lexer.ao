@@ -1,0 +1,18 @@
+"""Each input frame carries one lexical candidate."""
+substrate host
+wiring Streams:
+    mount fd_stream(fd = 0) at /between/source as soliton<trit>
+    mount fd_stream(fd = 1) at /between/tokens as soliton<trit>
+rule token(word: soliton<trit>) -> soliton<trit>:
+    resonate word:
+        | "substrate" => "SUBSTRATE"
+        | "respool" => "RESPOOL"
+        | "=>" => "COMMIT"
+        | "|-" => "ADDR"
+        | other => "NAME"
+scope Lexer at SELF |- e1 over (0, open]:
+    in /between/source as soliton<trit>
+    out /between/tokens as soliton<trit>
+    at Scan:
+        unspool /between/source => next word
+        respool token(word) => next /between/tokens

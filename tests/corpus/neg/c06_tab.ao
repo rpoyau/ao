@@ -1,0 +1,3 @@
+substrate pure
+rule id(x: num) -> num:
+	yield x

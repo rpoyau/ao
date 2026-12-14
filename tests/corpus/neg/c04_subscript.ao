@@ -1,0 +1,3 @@
+substrate pure
+rule first(xs: soliton<trit>) -> soliton<trit>:
+    yield xs[0]
