@@ -1,0 +1,11 @@
+# Sample journal used when AO_BINDINGS is unset.
+# Either a scalar or the five columns plus minus open lineages cells.
+window 29 29 0 1 58
+H 10 9 31 0 50
+origin 1
+left_b 2 0 0 1 2
+right_b 0 2 0 1 2
+s 1 0 0 0 1
+/between/pins 1 1 0 1 2
+/between/frontier 1 1 0 1 2
+/between/passes 1 1 0 1 2

@@ -1,21 +1,122 @@
 #!/bin/sh
-# Run against two isolated git archives with _build/bin/dec and _build/bin/ciq.
-# Usage: sh tools/baseline.sh DEC_ROOT CIQ_ROOT > fresh.json
-# stdout is published only after both profiles agree on all semantic controls.
+# Run from any directory on Linux x86-64. No dec or ciq is needed in A1 mode.
+#   tools/baseline.sh [--repeat COUNT]    fresh AO1ARENA dual-stack capture(s)
+#   tools/baseline.sh DEC_ROOT CIQ_ROOT   optional isolated historical capture
+# BASELINE_EVIDENCE selects a new directory for raw ledgers, diagnostics and peaks.
 set -eu
 export LC_ALL=C
 ulimit -c 0
 umask 077
-tool=$(CDPATH= cd "$(dirname "$0")" && pwd)
-d=$(CDPATH= cd "${1:?dec archive}" && pwd)
-q=$(CDPATH= cd "${2:?ciq archive}" && pwd)
-dec=$d/_build/bin/dec
-ciq=$q/_build/bin/ciq
-r2=$d/vendor/r2-candidate
+tool=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
+root=$(dirname "$tool")
 work=$(mktemp -d "${TMPDIR:-/tmp}/ao-baseline.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 digest() { sha256sum < "$1" | cut -d' ' -f1; }
+measure=$work/measure
+rustc --edition=2021 -O "$root/bootstrap/src/bin/measure.rs" -o "$measure"
+evidence=${BASELINE_EVIDENCE:-$work/raw}
+mkdir "$evidence"
+evidence=$(CDPATH= cd "$evidence" && pwd -P)
+
+# The signed tuples are a complete set, not just a length constraint.
+floor=$root/baselines/dec-ciq-baseline.json
+floor_sha=$(digest "$floor")
+test "$floor_sha" = 4b12a003dd838cf6a52cb06963a625ff1adaac65d74f095fac33aca42770ff5a
+signs=
+for p in 0 1 2 3 4 5 6 7 8 9; do
+    signs="${signs}${signs:+, }[$p,$((9-p)),0,0]"
+done
+grep -Fq "\"signatures\":[$signs]" "$floor"
+for w in 2 4 6 9; do
+    x=$((3*w-18))
+    if test "$x" -lt 0; then x=0; fi
+    grep -Fq "\"window\": $w, \"rho_omega\": $w, \"p_D\": $((3*w)), \"Q_D\": $((3*(9-w))), \"X_shed_vs_Cclose\": $x}" "$floor"
+done
+
+# wait4 collects the specific child even when it finishes before the parent
+# resumes. Capture files survive a failed parser when BASELINE_EVIDENCE is set.
+capture() {
+    destination=$1
+    shift
+    mkdir "$destination"
+    "$measure" run "$destination/peak" "$@" >"$destination/build.stdout" 2>"$destination/build.stderr" || {
+        cat "$destination/build.stderr" >&2
+        printf 'CAPTURE_FAIL %s\n' "$destination" >&2
+        exit 1
+    }
+    test ! -s "$destination/build.stdout"
+    test ! -s "$destination/build.stderr"
+}
+
+limits() {
+    ulimit -Ss "$1"
+    ulimit -Hs "$1"
+    test "$(ulimit -Ss)" -eq "$1"
+    test "$(ulimit -Hs)" -eq "$1"
+    test "$(ulimit -c)" -eq 0
+}
+
+capture_ao() (
+    limits "$1"
+    run=$2
+    name=run-$run-stack-$1
+    dir=$evidence/$name
+    mkdir "$work/$name"
+    cd "$work/$name"
+    capture "$dir" "$ao" build --compiler-receipt "$dir/ledger" "$module" -o aot
+    "$measure" ledger "$dir/ledger" > "$dir/stable"
+    if test "$run-$1" != 1-2048; then
+        cmp "$evidence/run-1-stack-2048/stable" "$dir/stable"
+        cmp "$work/run-1-stack-2048/aot" aot
+    fi
+    test -x aot
+    peak=$(cat "$dir/peak")
+    printf '{"run":%s,"soft_KiB":%s,"hard_KiB":%s,"ru_maxrss_KiB":%s,"sequential_munmap":6,' "$run" "$1" "$1" "$peak"
+    printf '"stable_ledger_sha256":"%s","elf_sha256":"%s","freed_B":[%s]}' \
+        "$(digest "$dir/stable")" "$(digest aot)" "$(cut -d' ' -f5 "$dir/stable" | paste -sd, -)"
+)
+
+if test "$#" -eq 0 || test "$1" = --repeat; then
+    count=1
+    if test "$#" -gt 0; then
+        test "$#" -eq 2
+        count=$2
+        case "$count" in ''|*[!0-9]*|0*) exit 2 ;; esac
+    fi
+    ao=${AO:-$root/_build/bin/ao}
+    case "$ao" in /*) ;; *) ao=$PWD/$ao ;; esac
+    test -x "$ao"
+    module=$root/tests/corpus/pos/window_regimes_rc.ao
+    test -f "$module"
+    run=1
+    {
+        printf '{"schema":"AO1ARENA 1","measurement":"wait4","frozen_sha256":"%s","pairs":%d,"profiles":[\n' "$floor_sha" "$count"
+        while test "$run" -le "$count"; do
+            if test "$run" -gt 1; then printf ',\n'; fi
+            capture_ao 2048 "$run"
+            printf ',\n'
+            capture_ao 8192 "$run"
+            run=$((run+1))
+        done
+        printf '\n]}\n'
+    } > "$work/paired.json"
+    cat "$work/paired.json"
+    exit 0
+fi
+
+# Optional historical mode requires two explicit archive paths. It never
+# touches a live checkout, changes the pinned baseline, or builds ao.
+test "$#" -eq 2
+d=$(CDPATH= cd "$1" && pwd -P)
+q=$(CDPATH= cd "$2" && pwd -P)
+for dir in "$d" "$q"; do
+    case "$dir" in /tmp/*) ;; *) echo 'use isolated /tmp archives' >&2; exit 2 ;; esac
+    test ! -e "$dir/.git"
+done
+dec=$d/_build/bin/dec
+ciq=$q/_build/bin/ciq
+r2=$d/vendor/r2-candidate
 dhash=d365e182bf3c0737f724e7bcf052f1651d83665b34461bdbf9336f94d66b84ad
 qhash=5dffeebcab7a48479d98655ed95a783d00829b7456e7cef697f2f0dcd0449f62
 
@@ -49,43 +150,16 @@ PINS
     )
 }
 
-# Sample Linux VmHWM during one compilation. The native ledger is written
-# only after all six sys_wave_pass returns, each gated by successful munmap.
+# The exact historical reference produces one fixed D3ARENA ledger.
 reference() {
-    "$dec" build -I "$r2" --compiler-receipt ledger "$tool/baseline-reference.dec" -o reference &
-    pid=$!
-    peak=0
-    samples=0
-    while test -r "/proc/$pid/status"; do
-        while read -r key value unit; do
-            case "$key" in
-            State:) if test "$value" = Z; then break 2; fi ;;
-            VmHWM:)
-                test "$unit" = kB
-                samples=$((samples+1))
-                if test "$value" -gt "$peak"; then peak=$value; fi
-                break ;;
-            esac
-        done 2>/dev/null < "/proc/$pid/status" || break
-    done
-    wait "$pid"
-    test "$peak" -gt 0
-    test "$(sed -n 1p ledger)" = "D3ARENA 1"
+    dir=$evidence/legacy-$1
+    capture "$dir" "$dec" build -I "$r2" --compiler-receipt "$dir/ledger" "$tool/baseline-reference.dec" -o reference
+    cp "$dir/ledger" ledger
+    "$measure" legacy ledger > "$dir/stable"
+    test "$(digest ledger)" = c242f2916d4d1b87a293b5f75c3923829d480503c4812dc2e89d72409421410a
+    peak=$(cat "$dir/peak")
     sed '1,2d' ledger > passes
-    released=0
-    order=
-    while read -r pass writer reader seq words cap high freed; do
-        released=$((released+1))
-        test "$high" -gt 0
-        test "$high" -eq "$freed"
-        test "$high" -le "$cap"
-        test "$seq" -eq "$released"
-        test "$writer" -eq "$seq"
-        test "$reader" -eq "$((seq+1))"
-        order="$order $pass"
-    done < passes
-    test "$order" = ' ingress lexer parser policy lower elf'
-    test "$released" -eq 6
+    released=$(wc -l < passes)
     ./reference > signatures
     "$dec" build -I "$r2" "$r2/dec/examples/uow1/trace_two_monons_r2.dec" -o monons
     ./monons > monons.out
@@ -159,15 +233,11 @@ markov() {
 }
 
 profile() (
-    ulimit -Ss "$1"
-    ulimit -Hs "$1"
-    test "$(ulimit -Ss)" -eq "$1"
-    test "$(ulimit -Hs)" -eq "$1"
-    test "$(ulimit -c)" -eq 0
+    limits "$1"
     mkdir "$work/$1"
     cd "$work/$1"
     pins
-    reference
+    reference "$1"
     multicenter
     markov
     cat "$d/dec/src/swar_v36.dec" "$tool/baseline-rx.dec" > rx.dec
@@ -177,7 +247,7 @@ profile() (
     cat > result <<JSON
   {
     "soft_stack_KiB": $1, "hard_stack_KiB": $1,
-    "compiler": {"VmHWM_KiB": $peak, "samples": $samples, "sequential_munmap": $released,
+    "compiler": {"ru_maxrss_KiB": $peak, "samples": 1, "sequential_munmap": $released,
       "ledger_sha256": "$(digest ledger)", "reclaimed_bytes": [$(cut -d' ' -f8 passes | paste -sd, -)]},
     "dimer": {"cuts": 256, "scratch_peak_B": $scratch, "retained_peak_B_per_owner": $retained, "cell_equivalent": $((retained/64)), "ring_sheds": $sheds},
     "pyramid": {"centers": 128, "contacts": $links, "comparisons": $comparisons, "output_sha256": "$(digest pyramid.out)"},
@@ -196,13 +266,13 @@ for f in ledger signatures monons.out pyramid.out dimer.out radial base static m
 done
 cat <<JSON
 {
-  "schema": "ao.dec-ciq-baseline.v0.1",
+  "schema": "ao.dec-ciq-baseline.wait4",
   "dec": {"commit": "797d790b7d3db8c295f5f721bcff873a06ba5cff", "elf_sha256": "$dhash"},
   "ciq": {"commit": "05f835b6634471a8fa778274b9973c2a797da2de", "elf_sha256": "$qhash"},
   "platform": {"arch": "$(uname -m)", "kernel": "$(uname -r)", "cpu": "$(sed -n 's/^model name[^:]*: //p' /proc/cpuinfo | head -1)", "LC_ALL": "C", "core_limit": 0},
   "method": {
     "timing": "Gen-4 swar_v36.dec p3_kernel in a single RW then RX mapping with a native observer. One (+1,+1) cut, tagged-result check and loop overhead per interval. CLOCK_MONOTONIC_RAW syscall and fenced RDTSCP run separately. Discard 240 warmup cuts, retain 10000 per tier and clock, use nearest ranks 5000 and 9900, retain all outliers. No timer overhead subtraction or CPU pinning.",
-    "memory": "Maximum sampled /proc/PID/status VmHWM during Gen-4 build of tools/baseline-reference.dec with pinned r2 imports. Each completed sys_wave_pass requires successful munmap before return in dec/src/dec.dec. Counts follow the ordered compiler ledger, without an external syscall trace.",
+    "memory": "Synchronous wait4 ru_maxrss during Gen-4 build of tools/baseline-reference.dec with pinned r2 imports. Each completed sys_wave_pass requires successful munmap before return in dec/src/dec.dec. Counts follow the ordered compiler ledger, without an external syscall trace.",
     "arena": "The dimer uses the 256-cut P4 grant. Cell equivalent divides measured retained bytes by 64. It does not measure an ao allocator.",
     "markov": "ciq tests/c2 three-step directed radial and four-step base distributions share the same endpoint horizon. TV is evaluated by distance.dec in AOT and mapped modes and checked by r2 independently. The separate invalid vertex partition fails at 617. Limits are 216 edge visits and 512 block tests.",
     "reference": "R05 projections of dec/vendor/r2-candidate outputs, ordered N_plus, N_minus, N_open, n(f). Zero certificate counts are local to the stated projection. The parent tools do not expose native ao cells. Rational pairs are numerator and denominator."

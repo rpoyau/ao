@@ -1,0 +1,6 @@
+substrate pure
+field Contacts over (0, 8]:
+    input a as addr
+    input b as addr
+    at Meet:
+        ((((((((a)))))))) >< b => observe weight

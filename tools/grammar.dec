@@ -1,4 +1,4 @@
-# A0 proof by interpretation of the supplied EBNF. No generated grammar tables.
+# Optional retained audit of the supplied EBNF. No generated grammar tables.
 use aod::sys:
     cli_args, read_file, write_stdout, write_stderr, sha256_hex, exit_status
 
@@ -24,9 +24,18 @@ dec until_pair(s: [num], p: num, end: [num]) -> num:
     assert p < len(s)
     select(matches(s,p,end),p+len(end),until_pair(s,p+1,end))
 
+dec is_hex(c: num) -> num:
+    digit(c) or (c >= 65 and c <= 70) or (c >= 97 and c <= 102)
+
+dec escape_width(s: [num], p: num) -> num:
+    let c = ord(s,p+1)
+    assert c == 34 or c == 92 or c == 47 or c == 98 or c == 102 or c == 110 or c == 114 or c == 116 or c == 117
+    assert c != 117 or (is_hex(ord(s,p+2)) and is_hex(ord(s,p+3)) and is_hex(ord(s,p+4)) and is_hex(ord(s,p+5)))
+    select(c == 117,6,2)
+
 dec quoted_end(s: [num], p: num) -> num:
-    assert p < len(s) and s[p] != 10
-    select(s[p] == 34,p+1,quoted_end(s,p+select(s[p] == 92,2,1)))
+    assert p < len(s) and s[p] >= 32
+    select(s[p] == 34,p+1,quoted_end(s,p+select(s[p] == 92,escape_width(s,p),1)))
 
 # Tags for metasyntax. Quoted delimiters never act as syntax.
 struct Lex:
@@ -175,6 +184,7 @@ dec number_token(s: [num], p: num) -> Token:
     let q = digits_end(s,p)
     let nuclide = ord(s,q) == 46 and digit(ord(s,q+1))
     assert q == p+1 or s[p] != 48
+    assert not matches(s,p,"0t") or trits_end(s,p+2) > p+2
     select(matches(s,p,"0t"),Token("TRIT",slice(s,p,trits_end(s,p+2))),
         select(ord(s,q) == 95,Token([],slice(s,p,word_end(s,q))),
         select(nuclide,Token("NUCLIDE",slice(s,p,digits_end(s,q+1))),Token("UINT",slice(s,p,q)))))
@@ -196,11 +206,17 @@ dec path_slot(out: [Token]) -> num:
     let before = select(k < 2,[],out[k-2].value)
     prev == "map" or prev == "tap" or prev == "in" or prev == "out" or prev == "at" or prev == "ctl" or prev == "unspool" or prev == "next" or prev == "observe" or before == "connect" or before == "to"
 
+dec word_token(w: [num]) -> Token:
+    let logic = w == "and" or w == "or" or w == "not"
+    let op = w == "div" or w == "dot" or w == "sum" or w == "yro" or w == "vkick"
+    let atom_word = w == "pass0" or w == "flip0H"
+    Token(select(logic or op or atom_word,[],"ID"),w)
+
 dec next_token(s: [num], ops: [[num]], p: num, out: [Token]) -> Token:
     let c = s[p]
     assert c != 9 and (c != 35 or ord(s,p+1) > 32) and not matches(s,p,"//")
     select(c == 34,string_token(s,p),
-        select(letter(c),Token("ID",slice(s,p,word_end(s,p))),
+        select(letter(c),word_token(slice(s,p,word_end(s,p))),
         select(digit(c),number_token(s,p),
         select(c == 47 and path_slot(out),Token("PATH",slice(s,p,path_end(s,p))),
         Token([],slice(s,p,p+longest(ops,s,p,0,0)))))))
@@ -220,24 +236,9 @@ struct Input:
     rules: [Rule]
     tokens: [Token]
 
-# Contextual ID policy only at operand positions. A named primitive
-# without an argument list is a literal. Prefix sum takes precedence
-# before an operand. Names remain available in declaration positions.
-dec operand_start(t: Token) -> num:
-    let w = t.value
-    t.family == "ID" or t.family == "TRIT" or t.family == "UINT" or t.family == "STRING" or w == "(" or w == "-" or w == "#" or w == "@d" or w == "0_H" or w == "0_D" or w == "0_sym" or (len(w) > 0 and w[0] >= 128)
-
-dec primary(x: Input, body: Node, p: num) -> [num]:
-    let w = x.tokens[p].value
-    let t = x.tokens
-    let call = p+1 < len(t) and t[p+1].value == "("
-    let atom_word = (w == "pass0" or w == "flip0H") and not call
-    let prefix = w == "sum" and p+1 < len(t) and operand_start(t[p+1])
-    select(prefix,[],select(atom_word,expand(Input(x.rules,set_at(t,p,Token([],w))),body,p),expand(x,body,p)))
-
 dec reference(x: Input, name: [num], pos: num) -> [num]:
     let rule = x.rules[index_of(x.rules,name,0)]
-    select(name == "primary_expr" and pos < len(x.tokens),primary(x,rule.body,pos),expand(x,rule.body,pos))
+    expand(x,rule.body,pos)
 
 dec expand(x: Input, n: Node, pos: num) -> [num]:
     select(n.tag == 1,reference(x,n.name,pos),
@@ -305,7 +306,7 @@ dec fixture(g: [Rule], t: [Token]) -> num:
     let u = write_stdout(concat("doc_on=",concat(h,"\n")))
     let v = write_stdout(concat("doc_off=",concat(j,"\n")))
     let w = write_stdout(concat("doc_swap=",concat(k,"\n")))
-    select(len(off) < len(t) and d == 1 and e == 1 and f == 1 and h == j and j == k,0,exit_status(1))
+    select(d == 1 and e == 1 and f == 1 and h == j and j == k,0,exit_status(1))
 
 # Exercise both collisions and missing matches. Counts are not Boolean.
 dec proof_controls() -> num:
@@ -330,6 +331,10 @@ dec main() -> ():
     let g = read_rules(t,0,[])
     let code = audit(g)
     let ops = operators(t,0,[])
-    let probe = "substrate pure\nrule pass0(x: num) -> num:\n    yield pass0 | flip0H | sum(x)/x"
+    let probe = "substrate pure\nrule patch(x: num) -> num:\n    yield pass0 | flip0H | sum(x)/x"
     assert parses(g,lines(probe,ops,0,0,[])) == 1
+    let pred = "substrate surface\nbinding Check over Source:\n    require not - 1 == 0\n    require not(1) == 0"
+    assert parses(g,lines(pred,ops,0,0,[])) == 1
+    let bad = "substrate pure\nrule sum() -> num:\n    yield 1"
+    assert parses(g,lines(bad,ops,0,0,[])) == 0
     assert select(len(args) == 2,code,fixture(g,lines(read_file(args[2]),ops,0,0,[]))) == 0

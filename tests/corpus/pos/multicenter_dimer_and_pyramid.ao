@@ -1,0 +1,16 @@
+"""Run two owners for 256 cuts and merge 128 centers. Grant two retained frames per owner."""
+substrate pure
+scope Owners over (0, 2]:
+    at Connect:
+        dimer(256, 128, 128) => observe watermarks
+        cell_abi() => observe layout_numbers
+    audit:
+        at_word(watermarks, 0) == 16
+        at_word(watermarks, 1) == 8192
+        at_word(watermarks, 2) == 508
+        at_word(watermarks, 3) == 0
+        at_word(watermarks, 4) == 0
+        at_word(watermarks, 5) == 0
+        at_word(watermarks, 6) == 127
+        at_word(watermarks, 7) <= 9812
+        at_word(watermarks, 9) > 0

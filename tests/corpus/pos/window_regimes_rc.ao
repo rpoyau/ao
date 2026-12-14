@@ -1,0 +1,16 @@
+"""Read a zero-based row number. Rows zero through thirty-nine preserve all ten signs at each frozen width. The next sixteen test boundary conditions."""
+substrate pure
+field Windows over (0, 50]:
+    num index = arg(0, 0)
+    at Measure:
+        reference_windows() => observe witnesses
+        window_row(index) => observe sample
+    audit:
+        at_word(witnesses, 0) == 40
+        at_word(witnesses, 1) == 16
+        at_word(witnesses, 7) / at_word(witnesses, 8) == 37 / 50
+        at_word(witnesses, 9) / at_word(witnesses, 10) == 19 / 100
+        at_word(witnesses, 12) / at_word(witnesses, 13) == 31 / 50
+        at_word(witnesses, 19) == 37
+        at_word(sample, 6) >= 1
+        at_word(sample, 6) <= 5

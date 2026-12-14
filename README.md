@@ -1,97 +1,98 @@
-# a|Ω · .ao v0.1
+# a|Ω
 
-Stage A0 fixes the language, cell layout and non-regression floor. Start with
-[the specification](SPEC.md), then compare the
-[grammar](spec/grammar/ao-v0.1.ebnf) with the [four programs](tests/corpus/pos).
-The [layout](spec/ir/soliton-cell.layout) places the byte map first, followed
-by the projector definitions, reclamation laws and arena contract.
+Stage A1 provides a Linux x86-64 seed compiler for [the language](SPEC.md).
+The [grammar](spec/grammar/ao.ebnf) and [cell layout](spec/ir/soliton-cell.layout)
+are extracts of that specification. Read [the manual source](docs/ao_manual.ao)
+or weave it locally to include the current module notes and witness results.
 
-## Reproduce the checks
+## Build and try a window
 
-Use Linux x86-64 with BMI1, BMI2, POPCNT, RDTSCP and an executable /tmp.
-From the repository root, set `D`, `C` and `K` to the absolute paths of
-these clean retained worktrees.
-
-| Seed | Commit | Required local artifacts |
-| --- | --- | --- |
-| d\|c | `797d790b7d3db8c295f5f721bcff873a06ba5cff` | Gen-4 in `_build/bin/dec` and both D4 B/C pairs |
-| c\|q | `05f835b6634471a8fa778274b9973c2a797da2de` | Task 13 in `_build/bin/ciq`, Typst 0.13.1 and both promoted B/C pairs |
-| Kai | `b58c2ba8aacba4dfd3931072b84845e610fd8ebc` | Read-only main |
+Use Rust and Cargo with an installed x86-64 Linux standard library. The
+offline build has no crate dependencies. The lane kernel requires BMI1 and
+POPCNT. From the repository root run
 
 ```sh
-sh tools/verify.sh "$D" "$C" "$K"
+sh tools/build.sh
+ao=_build/bin/ao
+src=tests/corpus/pos/dn02_operative_kernel.ao
+"$ao" check "$src"
+"$ao" verify --engine all "$src"
+"$ao" build --compiler-receipt _build/ledger "$src" -o _build/window
+printf '4 5 0 0 6 18\n' | _build/window
+"$ao" weave --format all docs/ao_manual.ao --out _build/manual
 ```
 
-The runner sets the locale to C, disables cores and enters separate processes
-with hard and soft stack limits of 2,048 and 8,192 KiB. It checks both roots
-against each installed seed, the 1,039-file c|q digest, the source hashes and
-the recorded floor. It compiles the auditors in private scratch space.
+The frame gives plus, minus, open, lineages, width and grant. For the nine
+active cells above, the width admits six. The seated pressure is 18, and
+the remaining three cells contribute 9 units of overhang. That selects
+Clipped even though the seated pressure fits exactly. At width 9 the same
+input has zero overhang and exceeds the grant by 9. The independent
+[decision table](tools/windows.tsv) covers all ten splits at each width
+2, 4, 6 and 9 plus sixteen boundaries.
 
-- **Grammar.** The interpreter reads EBNF productions, follows references
-  from `module` and counts complete derivations with multiplicity. The
-  acceptance claim covers the four fixtures. An ambiguous miniature grammar
-  checks that two parses reaching one offset still count twice.
-- **Contextual words.** The ID annotation leaves lexical priority implicit.
-  At operand positions the audit reads bare `pass0` and `flip0H` as
-  literals and `sum` before an operand as a prefix, including `sum(x)`.
-  Without this choice each of those probes has two derivations. Declaration
-  names stay contextual. The four fixtures pass with either interpretation.
-- **Passive text.** Each fixture is parsed with its original docstrings,
-  then without them and with substitute text. SHA-256 covers length-framed
-  token families, values and layout after omitting each doc and its own EOL.
-  This is a structural check at A0. Execution and journal parity belong to
-  later stages.
-- **Cell.** The audit checks the source slices, all offsets, widths and
-  alignments. A W^X witness counts tagged lanes with six instructions after
-  preparing the bit planes. Bounded models exercise the five laws, all
-  128 horizon widths, the two cursors, channel interleavings and store
-  overlays. The 8,448-byte stack bound assumes 256 bytes per frame.
-- **Refusals.** The [expectations](tools/negative.expected) identify the
-  stage, gate and one-based scalar span for each isolated file. The native
-  auditor sees the same input path on every run. The driver checks status,
-  stdout, stderr, input integrity and the empty output directory. Concrete
-  `ArenaCell` records exercise V05 with owner, byte offset, packed address,
-  retained flag and two child offsets. These checks cover the corpus forms.
+`ao run FILE` builds a temporary native image and forwards its standard
+streams. `ao verify` accepts `algebra`, `markov` or `all` and evaluates
+the source defaults. To exercise the host lexer, pipe one token per line
+into `ao run tests/corpus/pos/host_streaming_lexer.ao`. Operative input
+is bounded to 96 bytes per frame. Use `arg(index, fallback)` for integers.
+The [sample bindings](tools/sample.inputs) supply deterministic inputs
+and taps to the parameterized modules. Set `AO_BINDINGS` to replace them
+at build or verify time. A store row such as `R_k 1 2 0 -3` supplies signed
+keys. Zero omits a value. An unbound store starts empty.
 
-## Capture another measurement run
+## How the seed works
 
-Preserve the [recorded baseline](baselines/dec-ciq-baseline.json). For a fresh
-sample, first verify the worktrees above. Run the following in a new shell
-from this directory.
+- `bootstrap/` holds the disposable Rust implementation. Ingress, lexer,
+  parser, check, lower and ELF emission each allocate a separate pass slab.
+  Each successful handoff copies the surviving data and releases its entire
+  slab. The ledger records charged bytes and the actual mapping address.
+- The parser reads the embedded 126 productions, counts complete derivations
+  up to two and accepts a unique full parse. It preserves grouped expression
+  provenance in the semantic checks. The ten word operators and atoms are
+  excluded from identifiers. The audit covers 26 valid probes, including
+  `sum x vkick` and `sum x yro`, plus eight exclusions. The bare suffixes
+  in `sum vkick` and `sum yro` cannot supply the required operand. The
+  dispatch requests one parse for each bare spelling, which conflicts with
+  the frozen grammar. The report preserves both failures separately.
+- The seed specializes rule applications and emits a static ELF with
+  executable text and a separate writable, non-executable data segment.
+  The linked kernel is built once as a Rust object. The installed compiler
+  needs no toolchain to emit programs. Rational operations use checked
+  integers. `delta_3(s,m)` represents `s / 3^m` by removing common
+  factors of three, with an initial exponent from 0 through 39.
+- [Compiler](compiler) and [runtime](runtime) modules exercise lexical
+  classification, relative call encoding, the pass journal, cell placement
+  and regime selection. This is the initial self-hosting subset. The Rust
+  seed still builds the compiler. Executable graphs have up to 2,047 result
+  slots, eight arguments per call and a maximum rule depth of 32.
+- The manual uses `substrate surface`. Its tables read the grammar, ABI,
+  source notes and computed observations. A journal fingerprint covers
+  relative module names, operative tokens and observed bytes. Set `TYPST`
+  to the absolute path of Typst 0.13.1 for a deterministic vector PDF
+  alongside the HTML, Typst and plain text editions.
+
+## Reproduce verification
+
+Use a checkout containing the pinned parent, an executable temporary
+directory, Git, standard Linux utilities, binutils and strace with permission
+to trace child processes. Start from a shell whose hard stack permits
+8,192 KiB. Supply a new directory outside the source tree.
 
 ```sh
-set -eu
-export LC_ALL=C GIT_OPTIONAL_LOCKS=0
-ulimit -c 0
-tmp=$(mktemp -d /tmp/ao-measure.XXXXXXXX)
-trap 'rm -rf "$tmp"' EXIT
-mkdir "$tmp/dec" "$tmp/ciq"
-git -C "$D" archive 797d790b7d3db8c295f5f721bcff873a06ba5cff | tar -xf - -C "$tmp/dec"
-git -C "$C" archive 05f835b6634471a8fa778274b9973c2a797da2de | tar -xf - -C "$tmp/ciq"
-mkdir -p "$tmp/dec/_build/bin" "$tmp/ciq/_build/bin"
-cp "$D/_build/bin/dec" "$tmp/dec/_build/bin/"
-cp "$C/_build/bin/ciq" "$tmp/ciq/_build/bin/"
-sh tools/baseline.sh "$tmp/dec" "$tmp/ciq" > "$tmp/fresh.json"
-"$tmp/dec/_build/bin/dec" build -I "$tmp/dec/vendor/r2-candidate" tools/record.dec -o "$tmp/record"
-"$tmp/record" "$tmp/fresh.json"
-cat "$tmp/fresh.json"
+sh tools/verify.sh ../ao-evidence
 ```
 
-Each clock and tier contributes 10,000 measured cuts after 240 warmups.
-The clock, loop and result check are inside the interval. Timing and
-sampled VmHWM vary between runs. The compiler ledger binds six arena
-releases. The attempt archive also contains separate syscall traces.
-Window signatures are projections of the pinned witnesses. RC-038 fixes
-nine active units and leaves their signs unspecified, so the record retains
-all ten compatible splits for the four clipping widths.
+This builds two fresh roots at each stack limit. Compare the four
+`stable/modules.tsv` files for the program, journal and slab hashes.
+`raw/` records the unnormalized ledger and synchronous child peak for each
+build. To obtain syscall evidence separately, use `sh tools/trace.sh DIR`
+and set `TRACE_DIR` to that directory for verification. The verifier checks
+the compiler hash, slab addresses, sizes and syscall order, native result
+and native image hash. `AO_SPEC` optionally supplies the exact Drive export
+for a direct byte comparison.
 
-## Source fidelity
-
-`SPEC.md` preserves the complete Drive text export, including its UTF-8
-byte order mark, CRLF, table separators and code-block markers. The EBNF
-uses the identical 222 native text paragraphs from §5 and the task's §2.4,
-with LF separators and the Docs code-block marker removed. Drive's plain
-text renderer adds different blank lines in the two documents.
-The v0.1 grammar itself is unchanged.
-
-Stage A0 ends at the owner review gate. No Stage A1 compiler is included.
+`sh tools/baseline.sh --repeat 5` runs five fresh pairs using the seed and
+checks the [frozen historical measurements](baselines/dec-ciq-baseline.json).
+The optional two-archive mode and inherited audit sources under `tools/`
+are only for reproducing historical evidence in isolated scratch space.
+Neither the build nor the verification path requires external repositories.

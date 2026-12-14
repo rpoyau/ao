@@ -1,0 +1,4 @@
+substrate pure
+rule Probe() -> num:
+    let yro = 1
+    yield 1

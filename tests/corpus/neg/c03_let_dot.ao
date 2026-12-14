@@ -1,0 +1,4 @@
+substrate pure
+rule Probe() -> num:
+    let dot = 1
+    yield 1

@@ -1,0 +1,14 @@
+"""Remove the incoming edge before each step. Compare the shell laws with the free four-step walk."""
+substrate pure
+scope Radial at SELF ⊢ e1 over (0, 4]:
+    at Enclose:
+        q4(4) => observe radial
+        at_word(radial, 11) / at_word(radial, 12) => observe distance
+    audit:
+        at_word(radial, 5) == 81
+        at_word(radial, 6) == 1
+        at_word(radial, 7) == 64
+        at_word(radial, 8) == 8
+        at_word(radial, 9) <= 216
+        at_word(radial, 10) <= 512
+        distance == 37 / 288

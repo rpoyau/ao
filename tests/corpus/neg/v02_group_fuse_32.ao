@@ -1,0 +1,6 @@
+substrate pure
+scope Wave over (0, 8]:
+    input x as soliton<num>
+    at Cut:
+        fold(x) => next y
+        fuse(((((((((((((((((((((((((((((((((y))))))))))))))))))))))))))))))))) => next z

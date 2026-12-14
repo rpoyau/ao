@@ -1,0 +1,22 @@
+"""Compute a retained destination from the cut number modulo the horizon. Scratch grows down by one cell per slot. A gap of zero bytes is valid until the next allocation."""
+substrate pure
+rule retained_slot(cut: num, width: num) -> num:
+    yield 64 * ((cut - 1) % width)
+rule scratch_slot(end_bytes: num, depth: num) -> num:
+    yield end_bytes - 64 * depth
+rule count_current(x: soliton<trit>, width: num) -> num:
+    yield (x.n_plus - x.n_minus) / width
+scope Destinations over (0, 128]:
+    num cut = arg(0, 129)
+    num depth = arg(1, 1)
+    at Place:
+        retained_slot(cut, 128) => observe destination
+        scratch_slot(16384, depth) => observe scratch
+        (0t+ | 0t-) => next pair
+        count_current(pair, 128) => observe current
+    audit:
+        destination % 64 == 0
+        destination < 8192
+        scratch >= 8192
+        current == 0
+        #pair == 2

@@ -1,0 +1,6 @@
+substrate pure
+scope Mismatch over (0, 8]:
+    at Cut:
+        2 + 3 => observe total
+    audit:
+        2 + 3 == 6

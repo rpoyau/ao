@@ -1,0 +1,6 @@
+"""Predicate and function-call probe."""
+substrate surface
+rule not(x: num) -> num:
+    yield x
+binding Check over Source:
+    require not(1) == 0

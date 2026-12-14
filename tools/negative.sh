@@ -1,34 +1,46 @@
 #!/bin/sh
-# From the repository root, pass an existing private empty scratch directory.
+# Run from the repository root with a single fixed soft and hard stack.
 set -eu
 export LC_ALL=C
 ulimit -c 0
-: "${DEC:?Set DEC to the sealed Gen-4 binary}"
-scratch=$(cd "$1" && pwd -P)
+umask 077
+ao=${AO:-_build/bin/ao}
+case $ao in /*) ;; *) ao=$PWD/$ao ;; esac
+test -x "$ao"
 test "$(ulimit -Hs)" = "$(ulimit -Ss)"
 case $(ulimit -Hs) in 2048|8192) ;; *) exit 2 ;; esac
-digest=$(sha256sum "$DEC")
-test "${digest%% *}" = d365e182bf3c0737f724e7bcf052f1651d83665b34461bdbf9336f94d66b84ad
-mkdir "$scratch/controls"
-out=$scratch/controls
-"$DEC" build tools/negative.dec -o "$out/audit"
+out=$(mktemp -d "${TMPDIR:-/tmp}/ao-negative.XXXXXXXX")
+trap 'rm -rf "$out"' EXIT
+trap 'exit 1' HUP INT TERM
 
-# The input path is identical for every case. The executable sees neither
-# case names nor the independent stage, code and span expectations.
+# Check both roots of trust before enumerating in lockstep. Even removal
+# of a source and its corresponding expected diagnostic must fail closed.
+sha256sum tests/corpus/neg/*.ao > "$out/digests"
+digest=$(sha256sum < "$out/digests")
+test "${digest%% *}" = 46bbe30f004df460f7244ea0113a3b2c8030b3c1e0d4e9e83879d90c7f486818
+digest=$(sha256sum < tools/negative.expected)
+test "${digest%% *}" = c9f2388b468f67d452fdeb6725544a0e8a9b38f60eefd385e8e2598bec19654d
+
+# The compiler sees identical paths, no expectations and a fresh empty sink.
+# Keep stdout and stderr outside its workspace. Check both directory levels.
 check_sample() {
-    cp "$1" "$out/input.ao"
-    mkdir "$out/sink"
-    if (cd "$out/sink" && "$out/audit" "$out/input.ao") 3<&- </dev/null >"$out/stdout" 2>"$out/stderr"; then
-        rc=0
-    else
-        rc=$?
-    fi
-    rmdir "$out/sink"
-    cmp "$1" "$out/input.ao"
-    if test "$rc" = "$2" && test -f "$out/stdout" && test "$(wc -c < "$out/stdout")" -eq 0 && cmp "$out/wanted" "$out/stderr"; then
+    source=$1
+    expected_status=$2
+    shift 2
+    if test "$#" = 0; then set -- check; fi
+    mkdir "$out/run" "$out/run/sink"
+    cp "$source" "$out/run/input.ao"
+    rc=0
+    (cd "$out/run/sink" && "$ao" "$@" ../input.ao) 3<&- </dev/null >"$out/stdout" 2>"$out/stderr" || rc=$?
+    cmp "$source" "$out/run/input.ao"
+    rm "$out/run/input.ao"
+    rmdir "$out/run/sink" "$out/run"
+    if test "$rc" = "$expected_status" && test "$(wc -c < "$out/stdout")" -eq 0 && cmp "$out/wanted" "$out/stderr"; then
+        printf '%s exit=%s stdout=0 artifacts=0 ' "${source##*/}" "$rc" >> "$out/cases"
+        if test "$rc" = 0; then echo OK >> "$out/cases"; else cat "$out/stderr" >> "$out/cases"; fi
         return 0
     fi
-    printf 'Refusal audit mismatch in %s (exit %s)\n' "$1" "$rc" >&2
+    printf 'Audit mismatch in %s (exit %s)\n' "$source" "$rc" >&2
     cat "$out/stderr" >&2
     exit 1
 }
@@ -36,29 +48,48 @@ check_sample() {
 n=0
 seen=' '
 classes=0
-# Consume paths and expected rows in lockstep, rejecting extras on either side.
 exec 3<tools/negative.expected
 for source in tests/corpus/neg/*.ao; do
     read -r file stage code line col <&3
     test "$file" = "${source##*/}"
-    case "$code" in 20[1-7]|30[1-6]) ;; *) exit 2 ;; esac
     case "$seen" in *" $code "*) ;; *) seen="$seen$code "; classes=$((classes+1)) ;; esac
     printf 'GATE_FAIL stage=%s gate=%s file_id=1 line=%s col=%s\n' "$stage" "$code" "$line" "$col" >"$out/wanted"
-    check_sample "$source" 1
+    case "$code" in
+        20[1-7]|30[1-6]) check_sample "$source" 1 ;;
+        601|617|621) check_sample "$source" 1 verify --engine all ;;
+        *) exit 2 ;;
+    esac
     n=$((n+1))
 done
 if read -r extra <&3; then exit 2; fi
 exec 3<&-
-test "$classes" -eq 13
+test "$classes" -eq 16
+test "$n" -eq 110
 : >"$out/wanted"
+
+# Recover the previously undeclared edge. Preserve this declaration
+# through grouping, including 32 nested pairs on the first operand.
+grouped=0
+for depth in 0 1 2 8 32; do
+    operand=a
+    d=$depth
+    while test "$d" -gt 0; do
+        operand="($operand)"
+        d=$((d-1))
+    done
+    sed '4a\
+    a --(RCD)--> b' tests/corpus/neg/v02_contact.ao |
+        sed "s/a >< b/$operand >< b/" > "$out/linked-$depth.ao"
+    check_sample "$out/linked-$depth.ao" 0
+    grouped=$((grouped+1))
+done
+test "$grouped" -eq 5
 positive=0
 for source in tests/corpus/pos/*.ao; do
     check_sample "$source" 0
     positive=$((positive+1))
 done
-test "$positive" -eq 4
-# Boundary probes alter one cause at a time. They test the control auditor,
-# independently of the four EBNF derivation fixtures.
+test "$positive" -eq 9
 cat >"$out/neighbors.ao" <<'AO'
 """# // 0o7 packet<trit>
     loop := 3.14"""
@@ -112,4 +143,6 @@ while IFS= read -r line; do
     esac
 done <tests/corpus/neg/c07_clique.ao >"$out/sparse.ao"
 check_sample "$out/sparse.ao" 0
-printf 'stack_kib=%s exact_refusals=%s classes=%s empty_stdout=%s empty_sink=%s positives=%s neighbors=4\n' "$(ulimit -Hs)" "$n" "$classes" "$n" "$n" "$positive"
+
+if test -n "${NEGATIVE_LOG:-}"; then cp "$out/cases" "$NEGATIVE_LOG"; fi
+printf 'stack_kib=%s exact_refusals=%s classes=%s empty_stdout=%s empty_sink=%s positives=%s grouping=%s neighbors=4\n' "$(ulimit -Hs)" "$n" "$classes" "$n" "$n" "$positive" "$grouped"

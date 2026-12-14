@@ -1,18 +1,22 @@
-# Stage A0 maintenance
+# Maintaining a|Ω at Stage A1
 
-Google Drive `ao/ao` and the dispatched Stage A0 task specification govern
-this mirror. The v0.1 text incorporates R01 through R08. Preserve the exact
-Drive export and the native grammar paragraphs. Keep historical reviews
-intact. Report divergences to the owner before changing a locked input.
+Drive `ao/ao`, the dispatched task specification, A0 R09–R10 and A1 R01–R03
+govern this mirror. Keep the original export bytes, including the BOM, CRLF
+and table separators. Extract the single grammar and layout in place.
+Escalate conflicts between a review example and the normative grammar to
+the owner. Record actual derivations and keep negative controls intact.
 
-Use the pinned Gen-4 d|c and Task 13 c|q executables with POSIX sh. Leave
-all seed worktrees untouched. Write temporary inputs and executables only
-in isolated scratch space. Turn off core dumps, set LC_ALL=C and test
-with matching soft and hard limits of 2,048 and 8,192 KiB.
+Preserve the pinned parent and the historical measurement JSON. Work only
+in the leased ao checkout. No external repository is needed to build or run
+the compiler. Keep Rust in `bootstrap/`, with a frozen lockfile, zero crates,
+zero floating point, no build script and no procedural macros. Author new
+compiler and runtime foundations directly in `.ao`. Keep source specimens
+in the unified corpus. Emit executables under the ignored `_build/` directory.
 
-Keep the language fixtures free of foreign host interfaces. Only native
-d|c audit programs can use the seed's host ABI. Keep foreign toolchains,
-workflows and ELF files out of this tree. Publish directly on dev under
-the active lease. Preserve the recorded measurement run when retesting.
-
-Stop after Stage A0. Stage A1 requires a separate owner decision.
+Run `sh tools/verify.sh` on Linux x86-64 before promotion. Keep both hard
+and soft limits equal at 2,048 and 8,192 KiB in independent child shells.
+Use `LC_ALL=C` and disable core dumps. Preserve raw failures as well as
+successful receipts. Never relax a tested gate to create an acceptance.
+Publish only by direct fast-forward on the leased dev ref. Keep packages,
+ELFs and generated manual editions outside the source tree. Stop at A1.
+The fixed point, JIT and quarantine purge require a separate dispatch.

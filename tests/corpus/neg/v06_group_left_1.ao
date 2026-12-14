@@ -1,0 +1,3 @@
+substrate pure
+rule bad(x: open<num>, y: open<num>) -> num:
+    yield (x) - y

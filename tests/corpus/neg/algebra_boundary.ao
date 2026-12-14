@@ -1,0 +1,7 @@
+substrate pure
+scope Boundary over (0, 8]:
+    input x as soliton<trit>
+    at Cut:
+        ∂x => observe rim
+    audit:
+        ∂(∂x) != 0_D

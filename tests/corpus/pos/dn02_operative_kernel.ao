@@ -1,4 +1,4 @@
-"""DN02 probes a .t3b relation without removing the stored witness."""
+"""Apply closure pressure and duration separately. Overhang changes the flow even when no surplus is payable."""
 substrate pure
 type Shedding:
     | Kept
@@ -18,9 +18,15 @@ rule coupling(n: num) -> Coupling:
     resonate n:
         | 0 => Free
         | recurrent => Coupled
-rule classify(x: soliton<trit>, shed_count: num) -> Flow:
+rule shedding(n: num) -> Shedding:
+    resonate n:
+        | 0 => Kept
+        | flash => Shedded
+rule classify(x: soliton<trit>, w: num, cap_close: num) -> Flow:
     let active = x.n_plus + x.n_minus
-    resonate shed_count:
+    let overhang = 3 * max(0, active - w)
+    let paid = max(0, 3 * min(active, w) - cap_close)
+    resonate overhang + paid:
         | 0 =>
             resonate active:
                 | 0 =>
@@ -29,23 +35,33 @@ rule classify(x: soliton<trit>, shed_count: num) -> Flow:
                         | flash => Beat(Shedded, Free, Sensor)
                 | occupied =>
                     resonate x.n_plus - x.n_minus:
-                        | 0 => Beat(Kept, Coupled, Standing)
-                        | current => Beat(Kept, Coupled, Propagating)
+                        | 0 => Beat(shedding(x.n_open), Coupled, Standing)
+                        | difference =>
+                            resonate x.lineages:
+                                | 0 => Beat(Shedded, Free, Sensor)
+                                | certified => Beat(shedding(x.n_open), Coupled, Propagating)
         | clipped => Beat(Shedded, coupling(x.lineages), Clipped)
 field DN02 at SELF ⊢ e1 over (0, 64]:
     store R_k of soliton<trit> cap 1024
     input s as soliton<trit>
-    input x as soliton<trit>
+    num p = arg(0, 4)
+    num m = arg(1, 5)
+    num opened = arg(2, 0)
+    num certificates = arg(3, 0)
+    num width = arg(4, 6)
+    num C_close = arg(5, 18)
+    carrier x as soliton<trit> = cell(p, m, opened, certificates, p + m + opened)
     cadence on beat of x
-    num C_close = 96
     at Probe:
         R_k \ s => observe without_s
         #R_k - #without_s => observe changed
         shed x at C_close => observe (seated, excess)
-        classify(x, excess.n_open) => observe flow_state
-        (seated.n_plus - seated.n_minus) / 64 => observe current
+        classify(x, width, C_close) => observe flow_state
+        (x.n_plus - x.n_minus) / width => observe current
+        window_counts(p, m, opened, certificates, width, C_close) => observe partition
     audit:
         #R_k <= 1024
-        x.n_plus == x.n_minus or x.lineages >= 1 or excess.n_open > 0
-        x.n_open == 0 or x.lineages == 0
         changed >= 0
+        at_word(flow_state, 2) + 1 == at_word(partition, 0)
+        at_word(flow_state, 0) == at_word(partition, 7)
+        at_word(flow_state, 1) == at_word(partition, 8)

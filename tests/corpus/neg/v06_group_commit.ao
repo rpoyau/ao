@@ -1,0 +1,5 @@
+substrate pure
+scope Wave over (0, 8]:
+    input flash as open<trit>
+    at Cut:
+        (flash) ⇒ next target

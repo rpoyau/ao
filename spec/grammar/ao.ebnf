@@ -1,5 +1,5 @@
-(* spec/grammar/ao-v0.1.ebnf — Unified Unambiguous a|Ω (.ao) v0.1 Grammar *)
-(* Entry point: module. 126 reachable rules, unique derivation == 1.      *)
+(* spec/grammar/ao.ebnf — Unified Unambiguous a|Ω (.ao) Grammar *)
+(* Entry point: module. 126 reachable rules, global derivations == 1. *)
 module          = [ doc ], substrate_decl, { import_decl }, top_decl, { top_decl } ;
 doc             = docstring, eol ;
 substrate_decl  = "substrate", ( "pure" | "host" | "surface" ), eol ;
@@ -210,7 +210,7 @@ branch_triple   = ( "⟨" | "<|" ), expr, ",", expr, ",", expr, ( "⟩" | "|>" )
 id_list         = id, { ",", id } ;
 qual_id         = id, { ".", id } ;
 qual_id_list    = qual_id, { ",", qual_id } ;
-id              = ? ID ? ;         (* [A-Za-z_][A-Za-z0-9_]* ; keywords contextual *)
+id              = ? ID ? ;         (* [A-Za-z_][A-Za-z0-9_]* \ { "and", "or", "not", "div", "dot", "sum", "yro", "vkick", "flip0H", "pass0" } ; decl keywords contextual *)
 path            = ? PATH ? ;       (* cleanname (/seg)+ ; //, ./, ../ trap C02=202 *)
 uint            = ? UINT ? ;       (* 0 | [1-9][0-9]* ; floats/sci/0o... trap C01=201 *)
 trit_lit        = ? TRIT ? ;       (* 0t[+0-]+ balanced ternary literal *)

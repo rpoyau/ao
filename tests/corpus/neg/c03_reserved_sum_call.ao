@@ -1,0 +1,4 @@
+"""Identifier probe."""
+substrate pure
+rule Test(sum: num, x: num) -> num:
+    yield sum(x)

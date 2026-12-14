@@ -6,6 +6,27 @@ The release number 0.1.0 denotes the unified .ao v0.1 language specification.
 
 ## [Unreleased]
 
+### Added
+
+- Offline Rust seed under `bootstrap/`, six pass slabs, native ELF output,
+  source-level checks, algebra and Markov verification and the weave command.
+- Initial compiler and runtime modules in `.ao`, an executable surface
+  edition and two-root verification under two hard stack limits.
+- A 64-byte arena, owner-local destination slots, SPSC channels, ternary
+  relation overlays and exact cut, projection and boundary checks.
+
+### Changed
+
+- Folded A0 R09–R10 and A1 R01–R03 into one specification and one grammar.
+  Reserved the ten operator words and removed the contextual parser override.
+- Expanded the unified corpus to nine positive modules and 110 exact
+  refusals. DN02 now accounts for both overhang and closure pressure.
+- Measured child peaks synchronously and retained the original baseline.
+
+### Removed
+
+- The provisional token-based negative checker and versioned grammar path.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

@@ -1,9 +1,9 @@
-﻿a|Ω (ao, .ao) v0.1 Specification — Unified Language, Compiler, W^X JIT, Substrates, Fractal-Tesseract Cells & Self-Pruning Soliton Arenas
+﻿a|Ω (ao, .ao) Specification — Unified Language, Compiler, W^X JIT, Substrates, Fractal-Tesseract Cells & Self-Pruning Soliton Arenas
 Single-version consolidation of d|c (Gen-4 797d790b) and c|q (Task 13 05f835b6) into one self-hosted language (ao, .ao), one compiler + W^X JIT, three compile-time substrates, five orthogonal primitives, six O(1) cell-count projectors, and Destination-Passing Style (DPS) self-pruning per-SELF soliton arenas.
-* Status: v0.1 Architectural Baseline — R01 through R08 Folded & Reconciled (2026-12-14)
+* Status: Single Canonical Architectural Baseline — Clean-Break Genesis & Self-Woven Documentation (Stage A0 R01–R10 & Stage A1 R01–R03 Folded; 2026-12-14; one language, one unversioned grammar spec/grammar/ao.ebnf, self-hosted via quarantined std-only Rust bootstrap/, zero runtime coupling to dec/ciq, zero parallel versions)
 * Seed Parents (Read-Only): rpoyau/dec Gen-4 (797d790b, ELF d365e182…b84ad) + rpoyau/ciq Task 13 (05f835b6, ELF 5dffeebc…449f62, 4 accepted editions, 522 exact refusals) + rpoyau/kai (b58c2ba8)
-* Ontological & Review Lineage: Folds aod-dec2/topics/dec-surface-feedback (Record 01 & Record 02), ao/tasks/01-ao-stage-a0-soliton-ir-and-grammar/reviews (R01–R08), af.md, afc.md, gm.md, aod.md, and dec.md (v3.6.1).
-* Zero Foreign Toolchains: Bootstrapped directly from sealed Gen-4 dec + ciq (zero Rust, zero C, zero Python) to a self-hosted two-root Stage-A -> Stage-B == Stage-C ao fixed point under 2,048 KiB and 8,192 KiB hard stacks.
+* Ontological & Review Lineage: Folds aod-dec2/topics/dec-surface-feedback (Record 01 & Record 02), ao/tasks/01-ao-stage-a0-soliton-ir-and-grammar/reviews (R01–R10), ao/tasks/02-ao-stage-a1-seed-compiler-and-soliton-arena/reviews (R01–R03), af.md, afc.md, gm.md, aod.md, and dec.md (v3.6.1).
+* Self-Hosting & Quarantined Rust Bootstrap: Clean break from c|q + d|c: seeded via a disposable std-only, zero-crate, zero-float Rust Stage-0 bootstrap (bootstrap/) directly into .ao (compiler/*.ao + runtime/*.ao + self-woven docs/ao_manual.ao) to a self-hosted two-root Stage-A -> Stage-B == Stage-C ao fixed point under 2,048 KiB and 8,192 KiB hard stacks, after which bootstrap/ and Stage A0 tools/*.dec are purged from active dev and archived read-only in ao/tasks/legacy-quarantine/bootstrap/ (0 Rust, 0 .dec, 0 C, and 0 Python in active self-hosted dev; dec and ciq remain strictly historical comparison baselines).
 1. Core Principle: One Language, Three Substrates & Five Orthogonal Primitives
 Instead of maintaining two overlapping languages (c|q lowering textually into d|c), procedural aod::sys shims, or ~25 opaque domain-noun types, ao is one pure a|Ω language and one compiler + W^X JIT where the mounted substrate beneath the BETWEEN cut is the sole difference:
 
@@ -62,7 +62,7 @@ Raw contiguous arrays ([...], concat, slice, set_at(), xs[i], *Acc structs, sele
    * Moving-boundary frame flux (Main Eqs. 88 & 97, RC-032): Phi_mov^D(k) = 3 * (delta_N1_cross(k) - delta_N_SELF_sweep(k) + delta_N_E20_shed(k)).
    * Short-window clipping, overhang & pressure (Main Eqs. 60 & 105–113, RC-038): rho_omega^D = min(N_act, v - u), Q^D = 3 * max(0, N_act - (v - u)), P^D = 3 * rho_omega^D, X_shed = max(0, P^D - C_close).
    * Exact rational window current: J(omega) = (N_plus - N_minus) / (v - u).
-   * Five-regime O(1) classification: (1) Coasting 0_D (N_plus == 0, N_minus == 0, N_open == 0), (2) open<T> (E20) sensor pass (N_open > 0, n(f) == 0, preserving RC-027 (31/50) with 0 bips), (3) Seated Standing Duad (N_plus == N_minus > 0, J == 0 with P^{D,stand} > 0 preserving Cancellation != Absence), (4) Propagating Wave Current (N_plus != N_minus, n(f) >= 1, P^D <= C_close), and (5) Clipped/Shedding Window (P^D > C_close, preserving RC-014 & RC-038).
+   * Total, pairwise-disjoint five-regime O(1) classification over (N_plus, N_minus, N_open, n(f), W = v - u > 0, C_close) with N_act = N_plus + N_minus: (5) Clipped / Overhang Window (P^D > C_close or Q^D > 0, equivalently 3 * N_act > C_close or N_act > v - u: Shedded, Coupled iff n(f) >= 1 else Free, admitting all 40/40 RC-038 pre-shed pairs across widths {2, 4, 6, 9} and preserving RC-014); and when Q^D == 0 and P^D <= C_close (X_shed == 0): (1) Coasting 0_D (N_act == 0 and N_open == 0: Kept + Free), (2) Open-Duon / Uncertified Pass E20 ((N_act == 0 and N_open > 0) or (N_act > 0 and N_plus != N_minus and n(f) == 0): Shedded + Free, 0 local bips, preserving RC-027 31/50 and blocking uncertified Propagating forgery), (3) Seated Standing Duad (N_act > 0 and N_plus == N_minus: Coupled, Kept when N_open == 0 else Shedded, J(omega) == 0 with P^{D,stand} = 3 * N_act > 0 preserving Cancellation != Absence, folded RC-014 [2, 2, 0, 0], and Two-Monon [1, 1, 0, 1]), and (4) Propagating Wave Current (N_act > 0 and N_plus != N_minus and n(f) >= 1: Coupled, Kept when N_open == 0 else Shedded, carrying J(omega) = (N_plus - N_minus) / (v - u)).
 2.1 Five Active-Walk Laws Driving O(1) Cell Reclamation (0 GC, 0 Refcounts)
 In ao, self-pruning cell memory management is not a separate garbage collector, reference counter, or manual free() API—the AFC/AOD active-walk laws and O(1) occupied cell counts (#x, n_plus, n_minus, n_open, lineages) are the allocator, executing cell retention and reclamation deterministically at cut and window boundaries without tracing pointer graphs:
 
@@ -98,19 +98,22 @@ A naive bump allocator that builds trees in scratch memory and copies surviving 
    * Emergent Markov Quotient (Gates 611–619): Zero RNGs/stochastic axioms; rational kernel P(e; B) = w(e; B) / Z across enclose cuts over the 64-state (v, e_in) 1-cell fibers (192 transitions), collapsing 64 -> 8 radial blocks in <= 216 visits / <= 512 comparisons and falsifying bare-vertex 0011 (TV = 37/288) at Gate 617.
    * Soliton Silicon Execution (Gates 621–629 + G_perf): Exact output, return-ID, and beat-jitter parity (Algebra === AOT === 150/156/200 B W^X RX === Emergent Markov).
 * Dual Jitter & d|c Gen-4 Non-Regression (G_perf): Preserves intrinsic integer/rational beat jitter ([10, 10] vs [10, 11], Lambda_ij, Delta chi^lag) bit-for-bit while matching or beating rpoyau/dec@797d790b silicon jitter and memory floors (<= 16 B 0_D register scratch, <= 128 retained 64 B cells/owner, 2,048 KiB & 8,192 KiB hard stacks, ao p99 cut-to-cut jitter <= dec Gen-4).
-* Disjoint expr vs. predicate, Turnstile ⊢, & Canonical GATE_FAIL: Comparisons live strictly in predicate (zero boolean value types); ⊢ (|-) is exclusively the relational addr turnstile (⇒/=> for stage commitments, ⊣/-| for refusal gates); single-line GATE_FAIL stage=<lex|parse|check|verify|arena> gate=<code> file_id=<id> line=<line> col=<col> preserves 201–207, 301–306, 311–322, 401–499, 601–609, 611–619, 621–629, 641–649, and 651–659.
+* Disjoint expr vs. predicate, Reserved Operator Words, Turnstile ⊢, & Canonical GATE_FAIL: Comparisons live strictly in predicate (zero boolean value types); the 10 word-spelled logical/expression operators and primitive value atoms (and, or, not, div, dot, sum, yro, vkick, flip0H, pass0) are lexically excluded from ? ID ? so derivations == 1 holds globally in pure EBNF without contextual parser tie-breaks (misusing a reserved operator/atom word in a declaration identifier slot traps stage=parse gate=203); semantic and arena checks (V02, V05, V06) unwrap arbitrary parenthesized AST expressions; ⊢ (|-) is exclusively the relational addr turnstile (⇒/=> for stage commitments, ⊣/-| for refusal gates); single-line GATE_FAIL stage=<lex|parse|check|verify|arena|algebra|markov> gate=<code> file_id=<id> line=<line> col=<col> preserves 201–207, 301–306, 311–322, 401–499, 601–609, 611–619, 621–629, 641–649, and 651–659.
 4. Bootstrap & Consolidation Roadmap
-9. Stage A0 (Complete R01–R08 .ao v0.1 Spec, 126-Rule Grammar, DPS Cell ABI & dec-ciq-baseline.json): Lock 126-rule unambiguous .ao v0.1 EBNF (derivations == 1), 13-field 64-byte DPS self-pruning cell + relational addr ABI, five primitives + six O(1) cell projectors, 4 zero-array litmus fixtures + C01–C07 / V01–V06 negative corpus, and capture read-only baselines/dec-ciq-baseline.json on dec@797d790b + ciq@05f835b6.
-10. Stage A1 (Seed Compiler, DPS Arena & Tri-Projection Kernel): Bootstrap Stage-0 ao frontend, static V05/V06 DPS two-cursor + move-only SPSC /between/* self-pruning arena lowering, and tri-projection kernel directly from sealed rpoyau/dec@797d790b + rpoyau/ciq@05f835b6 (zero foreign tools) under 2,048 KiB / 8,192 KiB hard stacks.
-11. Stage A2 (Self-Hosted Fixed Point, W^X JIT & G_perf Proof): Converge two-root Stage-A -> Stage-B == Stage-C ao + 150/156/200-byte W^X RX JIT (Seccomp=2, NoNewPrivs=1), proving Algebra === AOT === W^X JIT === Emergent Markov and zero jitter/memory/cell-count regression vs. dec-ciq-baseline.json.
+9. Stage A0 (Complete R01–R10 .ao Spec, 126-Rule Grammar, DPS Cell ABI & dec-ciq-baseline.json): Lock 126-rule unambiguous .ao EBNF (derivations == 1), 13-field 64-byte DPS self-pruning cell + relational addr ABI, five primitives + six O(1) cell projectors, 4 zero-array litmus fixtures + C01–C07 / V01–V06 negative corpus, and capture read-only baselines/dec-ciq-baseline.json on dec@797d790b + ciq@05f835b6.
+10. Stage A1 (Clean-Break Disposable std-Only Rust Stage-0 bootstrap/, Direct .ao Modules, DPS Arena, Tri-Projection & Self-Woven ao weave): Synchronize SPEC.md, spec/grammar/ao.ebnf, spec/ir/soliton-cell.layout, tests/corpus/{pos,neg}/*.ao, and race-free tools/baseline.sh directly in place, retire tools/negative.dec, build the deterministic two-root std-only Rust Stage-0 seed (bootstrap/ -> _build/bin/ao, 0 external crates, 0 f32/f64, 6-pass sequential SELF arena munmap AO1ARENA 1, 0 active leases on dec/ciq), author initial self-hosting compiler/*.ao + runtime/*.ao modules (0 intermediate .dec compiler code), implement AST-unwrapped static V02/V05/V06 DPS two-cursor + move-only SPSC /between/* self-pruning arena lowering, prove Algebraic (601–609) === AOT (621–629) === Emergent Markov (611–619) tri-projection parity, and implement ao weave (jitui.html / Typst / jitcli.txt) over self-woven docs/ao_manual.ao (V04 = 304, digest_on === digest_off === digest_swap) under 2,048 KiB / 8,192 KiB hard stacks.
+11. Stage A2 (Self-Hosted .ao Fixed Point, Self-Woven Manual, W^X JIT, G_perf Proof & bootstrap/ Quarantine Purge): Complete the self-hosted .ao compiler, runtime, and ao weave documentation pipeline (compiler/*.ao + runtime/*.ao + docs/ao_manual.ao), converge two-root Stage-0 (Rust bootstrap/) -> Stage-A -> Stage-B == Stage-C ao + 150/156/200-byte W^X RX JIT (Seccomp=2, NoNewPrivs=1) proving Algebra === AOT === W^X JIT === Emergent Markov, byte-identical self-woven jitui.html / PDF / jitcli.txt across Stage-B == Stage-C, and zero jitter/memory/cell-count regression vs. dec-ciq-baseline.json, and quarantine bootstrap/ + tools/*.dec out of active dev (git rm -r bootstrap/ tools/*.dec -> read-only ao/tasks/legacy-quarantine/bootstrap/) so active rpoyau/ao dev is 100% pure self-hosted .ao.
 12. Stage A3 (Oracle Parity, Kai & aod-net Cutover): Reproduce accepted Task 13 (05f835b6) four editions (Main 58p, Manual I 6p, Manual II 5p, Manual III 3p) and 522+ exact refusals natively in .ao (retiring bind.sh, prepare.sh, and writer.dec), and run standalone Kai (<= 1,024 B) and aod-net DN02 directly on ao substrates.
 
 
-5. Formal .ao v0.1 Core EBNF (126 Reachable Rules, derivations == 1)
+5. Formal .ao Core EBNF (126 Reachable Rules, Global derivations == 1)
 
 
-(* spec/grammar/ao-v0.1.ebnf — Unified Unambiguous a|Ω (.ao) v0.1 Grammar *)
-(* Entry point: module. 126 reachable rules, unique derivation == 1.      *)
+
+(* spec/grammar/ao.ebnf — Unified Unambiguous a|Ω (.ao) Grammar *)
+
+
+(* Entry point: module. 126 reachable rules, global derivations == 1. *)
 
 
 module          = [ doc ], substrate_decl, { import_decl }, top_decl, { top_decl } ;
@@ -419,7 +422,9 @@ qual_id         = id, { ".", id } ;
 qual_id_list    = qual_id, { ",", qual_id } ;
 
 
-id              = ? ID ? ;         (* [A-Za-z_][A-Za-z0-9_]* ; keywords contextual *)
+
+
+id              = ? ID ? ;         (* [A-Za-z_][A-Za-z0-9_]* \ { "and", "or", "not", "div", "dot", "sum", "yro", "vkick", "flip0H", "pass0" } ; decl keywords contextual *)
 path            = ? PATH ? ;       (* cleanname (/seg)+ ; //, ./, ../ trap C02=202 *)
 
 

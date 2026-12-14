@@ -227,23 +227,54 @@ struct Window:
     overhang: num
     payable: num
     current: num
+    coupled: num
+    shedded: num
 
 dec positive(x: num) -> num:
     select(x > 0, x, 0)
 
-# Evaluate only admissible tuples. Unwitnessed signed propagation is
-# refused separately from a measured open crossing with zero local bips.
+# Guard each non-clipped predicate independently. Clipped overhang
+# can be present while the payable surplus is still exactly zero.
 dec classify(p: num, m: num, flashes: num, lines: num, width: num, cap: num) -> Window:
     assert width > 0 and cap >= 0 and p >= 0 and m >= 0 and flashes >= 0 and lines >= 0
     let active = p + m
     let pressure = 3 * select(active < width, active, width)
     let overhang = 3 * positive(active - width)
     let payable = positive(pressure - cap)
-    let quiet = select(flashes == 0, 1, 2)
-    let seated = select(p == m, 3, select(lines > 0, 4, 0))
-    let kind = select(payable > 0, 5, select(active == 0, quiet, seated))
-    assert kind > 0 and (kind != 2 or lines == 0)
-    Window(kind, pressure, overhang, payable, (p - m) / width)
+    let admitted = overhang == 0 and pressure <= cap
+    let coast = admitted and active == 0 and flashes == 0
+    let sensor = admitted and ((active == 0 and flashes > 0) or (active > 0 and p != m and lines == 0))
+    let pair = admitted and active > 0 and p == m
+    let wave = admitted and active > 0 and p != m and lines >= 1
+    let clipped = pressure > cap or overhang > 0
+    assert clipped == (active > width or 3 * active > cap)
+    assert coast + sensor + pair + wave + clipped == 1
+    let kind = coast + 2 * sensor + 3 * pair + 4 * wave + 5 * clipped
+    let coupled = pair or wave or (clipped and lines >= 1)
+    let shedded = sensor or clipped or ((pair or wave) and flashes > 0)
+    Window(kind, pressure, overhang, payable, (p - m) / width, coupled, shedded)
+
+dec clip_splits(p: num, width: num, pressure: num, q: num, x: num) -> num:
+    let w = classify(p,9-p,0,0,width,18)
+    assert w.regime == 5 and w.coupled == 0 and w.shedded == 1
+    assert w.pressure == pressure and w.overhang == q and w.payable == x
+    assert w.current == (2*p-9)/width
+    select(p == 9, 1, 1 + clip_splits(p+1,width,pressure,q,x))
+
+dec boundary_case(w: Window, kind: num, shed: num, coupled: num) -> num:
+    assert w.regime == kind and w.shedded == shed and w.coupled == coupled
+    1
+
+dec boundaries() -> num:
+    let a = boundary_case(classify(0,0,0,0,6,18),1,0,0) + boundary_case(classify(0,0,31,0,50,18),2,1,0)
+    let b = boundary_case(classify(4,1,0,0,6,18),2,1,0) + boundary_case(classify(3,3,0,0,6,18),3,0,1)
+    let c = boundary_case(classify(3,3,1,0,6,18),3,1,1) + boundary_case(classify(4,2,0,1,6,18),4,0,1)
+    let d = boundary_case(classify(2,4,1,1,6,18),4,1,1) + boundary_case(classify(4,5,0,1,6,18),5,1,1)
+    let e = boundary_case(classify(5,4,0,1,6,18),5,1,1) + boundary_case(classify(4,4,0,1,8,18),5,1,1)
+    let f = boundary_case(classify(8,3,0,1,8,18),5,1,1) + boundary_case(classify(4,5,0,0,9,27),2,1,0)
+    let g = boundary_case(classify(1,1,0,1,6,18),3,0,1) + boundary_case(classify(1,0,0,0,1,0),5,1,0)
+    let h = boundary_case(classify(2,2,0,0,6,18),3,0,1) + boundary_case(classify(5,3,0,2,8,25),4,0,1)
+    a + b + c + d + e + f + g + h
 
 dec retained_duad(p: num, m: num, lines: num) -> num:
     select(p == m and lines == 0, 0, p + m)
@@ -430,6 +461,8 @@ dec main() -> ():
     assert check_registers() == 0
     assert check_addresses() == 0
     assert check_windows() == 0
+    assert clip_splits(0,2,6,21,0) + clip_splits(0,4,12,15,0) + clip_splits(0,6,18,9,0) + clip_splits(0,9,27,0,9) == 40
+    assert boundaries() == 16
     assert check_dps(size) == 0
     assert check_fold_and_store() == 0
     assert stokes(0,0) == 216
@@ -438,5 +471,5 @@ dec main() -> ():
     assert overlay_masks(0,1) == 0
     assert write_stdout("layout fields=13 bytes=64 natural_alignment=1 source_sections=6,1.2,2\n") > 0
     assert write_stdout("RX ops=6 Q4=16/32/24/8/1 members=81 Euler=1 vectors=608 controls=4\n") > 0
-    assert write_stdout("model rank_limit=32 stack_bound=8448 regimes=5 ring_bytes=8192 regions=3\n") > 0
+    assert write_stdout("model rank_limit=32 stack_bound=8448 regimes=5 RC038=40 boundaries=16 ring_bytes=8192 regions=3\n") > 0
     assert write_stdout("model stokes_cancellations=216 horizon_slots=8256 spsc_traces=32 overlay_probes=2048\n") > 0

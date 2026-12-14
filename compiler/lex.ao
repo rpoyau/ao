@@ -1,0 +1,26 @@
+"""Read one word per frame. Classify operator words before handing an identifier to the parser. Normalize the two literal glyphs to the same classes as their ASCII spellings."""
+substrate host
+wiring Ingress:
+    mount fd_stream(fd = 0) at /between/words as soliton<trit>
+    mount fd_stream(fd = 1) at /between/classes as soliton<trit>
+rule lexical_class(word: soliton<trit>) -> soliton<trit>:
+    resonate word:
+        | "and" => "AND"
+        | "or" => "OR"
+        | "not" => "NOT"
+        | "div" => "DIV"
+        | "dot" => "DOT"
+        | "sum" => "SUM"
+        | "yro" => "YRO"
+        | "vkick" => "VKICK"
+        | "flip0H" => "FLIP"
+        | "pass0" => "PASS"
+        | "⊙" => "PASS"
+        | "↺" => "FLIP"
+        | candidate => "ID"
+scope Words at SELF ⊢ e1 over (0, open]:
+    in /between/words as soliton<trit>
+    out /between/classes as soliton<trit>
+    at Classify:
+        unspool /between/words => next word
+        respool lexical_class(word) => next /between/classes

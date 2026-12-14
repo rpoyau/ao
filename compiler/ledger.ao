@@ -1,0 +1,15 @@
+"""Read a pass journal through a passive tap. Measure live state from the materialized cell count. A sample can be released only after its full high-water extent has been accounted for."""
+substrate surface
+rule occupied(nodes: soliton<trit>) -> num:
+    yield 64 * #nodes
+view PassLedger over Journal at SELF ⊢ e1 over (0, 6]:
+    tap /between/passes as soliton<trit>
+    at Inspect:
+        tap /between/passes => observe nodes
+        occupied(nodes) => observe live_bytes
+        surface ledger of live_bytes
+    audit:
+        live_bytes <= 100663296
+binding Memory over PassLedger:
+    read charge from PassLedger.live_bytes as num
+    require charge >= 0

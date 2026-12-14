@@ -1,50 +1,64 @@
 #!/bin/sh
-# Run inside each stack profile with original seed worktrees mounted read-only.
+# Audit the parent directly from objects. No network or external seed needed.
 set -eu
 export LC_ALL=C GIT_OPTIONAL_LOCKS=0
 ulimit -c 0
-d=$1 c=$2 k=$3 work=$4
-limit=$(ulimit -Ss)
-test "$limit" = "$(ulimit -Hs)"
-case $limit in 2048|8192) ;; *) exit 1 ;; esac
-printf 'stack_kib=%s core=%s locale=%s\n' "$limit" "$(ulimit -c)" "$LC_ALL"
-verify_root() {
-    test "$(git -C "$1" rev-parse HEAD)" = "$3"
-    test "$(git -C "$1" rev-parse "refs/remotes/origin/$2")" = "$3"
-    git -C "$1" -c core.fsmonitor=false status --porcelain=v1 --untracked-files=all > "$work/status"
-    test -s "$work/status" && { cat "$work/status" >&2; exit 1; }
-    printf '%s %s clean\n' "$2" "$3"
-}
-verify_root "$d" dev 797d790b7d3db8c295f5f721bcff873a06ba5cff
-verify_root "$c" dev 05f835b6634471a8fa778274b9973c2a797da2de
-verify_root "$k" main b58c2ba8aacba4dfd3931072b84845e610fd8ebc
-check_hash() {
-    actual=$(sha256sum "$1")
-    test "${actual%% *}" = "$2"
-    printf '%s %s\n' "$2" "${1##*/}"
-}
-check_hash "$d/_build/bin/dec" d365e182bf3c0737f724e7bcf052f1651d83665b34461bdbf9336f94d66b84ad
-check_hash "$c/_build/bin/ciq" 5dffeebcab7a48479d98655ed95a783d00829b7456e7cef697f2f0dcd0449f62
-check_hash "$c/_build/bin/typst" 61f743dccaaf7d763072ae046ad71f2303752e78d499d319043248f894602f45
-test "$(wc -c < "$d/_build/bin/dec")" -eq 1246026
-test "$(wc -c < "$c/_build/bin/ciq")" -eq 1849887
-for root in one two; do
-    for stage in b c; do cmp "$d/_build/bin/dec" "$d/_build/d4/$root/stage-$stage"; done
-    for stage in B C; do cmp "$c/_build/bin/ciq" "$c/_build/p7_aod_03-final/promoted/$root/ciq-$stage"; done
-done
-printf 'two_roots B=C=installed dec ciq\n'
-(
-    cd "$c"
-    git ls-files > "$work/tracked"
-    grep -Ev '^(_build/|tasks/patches/|tasks/reports/)' "$work/tracked" | sort > "$work/canonical"
-    test "$(wc -l < "$work/canonical")" -eq 1039
-    xargs -d '\n' sha256sum < "$work/canonical" > "$work/hashes"
-    while read -r digest name; do printf '%s\000%s\n' "$name" "$digest"; done < "$work/hashes" > "$work/ciq.tree"
-    check_hash "$work/ciq.tree" 2e238b01fa33a0f5623b7ff2dce7889a2940be1fbcc4a9e69c8b457d648092ca
-)
-check_hash SPEC.md c1da568ef134e45f3fd14afbeae659f09b6b779ab03037ba6bf452814476d0ad
-check_hash spec/grammar/ao-v0.1.ebnf 16a52567a43399eb0982cc24a9864333a80b6961b9cf67ad51311c9a0bef9a8e
-check_hash baselines/dec-ciq-baseline.json 4b12a003dd838cf6a52cb06963a625ff1adaac65d74f095fac33aca42770ff5a
-find . -path ./.git -prune -o \( -name Cargo.toml -o -name '*.rs' -o -name '*.c' -o -name '*.S' -o -name '*.py' -o -name '*.js' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.ts' -o -name package.json -o -path '*/.github/workflows' \) -print > "$work/foreign"
-if test -s "$work/foreign"; then cat "$work/foreign" >&2; exit 1; fi
-printf 'foreign=0\n'
+cd "$(dirname "$0")/.."
+stack=$(ulimit -Ss)
+test "$stack" = "$(ulimit -Hs)"
+case "$stack" in 2048|8192) ;; *) exit 2 ;; esac
+test "$(uname -sm)" = 'Linux x86_64'
+work=$(mktemp -d "${TMPDIR:-/tmp}/ao-preflight.XXXXXXXX")
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+base=5f07064d109fe4fbd0530b5a4b27f0d87922c66c
+git merge-base --is-ancestor "$base" HEAD
+test "$(git rev-parse "$base^{tree}")" = b15335cd37ad88c854f0767b179cbb62c7051798
+git ls-tree -r --name-only "$base" | sort > "$work/parent"
+test "$(wc -l < "$work/parent")" -eq 88
+while IFS= read -r path; do
+    git show "$base:$path" > "$work/file"
+    printf '%s\0%s\n' "$path" "$(sha256sum < "$work/file" | cut -d' ' -f1)"
+    case "$path" in tests/corpus/neg/*.ao) cmp "$work/file" "$path" ;; esac
+done < "$work/parent" > "$work/index"
+test "$(sha256sum < "$work/index" | cut -d' ' -f1)" = 15f49215e250edebb87c1982a23e4597eb4847dfe62be4026d1e4656db340912
+sha256sum --check --status - <<'PINS'
+521006925e39896c056120f88ffa4761b95c3d521c72f7dfa195e3e04dec76f4  SPEC.md
+4e54e5fc80b3fe7186112f50930c29d2a261d160808452b7ed57c854496bf661  spec/grammar/ao.ebnf
+c89bd33031e14fa154835517be3de4d377fb27a2ce4b668a023b18e54ef029f9  spec/ir/soliton-cell.layout
+4b12a003dd838cf6a52cb06963a625ff1adaac65d74f095fac33aca42770ff5a  baselines/dec-ciq-baseline.json
+PINS
+if test -n "${AO_SPEC:-}"; then cmp "$AO_SPEC" SPEC.md; fi
+if test -n "${TYPST:-}"; then
+    test "$(sha256sum < "$TYPST" | cut -d' ' -f1)" = 61f743dccaaf7d763072ae046ad71f2303752e78d499d319043248f894602f45
+fi
+{
+    sed -n '/6\. Reconciled 64-Byte/,$p' SPEC.md | sed '1s/^.*6\. Reconciled/6. Reconciled/; $d'
+    printf '\r\n'
+    sed -n '/^1\.2 Six O(1) Cell-Count/,/^3\. Native Tri-Projection/p' SPEC.md | sed '$d'
+} > "$work/layout"
+cmp spec/ir/soliton-cell.layout "$work/layout"
+sed -n '/(\* spec\/grammar/,/^dedent .*DEDENT/p' SPEC.md | tr -d '\r' | sed '/^$/d;1s/^[^(]*//' > "$work/grammar"
+cmp spec/grammar/ao.ebnf "$work/grammar"
+test ! -e tests/a1
+test ! -e .github/workflows
+test ! -e tools/negative.dec
+git ls-files --cached --others --exclude-standard | sort -u > "$work/tree"
+test "$(grep -c '\.ebnf$' "$work/tree")" = 1
+test "$(grep -c '^tests/corpus/pos/.*\.ao$' "$work/tree")" = 9
+test "$(grep -c '^tests/corpus/neg/.*\.ao$' "$work/tree")" = 110
+while IFS= read -r f; do
+    test -f "$f" && test ! -L "$f" || exit 1
+    case "$f" in
+        bootstrap/src/*.rs|bootstrap/Cargo.toml|bootstrap/Cargo.lock) ;;
+        *.rs|*Cargo.toml|*Cargo.lock|*.c|*.S|*.s|*.py|*.ts|*.js|*.cpp|*.mjs|*/build.rs|compiler/*.dec|runtime/*.dec|.github/workflows/*|_build/*)
+            echo "prohibited source $f" >&2; exit 1 ;;
+    esac
+    case "$f" in */build.rs|build.rs) exit 1 ;; esac
+    test "$(od -An -tx1 -N4 "$f" | tr -d ' ')" != 7f454c46
+done < "$work/tree"
+if grep -REn 'f32|f64|proc_macro' bootstrap/src; then exit 1; fi
+test "$(grep -c '^\[\[package\]\]' bootstrap/Cargo.lock)" = 1
+grep -qx '\[dependencies\]' bootstrap/Cargo.toml
+test "$(cargo tree --manifest-path bootstrap/Cargo.toml --offline --frozen --depth 1 --prefix none | wc -l)" = 1
+printf 'stack_KiB=%s parent=%s files=88 spec=match grammar=match layout=match frozen=match foreign=0 crates=0 floats=0 elf=0\n' "$stack" "$base"

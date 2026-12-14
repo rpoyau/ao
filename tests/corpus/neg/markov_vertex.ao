@@ -1,0 +1,4 @@
+substrate pure
+scope Premature over (0, 8]:
+    at Cut:
+        bare_vertex(0t00++) => observe collapsed
