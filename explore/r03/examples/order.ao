@@ -1,0 +1,17 @@
+field Origin at SELF:
+    respool "ab" => next /between/first
+    respool "ba" => next /between/second
+field Boundary at SELF:
+    unspool /between/first into a
+    unspool /between/second into b
+    cells a => observe leftCells
+    cells b => observe rightCells
+    flux a => observe leftFlux
+    flux b => observe rightFlux
+    current a => observe leftCurrent
+    current b => observe rightCurrent
+    respool a against b => next /between/difference
+field Observer at SELF:
+    unspool /between/difference into r
+    flux r => observe net
+    expose r => observe unmatched

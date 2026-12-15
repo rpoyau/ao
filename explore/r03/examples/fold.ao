@@ -1,0 +1,21 @@
+field Prepare at SELF:
+    respool 4 => next /between/left
+    respool 4 => next /between/right
+    respool 1 => next /between/other
+
+field Inside at SELF:
+    unspool /between/left into left
+    unspool /between/right into right
+    respool left against right => next /between/inside
+
+field Outside at SELF:
+    unspool /between/inside into inner
+    unspool /between/other into other
+    current inner => observe balance
+    visits inner => observe crossings
+    respool inner against other => next /between/outer
+
+field Surface at SELF:
+    unspool /between/outer into result
+    expose result => observe reading
+    visits result => observe crossings

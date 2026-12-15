@@ -1,0 +1,15 @@
+field Sources at SELF:
+    respool "hello" => next /between/voice
+    respool "help" => next /between/reference
+
+field Compare at SELF:
+    unspool /between/voice into voice
+    unspool /between/reference into anchor
+    respool voice against anchor => next /between/change
+    expose voice => observe full
+
+field Read at SELF:
+    unspool /between/change into difference
+    expose difference => observe remaining
+    current difference => observe signed
+    visits difference => observe traffic

@@ -1,0 +1,17 @@
+field Sources at SELF:
+    respool 2/3 => next /between/incident
+    respool 1/2 => next /between/retained
+
+field Balance at SELF:
+    unspool /between/incident into incoming
+    unspool /between/retained into reference
+    incoming --(RCD)--> reference => offer contact
+    respool incoming against reference => next /between/remainder
+
+field Lens at SELF:
+    unspool /between/remainder into r
+    cells r => observe support
+    visits r => observe transport
+    flux r => observe byFrame
+    current r => observe signed
+    expose r => observe result

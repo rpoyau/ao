@@ -1,0 +1,12 @@
+field Seed at SELF:
+    respool "aΩa" => next /between/source
+
+field Relay at SELF:
+    unspool /between/source into received
+    respool received => next /between/returning
+
+field Listener at SELF:
+    unspool /between/returning into received
+    flux received => observe packet
+    rate received => observe average
+    expose received => observe spelling
