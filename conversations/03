@@ -1,0 +1,88 @@
+KAI1 03 2fc2694792b44b937db5535f32eb1ba7fa457a91d726580181cafcd105d9c231
+V geometry 1
+F focus R04 tests words and symbols on manual traces. Preserve the order of contacts through exposure.
+Q open Which ordered motifs remain recoverable under intrinsic jitter across admitted folds?
+R wire RC-032 current 13 and peer -13. The joint boundary cancels each cut.
+A source User turn lines 1 to 5. Edited test record follows. Project excerpts only.
+A upstream rpoyau/aod dev 62cae8e03aa104f29410549f142bcd95cd55d6cd
+A kai rpoyau/kai b58c2ba8aacba4dfd3931072b84845e610fd8ebc
+--
+Topology fractal tesseract with jitter ..
+Markovian stochastics emergent fourier emergent ..
+The motifs of relations..
+Literals a string/num is encoded as this ..
+Of course ao has work for the aod manual ...use Kai to store conversations in git and let's test this lang concept labels symbols choosen for readability
+
+R04 observation, AO language exploration only
+
+Labels remain provisional. Test flux and current alongside Φ and J. Both read the same oriented history. The paired surface uses an explicit structural hinge and keeps both input orientations. A comparison can therefore admit opposing contributions without an arithmetic subtraction verb. A hinge in source does not certify a return.
+
+The two manual pages below parse to identical fields. They read the recorded RC-032 two-sided wire at cuts 52 to 55. Net current 13 and -13, two-sided magnitude 26. The enclosing flux vanishes at every cut. Transition counts and Fourier coefficients are downstream readings. Replacing a physical test by a generated transition rule would defeat the experiment.
+
+Literal test. Turn the three ordered occurrences of Kai around and recover iaK with equal current. The graph reader follows relations after all host IDs and arc insertion order are shuffled. Eight arbitrary ordered contacts allow one proposed Unicode catalogue. Requiring consecutive Hamming-one steps gives only 64 self-avoiding path shapes for eight distinct sites. Those are two separate conventions. Synthetic delivery lag is not intrinsic successor jitter.
+
+Words
+field Wire at SELF:
+    unspool /between/wire into outward
+    unspool /between/electron into returnPath
+    flux outward => observe crossings
+    current outward => observe carried
+    current returnPath => observe returning
+    respool outward | 0_H | returnPath => next /between/enclosure
+
+field Enclosure at SELF:
+    unspool /between/enclosure into both
+    flux both => observe balance
+    current both => observe net
+    visits both => observe contributions
+
+Symbols
+field Wire at SELF:
+    unspool /between/wire into outward
+    unspool /between/electron into returnPath
+    Φ outward ⇒ observe crossings
+    J outward ⇒ observe carried
+    J returnPath ⇒ observe returning
+    respool outward | 0_H | returnPath ⇒ next /between/enclosure
+
+field Enclosure at SELF:
+    unspool /between/enclosure into both
+    Φ both ⇒ observe balance
+    J both ⇒ observe net
+    visits both ⇒ observe contributions
+
+Oriented ratio
+field Source at SELF:
+    respool 2/3 ⇒ next /between/outward
+    respool -1/2 ⇒ next /between/inward
+
+field Hinge at SELF:
+    unspool /between/outward into a
+    unspool /between/inward into b
+    respool a | 0_H | b ⇒ next /between/balance
+
+field Measure at SELF:
+    unspool /between/balance into total
+    J total ⇒ observe signed
+    visits total ⇒ observe contributions
+    expose total ⇒ observe ratio
+
+Word relay
+field Source at SELF:
+    respool "Kai" ⇒ next /between/source
+field Relay at SELF:
+    unspool /between/source into incoming
+    respool incoming ⇒ next /between/echo
+field Read at SELF:
+    unspool /between/echo into echo
+    cells echo ⇒ observe support
+    Φ echo ⇒ observe crossings
+    J echo ⇒ observe total
+    expose echo ⇒ observe spelling
+
+Recorded walk
+field Walk at SELF:
+    unspool /between/steps into trail
+    flux trail => observe orientations
+    current trail => observe displacement
+    rate trail => observe mean
