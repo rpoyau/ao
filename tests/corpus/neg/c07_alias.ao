@@ -1,3 +1,0 @@
-substrate pure
-rule f(a: soliton<trit>, b: soliton<trit>) -> num:
-    yield field_of(a, b, a)

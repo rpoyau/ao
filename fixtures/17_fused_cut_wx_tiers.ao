@@ -1,0 +1,30 @@
+"""
+Fixture 17 (Task 07 / Gate 20 / Falsifier F10):
+Fused-Cut 3-Tier W^X RX Lowering (Tier 0 SWAR, Tier 1 POPCNT, Tier 2 BMI1/BMI2),
+256+ multi-step cut programs (lengths 1..=31 mixing +eps/-eps/0_H/0_D and open/blocked adm_mask),
+64 fused cut+DN02 clips, LiveChamber continuous rollover batch equivalence, and
+instruction-boundary jump-bounds verification with VerifiedFusedBounds token.
+"""
+
+scope S_fused_cut_tiers: a17 ⊢ (
+    role = BETWEEN;
+
+    owner O_fused { scope = 171; anchor = 1710; };
+
+    mount /hw/caps => supervisor_isa_caps;
+    mount /hw/tier0 => tick_click_closure_bus;
+    mount /ctl/hw => tier_rebalance_thresholds;
+
+    fused_cut FC_main {
+        tier = tier2;
+        ops_len = 64;
+        jump_target = bounded_insn;
+    };
+
+    ! fused_cut_wx_tiers {
+        cut = FC_main;
+        sweep_programs = 256;
+        dn02_cuts = 64;
+        chamber_cycles = 32;
+    };
+)

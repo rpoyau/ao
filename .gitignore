@@ -1,2 +1,4 @@
-/_build/
-/bootstrap/target/
+/target/
+*.profraw
+*.profdata
+/baremetal-receipts/

@@ -1,4 +1,0 @@
-substrate surface
-edition Book:
-    table "Cells":
-        row "fake"

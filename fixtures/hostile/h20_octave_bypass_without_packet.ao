@@ -1,0 +1,9 @@
+"""
+Hostile h20 (Task 06 / Gate 19, Code 323): Closing an outer octave without a folded BetweenPacket MUST be rejected.
+"""
+
+scope S_h20_octave: a20 ⊢ (
+    role = BETWEEN;
+
+    octave_close { packet = none; };
+)

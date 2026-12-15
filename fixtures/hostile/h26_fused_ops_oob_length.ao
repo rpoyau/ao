@@ -1,0 +1,14 @@
+"""
+Hostile h26 (Task 07 / Gate 24 / F12):
+ops_len exceeding bounded fused cut limit (> 64) MUST fail closed (FUSED=328).
+"""
+
+scope S_h26: h26 ⊢ (
+    role = BETWEEN;
+
+    fused_cut FC_bad_len {
+        tier = tier2;
+        ops_len = 128;
+        jump_target = bounded_insn;
+    };
+)

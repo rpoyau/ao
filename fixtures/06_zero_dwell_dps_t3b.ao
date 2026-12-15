@@ -1,0 +1,30 @@
+"""
+Fixture 06 (Task 05 / Gate 8): Zero-Dwell DPS Two-Cursor Arena & Zero-Omitting .t3b Storage.
+Drives 10,000+ consecutive 0_D dwells across a closed Monon/Dion loop inside a per-SELF DPS
+arena: verifies 0 retained CommitTrace growth, 1-cycle scratch epoch reset (V05 = 305),
+exact m in {0, 2} parity, 0-byte 0_D storage in .t3b, and 0-alloc R \ s bitmask overlay.
+"""
+
+scope S_dps_t3b: a6 ⊢ (
+    role = SELF;
+
+    owner O_dps_a { scope = 61; anchor = 610; };
+    owner O_dps_b { scope = 62; anchor = 620; };
+
+    boundary B_dps: {
+        adm(e1; B_dps) = 1;
+        adm(e2; B_dps) = 1;
+        adm(0_H; B_dps) = 1;
+        adm(0_D; B_dps) = 1;
+    };
+
+    retain_ref { scratch_epoch = 2; current_epoch = 2; };
+    arena_write { caller = O_dps_a; target = O_dps_a; };
+
+    ? dps_zero_dwell_t3b {
+        owner_a = O_dps_a;
+        owner_b = O_dps_b;
+        boundary = B_dps;
+        dwell_burst = 10000;
+    };
+)

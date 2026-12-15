@@ -1,0 +1,4 @@
+# Hostile: generic id(args) function call forbidden (D1/G3)
+scope H02b: a0 |- (
+    compute(1, 2);
+)

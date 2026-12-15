@@ -1,0 +1,22 @@
+"""
+Hostile h29 (Task 08B / Gate 28-MS / F13):
+Attempting elastic memory extent growth while /ctl/mem adm == 0 (clamped) MUST fail
+closed with MEM_332_UNMOUNTED_OR_CLAMPED_BYPASS (gate 332).
+"""
+
+scope S_h29: h29 ⊢ (
+    role = SELF;
+
+    mount /between/mem => hypervisor_extent_port;
+    mount /ctl/mem => hypervisor_mem_valve;
+
+    ctl /ctl/mem { adm = 0; };
+
+    elastic_mem EM_bypass {
+        mount = /between/mem;
+        ctl = /ctl/mem;
+        baseline_extents = 1;
+        burst_extents = 4;
+        force_grow_when_clamped = true;
+    };
+)

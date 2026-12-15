@@ -1,4 +1,0 @@
-substrate pure
-scope Wave over (8, 3]:
-    at Cut:
-        1 => observe x

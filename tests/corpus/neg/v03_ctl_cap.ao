@@ -1,4 +1,0 @@
-substrate host
-wiring Reader:
-    mount fd_stream at /between/owner as soliton<trit>
-    ctl /between/owner set (cap = 129)

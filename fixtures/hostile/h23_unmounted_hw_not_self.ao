@@ -1,0 +1,19 @@
+"""
+Hostile h23 (Task 06 R01 / Gate 19 / F8d, Code 326): Invoking hw_jit without mounting
+/hw/caps, /hw/tier0, and /ctl/hw MUST fail closed with E_UNMOUNTED_HW_NOT_SELF (326).
+"""
+
+scope S_h23_unmounted: a23 ⊢ (
+    role = BETWEEN;
+
+    mount /ctl/hw => tier_thresholds;
+
+    hw_jit J_unmounted_hw {
+        caps = live_host;
+        tier = auto;
+        promote_max_rho_d = 2;
+        demote_min_rho_d = 8;
+        min_confirm_beats = 2;
+        rapl_source = none;
+    };
+)

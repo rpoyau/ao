@@ -1,0 +1,29 @@
+"""
+Fixture 18 (Task 07 / Gate 21 / Falsifier F11c):
+Dual-mode /hw/tier0 closed-loop verification: preserves deterministic 4-profile replay
+AND runs live-measured hardware RDTSCP + monotonic tick-click loop over fused 64-step cuts,
+driving live Tier 0 -> Tier 1 -> Tier 2 promotion under /hw/caps and controlled lag demotion
+under /ctl/hw with bit-identical cut output digests across every transition.
+"""
+
+scope S_live_hw_loop: a18 ⊢ (
+    role = BETWEEN;
+
+    owner O_hw_loop { scope = 181; anchor = 1810; };
+
+    mount /hw/caps => supervisor_isa_caps;
+    mount /hw/tier0 => tick_click_closure_bus;
+    mount /ctl/hw => tier_rebalance_thresholds;
+
+    live_hw_loop L_live {
+        caps = live_host;
+        ctl_check = verified;
+        promote_max_rho_d = 4;
+        demote_min_rho_d = 12;
+        min_confirm_beats = 2;
+    };
+
+    ! live_hw_tick_click_loop {
+        loop_cfg = L_live;
+    };
+)

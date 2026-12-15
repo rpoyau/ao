@@ -1,5 +1,0 @@
-substrate pure
-scope Wave over (0, 129]:
-    carrier x as soliton<trit> = 0t+
-    at Cut:
-        x => next x

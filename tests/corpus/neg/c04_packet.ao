@@ -1,3 +1,0 @@
-substrate pure
-rule id(x: packet<trit>) -> soliton<trit>:
-    yield x

@@ -1,0 +1,14 @@
+"""
+Hostile h25 (Task 07 / Gate 24 / F12):
+Malformed jump target outside emitted slice in fused_cut MUST fail closed (FUSED=327).
+"""
+
+scope S_h25: h25 ⊢ (
+    role = BETWEEN;
+
+    fused_cut FC_bad_jump {
+        tier = tier2;
+        ops_len = 16;
+        jump_target = unbounded_backward;
+    };
+)

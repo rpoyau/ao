@@ -1,0 +1,24 @@
+"""
+Hostile h24 (Task 06 R01 / Gate 19 / F8d, Code 304): Feeding passive /observe/rapl Q_ext
+telemetry back into live hw_jit tier selection MUST fail closed with V04=304.
+"""
+
+scope S_h24_rapl_v04: a24 ⊢ (
+    role = BETWEEN;
+
+    mount /hw/caps => supervisor_live_caps;
+    mount /hw/tier0 => tick_click_bus;
+    mount /ctl/hw => tier_thresholds;
+    mount /observe/rapl => passive_rapl_q_ext;
+
+    observe rapl_q_ext <= Phi_D;
+
+    hw_jit J_rapl_leak {
+        caps = live_host;
+        tier = auto;
+        promote_max_rho_d = 2;
+        demote_min_rho_d = 8;
+        min_confirm_beats = 2;
+        rapl_source = rapl_q_ext;
+    };
+)

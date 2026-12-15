@@ -1,3 +1,0 @@
-substrate host
-rule bad(x: num) -> num:
-    yield aod::sys(x)

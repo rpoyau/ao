@@ -1,3 +1,0 @@
-substrate host
-wiring Reader:
-    mount fd_stream at ./bad as soliton<trit>

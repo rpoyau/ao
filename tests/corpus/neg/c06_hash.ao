@@ -1,4 +1,0 @@
-substrate pure
-# invalid comment
-rule id(x: num) -> num:
-    yield x

@@ -1,0 +1,22 @@
+"""
+Hostile h22 (Task 06 R01 / Gate 19 / F8d, Code 325): Forcing Tier 2 BMI1/BMI2 when
+supervisor-mounted /hw/caps only exposes constrained (CAP_PORTABLE | CAP_POPCNT)
+MUST fail closed with E_UNEXPOSED_HW_CAP (325).
+"""
+
+scope S_h22_unexposed: a22 ⊢ (
+    role = BETWEEN;
+
+    mount /hw/caps => supervisor_constrained_caps;
+    mount /hw/tier0 => tick_click_bus;
+    mount /ctl/hw => tier_thresholds;
+
+    hw_jit J_illegal_force {
+        caps = constrained;
+        tier = tier2;
+        promote_max_rho_d = 2;
+        demote_min_rho_d = 8;
+        min_confirm_beats = 2;
+        rapl_source = none;
+    };
+)

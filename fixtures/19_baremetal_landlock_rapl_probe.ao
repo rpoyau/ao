@@ -1,0 +1,27 @@
+"""
+Fixture 19 (Task 07 / Gate 23 / Falsifier F12):
+Bare-Metal Fedora 45 Readiness Probe: exercises forked Seccomp + real Linux Landlock
+ruleset confinement (positive allow + negative forbidden openat denial when ABI >= 1,
+honest ENOSYS disclosure on VM), passive RAPL Q_ext energy_uj delta probe (V04 = 304,
+digest_on === digest_off), and verifies portable offline bare-metal kit artifacts.
+"""
+
+scope S_baremetal_probe: a19 ⊢ (
+    role = BETWEEN;
+
+    owner O_bm { scope = 191; anchor = 1910; };
+
+    mount /observe/rapl => passive_rapl_q_ext;
+
+    bare_metal_probe BM_fedora45 {
+        landlock = enabled;
+        rapl = passive_q_ext;
+        kit_offline = required;
+    };
+
+    observe rapl_q_ext <= Phi_D;
+
+    ! baremetal_landlock_rapl_probe {
+        probe = BM_fedora45;
+    };
+)

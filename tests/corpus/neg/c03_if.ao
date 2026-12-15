@@ -1,4 +1,0 @@
-substrate pure
-rule test(x: num) -> num:
-    if x:
-        yield x

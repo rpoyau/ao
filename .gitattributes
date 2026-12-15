@@ -1,8 +1,6 @@
-# The two authoritative text extracts have literal CRLF and table separators.
-SPEC.md -text -whitespace
-spec/ir/soliton-cell.layout -text -whitespace
-*.ebnf text eol=lf
 *.ao text eol=lf
-*.dec text eol=lf
+*.rs text eol=lf
 *.sh text eol=lf
+*.toml text eol=lf
+Cargo.lock text eol=lf
 *.json text eol=lf

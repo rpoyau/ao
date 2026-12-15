@@ -1,0 +1,4 @@
+# Hostile: ClosedWindow [u, v] passed to delta_bip forbidden
+scope H06: a0 |- (
+    ! delta_bip { walk = w1; window = [0, 6]; };
+)

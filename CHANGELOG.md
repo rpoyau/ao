@@ -6,6 +6,16 @@ The release number 0.1.0 denotes the unified .ao v0.1 language specification.
 
 ## [Unreleased]
 
+### Changed
+
+- Promoted the six-crate a|Ω 2.0 workspace to the repository root with
+  offline verification, natural-beat multicore measurements and NVMe probes.
+- Archived the complete Stage A1 source tree before retiring the old
+  bootstrap, tools, compiler, runtime and corpus. See README.md for the
+  verified archive and the retained Git revision.
+
+## Stage A1 snapshot (7e1bbd76) - 2026-12-14
+
 ### Added
 
 - Offline Rust seed under `bootstrap/`, six pass slabs, native ELF output,

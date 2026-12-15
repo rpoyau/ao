@@ -1,0 +1,34 @@
+"""
+Fixture 16 (Task 06 R01 / Gates 14 & 19 / Falsifiers F7 & F8):
+Exposure-Bounded 3-Tier Self-Learning W^X RX JIT over Supervisor-Mounted /hw/caps,
+/hw/tier0 (tick-click closure rho_D, r_e), /ctl/hw thresholds, quarantined passive
+/observe/rapl Q_ext (V04 = 304), 512+ unseen stateful Q4 sweep + 64 DN02 words, and
+all 4 closed-loop learning profiles (minimal, constrained, live_host, same_caps_lag_demotion).
+"""
+
+scope S_self_learning_jit: a16 ⊢ (
+    role = BETWEEN;
+
+    owner O_jit { scope = 161; anchor = 1610; };
+
+    mount /hw/caps => supervisor_isa_caps;
+    mount /hw/tier0 => tick_click_closure_bus;
+    mount /ctl/hw => tier_rebalance_thresholds;
+    mount /observe/rapl => passive_rapl_q_ext;
+
+    hw_jit J_self {
+        caps = live_host;
+        tier = auto;
+        promote_max_rho_d = 2;
+        demote_min_rho_d = 8;
+        min_confirm_beats = 2;
+        rapl_source = none;
+    };
+
+    observe rapl_q_ext <= Phi_D;
+
+    ? self_learning_jit_tiers {
+        jit = J_self;
+        dn02_words = 64;
+    };
+)

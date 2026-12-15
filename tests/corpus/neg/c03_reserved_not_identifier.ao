@@ -1,5 +1,0 @@
-"""Predicate probe."""
-substrate surface
-binding Check over Source:
-    read not from Source.field as num
-    require (not - 1) == 0

@@ -1,0 +1,44 @@
+"""
+Fixture 21 (Task 08B / Gate 26 / Falsifier F14):
+Wear-Safe Active Slower-Beat SSD /between/store & Non-Byte Relational Firewall:
+- Pure relational Fold^ / Expose_ envelopes above BETWEEN (zero byte/LBA/page/erase_block).
+- Cool-down residency filter keeps transient working cells in RAM.
+- Lossless Fold^ -> /between/store -> Expose_ round-trip + slower-beat rho^D lag
+  feeding exact rational k -> k+1 rebalancing.
+- Adversarial RAM-edge oscillating workload clamped by wide fold-count hysteresis
+  (0 thrash ping-pongs) and /ctl/store write-budget exhaustion (adm = 0 upward clamp).
+- Quarantined below-BETWEEN segment log proves 0 in-place overwrites, strictly
+  monotonic append offsets, 0 sub-block trickle flushes, clean segment discard on drain,
+  and V04 = 304 passivity on /observe/store (digest_on === digest_off).
+"""
+
+scope S_slower_beat_store: a21 ⊢ (
+    role = SELF;
+
+    owner O_store { scope = 211; anchor = 2110; };
+
+    mount /between/store => slower_beat_store_port;
+    mount /ctl/store => slower_beat_store_valve;
+    mount /observe/store => passive_store_telemetry;
+
+    ctl /ctl/store { adm = 1; };
+
+    store_beat SB_ssd {
+        mount = /between/store;
+        ctl = /ctl/store;
+        observe = /observe/store;
+        surface = relational_envelope;
+        min_residency_beats = 4;
+        spill_high_folds = 12;
+        recall_low_folds = 4;
+        cold_envelopes = 16;
+        oscillation_beats = 64;
+        write_budget_blocks = 5;
+    };
+
+    observe store_tap <= Phi_D;
+
+    ! store_beat_audit {
+        target = SB_ssd;
+    };
+)

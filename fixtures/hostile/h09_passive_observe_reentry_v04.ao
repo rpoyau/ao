@@ -1,0 +1,5 @@
+# Hostile: passive observe sink re-entering expression forbidden (V04 = 304)
+scope H09: a0 |- (
+    observe leaked_tap <= J_D;
+    ? mirror_check { carrier = leaked_tap; };
+)

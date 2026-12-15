@@ -1,4 +1,0 @@
-substrate pure
-rule Probe() -> num:
-    let sum = 1
-    yield 1

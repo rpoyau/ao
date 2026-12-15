@@ -1,0 +1,4 @@
+# Hostile: positional subscript indexing xs[0] forbidden (C04 = 204)
+scope H03b: a0 |- (
+    xs[0]
+)

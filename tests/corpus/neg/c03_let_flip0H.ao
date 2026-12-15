@@ -1,4 +1,0 @@
-substrate pure
-rule Probe() -> num:
-    let flip0H = 1
-    yield 1

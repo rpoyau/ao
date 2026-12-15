@@ -1,0 +1,15 @@
+"""
+Hostile Fixture h30: Shared Mutable Cross-SELF Mutex / Pointer Declaration Across Cores (Task 08A, MC=330)
+Must fail closed at static firewall with MC_330_SHARED_MUTEX_CROSS_SELF.
+"""
+
+scope H30_shared_mutex: a30 ⊢ (
+    role = BETWEEN;
+    multicore_mesh M_bad {
+        cores = 2;
+        cuts = 1000;
+        packets_per_open_cut = 100;
+        causal_mode = dual_deterministic_and_live;
+        sync_kind = shared_mutex;
+    };
+)

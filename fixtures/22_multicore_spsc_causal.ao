@@ -1,0 +1,24 @@
+"""
+Fixture 22: Lock-Free Core-Per-SELF Multicore Wait-Free SPSC & Dual Causal Modes (Task 08A, G27, F15)
+Spawns >= 2 pinned per-SELF threads coupled over #[repr(align(64))] wait-free SPSC /between/* rings;
+proves bit-identical 1-core === 2-core deterministic cut-epoch equivalence over 1,000+ cuts and
+100,000 cross-core flat packets with 0 corruption and mid-stream /ctl Op_e = 1, plus live async
+asymmetric load generating measurable cross-core rho^D lag & conserved SheddicPath.
+"""
+
+scope S22_multicore: a22 ⊢ (
+    role = BETWEEN;
+    mount /between/ab => spsc_ab;
+    mount /between/ba => spsc_ba;
+    mount /ctl/mesh => mesh_ctl;
+
+    multicore_mesh M_dual {
+        cores = 2;
+        cuts = 1000;
+        packets_per_open_cut = 100;
+        causal_mode = dual_deterministic_and_live;
+        sync_kind = wait_free_spsc;
+    };
+
+    ! multicore_spsc_causal { mesh = M_dual; };
+)

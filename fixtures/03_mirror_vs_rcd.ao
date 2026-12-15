@@ -1,0 +1,64 @@
+"""
+Fixture 03 (R01): Isolated C_{i,0} Mirror Invariance vs. Real Two-Owner BETWEEN
+Coupled 1+1 Directional RCD, Trace-Derived DN02 Window Clipping, and Independent
+Vertex-Divergence vs. Boundary-Flux Stokes Verification (Gate 3).
+"""
+
+scope S_mirror_rcd: a2 ⊢ (
+    role = BETWEEN;
+
+    owner O_left { scope = 101; anchor = 101; };
+    owner O_right { scope = 102; anchor = 102; };
+
+    boundary B_iso_single: {
+        adm(e1; B_iso_single) = 1;
+        adm(0_H; B_iso_single) = 1;
+        adm(0_D; B_iso_single) = 1;
+        w(-eps; B_iso_single) = 1;
+        w(0_D; B_iso_single) = 1;
+        w(+eps; B_iso_single) = 1;
+    };
+
+    # Owner A admits 0_D (m = 2 reflection); Owner B blocks 0_D (m = 0 reflection) -> real directional asymmetry!
+    boundary B_peer_a: {
+        adm(e1; B_peer_a) = 1;
+        adm(e2; B_peer_a) = 1;
+        adm(0_H; B_peer_a) = 1;
+        adm(0_D; B_peer_a) = 1;
+    };
+
+    boundary B_peer_b: {
+        adm(e1; B_peer_b) = 1;
+        adm(e2; B_peer_b) = 1;
+        adm(0_H; B_peer_b) = 1;
+        adm(0_D; B_peer_b) = 0;
+    };
+
+    carrier c_iso = [ ε | 0_H | -ε ];
+    walk w_iso owner O_left on B_iso_single lineage 20 from 0: ε@e1 ⇝ 0_H ⇝ -ε@e1;
+
+    # Real committed trace with 4 +eps and 5 -eps edge steps (no hardcoded query counts!)
+    walk w_dn02 owner O_left on B_peer_a lineage 23 from 0:
+        +eps@e1 ~> 0_H ~> -eps@e1 ~> +eps@e2 ~> 0_H ~> -eps@e2 ~>
+        +eps@e1 ~> -eps@e2 ~> +eps@e1 ~> -eps@e1 ~> -eps@e2;
+
+    # Real committed walk with both an interior Q4 edge (0000->0001 inside R={0000,0001}) and boundary crossing (0001->0011)
+    walk w_stokes owner O_left on B_peer_a lineage 24 from 0: +eps@e1 ~> +eps@e2 ~> 0_H ~> -eps@e2;
+
+    contact c_support = [1, 14];
+    returns r_window = (0, 14];
+
+    ? mirror_check { boundary = B_iso_single; walk = w_iso; carrier = c_iso; };
+    ? rcd_between {
+        boundary_a = B_peer_a;
+        boundary_b = B_peer_b;
+        dwells_a = 2;
+        dwells_b = 2;
+        phase_a_num = 1;
+        phase_a_den = 4;
+        phase_b_num = 0;
+        phase_b_den = 1;
+    };
+    ! dn02_clip { walk = w_dn02; width_a = 6; width_b = 9; grant = 18; };
+    ! stokes { walk = w_stokes; region_mask = 3; window = (0, 10]; };
+)

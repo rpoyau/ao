@@ -1,7 +1,0 @@
-substrate surface
-view Read over Journal over (0, 8]:
-    at Cut:
-        1 => observe digest_on
-        2 => observe digest_swap
-    audit:
-        digest_on != digest_swap

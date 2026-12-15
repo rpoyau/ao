@@ -1,0 +1,7 @@
+# Hostile: surplus-only packet minting without linear permit forbidden (G4/D07)
+scope H10: a0 |- (
+    settle bad_pkt {
+        surplus_only = 1;
+        X_shedding = 9;
+    };
+)

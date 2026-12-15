@@ -1,0 +1,13 @@
+[package]
+name = "afc-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+afc-core = { path = "../afc-core" }
+ao-target-x86_64 = { path = "../ao-target-x86_64" }
+ao-tiny = { path = "../ao-tiny" }
+ao-runtime = { path = "../ao-runtime" }
+aod-observe = { path = "../aod-observe" }

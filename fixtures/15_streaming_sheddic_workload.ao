@@ -1,0 +1,38 @@
+"""
+Fixture 15 (Task 06 / Gate 18b): Streaming Curling-Loop Collision Workload Emitting
+Continuous SheddicPath (X_endo, X_exo, X_redir, X_open), Q^D Overhang Carry-Over,
+Exact Rational r_e -> J_{k+1}, Fold^ Lift -> Close, and Passive /observe/* Telemetry
+(V04 = 304: digest_on === digest_off === digest_swap).
+"""
+
+scope S_streaming_sheddic: a15 ⊢ (
+    role = BETWEEN;
+
+    owner O_stream { scope = 151; anchor = 1510; };
+
+    mount /between/inject => streaming_spsc_in;
+    mount /between/impact => streaming_impact_ch;
+    mount /observe/sheddic => passive_sheddic_tap;
+
+    inject /between/inject { capacity = 3; burst = 8; };
+
+    rebalance R_stream {
+        window = 6;
+        c_close = 12;
+        endo_cap = 2;
+        redir_cap = 2;
+        between_adm = 1;
+        gain = 2;
+        period = 3;
+        ring_capacity = 3;
+        burst = 8;
+        incoming = [8, 6, 7, 5, 9, 4, 8, 5];
+    };
+
+    observe stream_tap <= Phi_D;
+
+    ? streaming_sheddic {
+        rebalance = R_stream;
+        impact_adm = 1;
+    };
+)

@@ -1,0 +1,5 @@
+# Hostile: static respool egress without bound linear single-use permit forbidden (G4)
+scope H14: a0 |- (
+    unspool u_raw { seed = 7; len = 8; };
+    respool r_bad { from = u_raw; };
+)

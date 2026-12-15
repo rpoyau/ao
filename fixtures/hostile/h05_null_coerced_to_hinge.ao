@@ -1,0 +1,4 @@
+# Hostile: Null coerced into structural hinge 0_H forbidden
+scope H05: a0 |- (
+    carrier bad = [ +eps | null | -eps ];
+)

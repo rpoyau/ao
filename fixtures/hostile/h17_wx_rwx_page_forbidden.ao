@@ -1,0 +1,12 @@
+"""
+Hostile h17 (Task 06 / Gate 19, Code 320): Simultaneous RWX JIT page mapping MUST be rejected.
+"""
+
+scope S_h17_rwx: a17 ⊢ (
+    role = BETWEEN;
+
+    target x86_64_linux {
+        wx = rwx;
+        op = andn;
+    };
+)

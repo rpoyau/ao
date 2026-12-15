@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/afc-core",
+    "crates/ao-target-x86_64",
+    "crates/ao-tiny",
+    "crates/ao-runtime",
+    "crates/aod-observe",
+    "crates/afc-audit",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false

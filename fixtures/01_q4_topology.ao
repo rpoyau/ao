@@ -1,0 +1,58 @@
+"""
+Fixture 01 (R01): Q4 Topology, Live xxxxx... is x Dwell Collapse (m in {0, 2}),
+Corrected Monon vs. OpenEdge Naming, Lossless Fold^ / Expose_,
+PERF-01 Mixed Inputs ((+1,+1), (+1,-1), 0_H, 0_D), Independent Projections,
+Ordered Hinge-Framed Carriers, and Full 81-Cell / 48-Bit Graded Q4 Injectivity.
+"""
+
+scope S_q4_topo: a0 ⊢ (
+    role = SELF;
+
+    owner O_topo { scope = 1; anchor = 10; };
+
+    boundary B0: {
+        adm(e1; B0) = 1;
+        adm(e2; B0) = 1;
+        adm(e3; B0) = 1;
+        adm(e4; B0) = 1;
+        adm(0_H; B0) = 1;
+        adm(0_D; B0) = 1;
+        w(e1; B0) = 1;
+        w(e2; B0) = 1;
+        w(e3; B0) = 1;
+        w(e4; B0) = 1;
+        w(-eps; B0) = 1;
+        w(0_D; B0) = 1;
+        w(+eps; B0) = 1;
+    };
+
+    carrier c_fwd = [ ε | 0_H | -ε ];
+    carrier c_rev = [ -ε | 0_H | ε ];
+    carrier c_split_a = [ +eps | 0_H | -eps | +eps ];
+    carrier c_split_b = [ +eps | -eps | 0_H | +eps ];
+
+    # Minimal closed Monons (m=0, m=2), rejected m=1, unclosed OpenEdge, live dwell collapse, Fold^/Expose_
+    walk w_m0 owner O_topo on B0 lineage 1 from 0: ε@e1 ⇝ 0_H ⇝ -ε@e1;
+    walk w_m2 owner O_topo on B0 lineage 1 from 4: ε@e2 ⇝ 0_H ⇝ 0_D ⇝ 0_D ⇝ -ε@e2;
+    walk w_m1_bad owner O_topo on B0 lineage 2 from 0: +eps@e1 ~> 0_H ~> 0_D ~> -eps@e1;
+    walk w_open_edge owner O_topo on B0 lineage 3 from 0: +eps@e1;
+    walk w_dwell_collapse owner O_topo on B0 lineage 4 from 0: +eps@e3 ~> 0_H ~> 0_D ~> 0_D ~> 0_D ~> 0_D ~> 0_D ~> -eps@e3;
+    walk w_fold_roundtrip owner O_topo on B0 lineage 5 from 0: +eps@e2 ~> 0_H ~> 0_D ~> 0_D ~> -eps@e2 ~> Fold↑ ~> Expose↓;
+
+    # PERF-01 mixed input classes: (+1, +1), (+1, -1), 0_H, 0_D
+    walk mix_pp owner O_topo on B0 lineage 6 from 0: +eps@e1 ~> 0_H ~> +eps@e1;
+    walk mix_pm owner O_topo on B0 lineage 7 from 0: +eps@e1 ~> 0_H ~> -eps@e1;
+    walk mix_0h owner O_topo on B0 lineage 8 from 0: 0_H;
+    walk mix_0d owner O_topo on B0 lineage 9 from 0: 0_H ~> 0_D ~> 0_D;
+
+    resonate c_fwd {
+        [ +eps | 0_H | -eps ] => offer port_pos_first;
+        [ -eps | 0_H | +eps ] => offer port_neg_first;
+    };
+
+    ? q4_expand { boundary = B0; legs = 3; };
+    ? carrier_order { left = c_fwd; right = c_rev; split_a = c_split_a; split_b = c_split_b; };
+    ? graded_q4 { levels = 6; };
+    ? fold_roundtrip { walk = w_fold_roundtrip; };
+    ? independent_projections { markov_steps = 4; };
+)

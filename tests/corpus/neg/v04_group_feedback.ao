@@ -1,5 +1,0 @@
-substrate surface
-view Read over Journal over (0, 8]:
-    at Cut:
-        1 => observe seen
-        (seen) => next x

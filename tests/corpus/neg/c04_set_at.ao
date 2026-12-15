@@ -1,3 +1,0 @@
-substrate pure
-rule first(xs: soliton<trit>) -> soliton<trit>:
-    yield set_at(xs,0,0_H)

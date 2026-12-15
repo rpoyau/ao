@@ -1,4 +1,0 @@
-substrate host
-scope Wave over (0, 8]:
-    at A:
-        mount fd_stream at /in as soliton<trit>
