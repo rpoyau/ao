@@ -1,0 +1,11 @@
+0|- ga = 1:2:6
+0|- gb = 1:2:6
+0|- pair = (ga -- gb):ring
+bind /ga/current /aperture/left
+bind /gb/current /aperture/right
+0 ⊢ (B, ∂_T B, (0,6])
+/aperture/left ⋈_B /aperture/right
+/aperture/left --(RCD)--> /aperture/right
+aperture /aperture/left at -1 open
+aperture /aperture/right at 1 open
+screen B [-5,5]

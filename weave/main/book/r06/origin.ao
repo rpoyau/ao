@@ -1,0 +1,797 @@
+scope origin
+
+// The first two readings act on the written presentations. Neither seeds a scene.
+derive <equation:Title:01> as definition
+  name "Exchange the branches through the retained hinge"
+  premise "Read the two sides of the title in order and preserve the middle position through reflection."
+  limit "Reversal of the written order is an involution. A committed flip also needs a pair of return histories."
+  symbol alpha mu omega
+  record forward = Order(alpha, mu, omega)
+  part leading = forward.1
+  part middle = forward.2
+  part trailing = forward.3
+  record reflected = Order(trailing, middle, leading)
+  part backLeading = reflected.1
+  part backMiddle = reflected.2
+  part backTrailing = reflected.3
+  record restored = Order(backTrailing, backMiddle, backLeading)
+  require reflected != forward
+  require backMiddle == mu
+  require restored == forward
+end
+
+derive <equation:Title:02> as definition
+  name "Read the epitaph without a clock"
+  premise "Use one name for undistinguished potential at all three written positions. The infinity glyph qualifies that name."
+  limit "These are presentation slots. They assign no size to infinity and create no ordered events."
+  symbol potential
+  record nullName = Null(potential)
+  record epitaph = Presentation(nullName, nullName, nullName)
+  part epitaphStart = epitaph.1
+  part epitaphMiddle = epitaph.2
+  part epitaphEnd = epitaph.3
+  require epitaphStart == epitaphMiddle
+  require epitaphMiddle == epitaphEnd
+end
+
+derive <eq:null-axiom> as definition
+  name "Resolve x and the two Null labels"
+  premise "The text names one referent with x, Null and the unbounded-potential notation. Keep the written labels distinct from what they denote."
+  limit "This checks the declared identification only. It supplies no finite state, transition law or probability measure."
+  record xLabel = X(epitaphStart)
+  record infiniteLabel = InfinitePotential(epitaphEnd)
+  part x = xLabel.1
+  part unbounded = infiniteLabel.1
+  require xLabel != infiniteLabel
+  require x == nullName
+  require x == unbounded
+end
+
+derive <eq:null-presentation> as definition
+  name "Contract repeated presentations"
+  premise "Substitute the resolved referents into the repetition. Read a repetition by projecting any occurrence of its single referent."
+  limit "This contraction belongs to the schematic presentation. It cannot deduplicate committed occurrences."
+  record repetition = Presentation(x, unbounded, nullName)
+  part collapse = repetition.2
+  record expand = Presentation(collapse, collapse, collapse)
+  require repetition == epitaph
+  require expand == repetition
+  require collapse == x
+end
+
+derive <eq:first-anchor> as definition
+  name "Keep the two digits of the octal anchor"
+  premise "Use the first address written in the recurrence declaration. Each digit has octal support. Keep the digit positions even when the numeral evaluates to zero."
+  limit "The finite address is specified at the first distinction. The notation alone gives no rule for retaining every possible octal extension."
+  fact high = receiver.outerDigit
+  fact low = receiver.innerDigit
+  pick observedAnchor = receiver.anchor
+  observe receiver anchor outerDigit innerDigit scope owner
+  record address = Octal(high, low)
+  part majorDigit = address.1
+  part minorDigit = address.2
+  calc ordinal = 8 * majorDigit + minorDigit
+  given fibreValue as integer = 0
+  record fibreZero = Fibre(fibreValue)
+  record shortAddress = Octal(low)
+  arity digits = address
+  check digits == 2
+  check majorDigit == 0
+  check minorDigit == 0
+  check ordinal == fibreValue
+  check max(majorDigit, minorDigit) < 8
+  check div(ordinal,8) == high
+  check mod(ordinal,8) == low
+  require shortAddress != address
+  require fibreZero != address
+  require address != nullName
+end
+
+derive <eq:cut-running-form> as definition
+  name "Keep the start while the crown changes"
+  premise "The running presentation carries the retained x and a distinguished branch role. The right-hand x refers to the retained start."
+  limit "Equality here is a target of return. The closure trace must still supply a committed path back to that target."
+  record branchRole = Branch(x)
+  record running = Running(x, branchRole, x)
+  part retainedStart = running.1
+  part carriedBranch = running.2
+  part target = running.3
+  require retainedStart == target
+  require carriedBranch != retainedStart
+end
+
+derive <eq:hinge-triad> as native
+  name "Separate the current crown from its continuations"
+  premise "At the first hinge of the transition scene, group committed children by parent. Retain the predecessor, the present occurrence and the separate horizon of that occurrence."
+  limit "The children enumerate alternatives in the observed horizon. No single continuation is chosen by this projection."
+  relation hinges = events where token == 0_H
+  relation crownNow = hinges first k
+  relation crownPast = events where id == crownNow.parent
+  relation horizon = events where parent == crownNow.id
+  relation branches = horizon fold by parent count as choices
+  relation roles = crownNow link branches on id=parent take choices
+  observe roles parent id k choices
+  observe horizon id parent token before after
+  fact alternatives = roles.choices
+  fact crownCut = roles.k
+  fact previousCut = crownPast.k
+  pick pastEvent = crownPast.id
+  pick pivotEvent = crownNow.id
+  record nextChoices = Horizon(pivotEvent, alternatives)
+  record crownTriad = Crown(pastEvent, pivotEvent, nextChoices)
+  part present = crownTriad.2
+  require present == pivotEvent
+  require pastEvent != present
+  check crownCut == previousCut + 1
+  relation atCrown = horizon where before == crownNow.after
+  fact matchingCrown = count atCrown
+  check alternatives == matchingCrown
+  check alternatives > 1
+  verify horizon k == crownCut + 1
+end
+
+derive <eq:tesseract-admissible-boundary> as native
+  name "Read the oriented interface on a cut"
+  premise "The transition reader verifies each Q4 traversal against its changed coordinate. Within its last cut split traversals from fibre continuations. Independently read the core interface in the motion scope."
+  limit "The two declarations have separate windows. The observed edges occupy a subset of admissible Q4 edges. A fibre stay contributes no crossing."
+  relation layerOrders = events fold by k count as width
+  relation lastLayer = layerOrders first -k
+  relation layer = events where k == lastLayer.k
+  relation edges = layer where before != after
+  relation stays = layer where before == after
+  verify edges sign ^ 2 == 1
+  verify stays sign == 0
+  fact edgeCount = count edges
+  fact stayCount = count stays
+  given layerCount = @kernelTotal
+  check edgeCount + stayCount == layerCount
+  relation coreRows = passages where region == core.region
+  relation interface = coreRows where crossing != 0
+  relation forbidden = interface where before == after
+  fact badInterface = count forbidden
+  verify interface crossing ^ 2 == 1
+  observe interface k id before after crossing
+  check badInterface == 0
+end
+
+derive <eq:closure-trace> as native
+  name "Recover the ordered trace of the origin"
+  premise "Follow the selected recurrence lineage back to its first certificate. Use the carrier's start and hinge references and the parent links independently."
+  limit "The witness belongs to the recurrence scene at its own scale. Event labels from another scope cannot substitute for this trace."
+  relation firstTip = history where bip == 0
+  relation arriving = occurrences matching firstTip on id
+  relation turning = occurrences where id == arriving.parent
+  relation departing = occurrences where id == turning.parent
+  relation originChain = occurrenceAncestry where id == firstTip.id
+  relation originPath = occurrences matching originChain on id=ancestor
+  observe originPath k id parent token before after tip
+  fact pathLength = count originPath
+  fact departureCut = departing.k
+  fact turningCut = turning.k
+  fact arrivalCut = arriving.k
+  pick startId = departing.id
+  pick turnId = turning.id
+  pick closeId = arriving.id
+  pick retainedId = arriving.start
+  pick pivotId = arriving.hinge
+  pick originSeal = firstTip.seal
+  require startId == retainedId
+  require turnId == pivotId
+  check turningCut == departureCut + 1
+  check arrivalCut == turningCut + 1
+  check pathLength == arrivalCut - departureCut + 1
+  pick recurrenceScope = receiver.scope
+  pick lineage = receiver.owner
+  pick openingSite = departing.before
+  pick pivotSite = turning.before
+  pick firstToken = departing.token
+  pick middleToken = turning.token
+  pick lastToken = arriving.token
+  record localScale = Chart(observedAnchor, openingSite, pivotSite)
+  record committedPrefix = Ordered(startId, turnId, closeId)
+  record hingeWord = Word(firstToken, middleToken, lastToken)
+  record certificateKey = Witness(retainedId, pivotId, closeId, originSeal)
+  record trace = Trace(recurrenceScope, localScale, lineage, observedAnchor, committedPrefix, hingeWord, certificateKey)
+  part traceWitness = trace.7
+  require traceWitness == certificateKey
+end
+
+derive <eq:monon-cycle> as native
+  name "Test the primitive return through its hinge"
+  premise "Follow the first certified word through the two traversals and the intervening hinge. Compare it with a sibling that arrives at the same vertex."
+  limit "The native tip supplies certification. Coinciding endpoints leave the two siblings distinguishable."
+  relation pivot = turning where token == 0_H and before == after
+  relation peers = occurrences where parent == arriving.parent and after == arriving.after and tip == 0
+  fact hingeCount = count pivot
+  fact uncertifiedPeers = count peers
+  fact outwardSign = departing.sign
+  fact inwardSign = arriving.sign
+  pick startVertex = departing.before
+  pick closeVertex = arriving.after
+  pick otherVertex = departing.after
+  check hingeCount == 1
+  check uncertifiedPeers > 0
+  verify arriving tip == 1
+  check outwardSign ^ 2 == 1
+  check outwardSign + inwardSign == 0
+  require startVertex == closeVertex
+  require startVertex != otherVertex
+  observe peers id token before after tip
+  record monon = Cycle(trace, certificateKey)
+end
+
+derive <eq:closure-phase-step-count> as native
+  name "Count the traversals inside every certified word"
+  premise "Recover ancestry for each tip. Restrict it to the inclusive interval from its own retained opening through its closing event. Count only changed vertices."
+  limit "The lower bound is checked on all the reported recurrence certificates. Neither elapsed cuts nor stationary events add to this count."
+  relation completed = occurrences where tip == 1
+  relation bounds = completed link occurrences on start=id take begin=k
+  relation clipped = bounds calc lowerCut = begin - 1
+  relation ancestors = occurrenceAncestry matching completed on id
+  relation windows = ancestors link clipped on id take lowerCut
+  relation labelledSteps = windows link occurrences on ancestor=id take step=k before after
+  relation inWord = labelledSteps where step > lowerCut
+  relation traversed = inWord where before != after
+  relation actualSteps = traversed fold by id count as atomic
+  relation checkedSteps = completed link actualSteps on id take atomic
+  verify checkedSteps atomic == traversals
+  verify checkedSteps atomic >= 2
+  relation counts = checkedSteps fold by atomic count as total
+  observe counts atomic total
+  fact seenTips = count checkedSteps
+  given reportedTips = @tips
+  check seenTips == reportedTips
+end
+
+derive <eq:closure-not-isotropy> as conditional
+  name "Test a closed path against an axis exchange"
+  premise "Take the observed two-vertex recurrence boundary and the axis exchange E1 with E2 in ambient Q4. The first traversal uses E1. The exchanged destination lies outside this boundary."
+  limit "The counterexample concerns invariance under this specified ambient action. It does not decide isotropy for another subgroup or weighting."
+  relation activeLegs = occurrences where before != after
+  relation supportedVertices = activeLegs fold by after count as arrivals
+  relation otherDestinations = supportedVertices where after != departing.before and after != departing.after
+  fact represented = count supportedVertices
+  fact additional = count otherDestinations
+  verify arriving tip == 1
+  observe supportedVertices after arrivals
+  check represented == 2
+  check additional == 0
+  given seedAxis as pos = 1
+  given imageAxis as pos = 2
+  calc originalNeighbour = 2 ^ (seedAxis - 1)
+  calc imageNeighbour = 2 ^ (imageAxis - 1)
+  check originalNeighbour != imageNeighbour
+  check imageNeighbour != 0
+  check originalNeighbour == 1
+end
+
+derive <eq:crown-advance> as native
+  name "Advance the two roles along committed parent links"
+  premise "For every child after the first cut follow its own parent. Check that the parent's destination becomes the child's source at the next cut."
+  limit "This reads transitions already present in each history. It never forces an alternative into the next crown."
+  relation children = events where k > 1
+  relation advanced = children link events on parent=id take priorCut=k priorCrown=after
+  relation discontinuities = advanced where priorCrown != before
+  relation realized = advanced matching horizon on id
+  relation realizedParent = realized fold by parent count as realizedChoices
+  pick successorPredecessor = realizedParent.parent
+  require successorPredecessor == present
+  observe realized parent priorCut priorCrown id k before after
+  fact gaps = count discontinuities
+  fact admitted = count realized
+  verify advanced k == priorCut + 1
+  check gaps == 0
+  check admitted == alternatives
+end
+
+derive <eq:closure-memory> as native
+  name "Follow reclosures to their earlier crowns"
+  premise "Match each later certificate to its recorded predecessor in the selected history and check the two endpoint crowns and cut separation."
+  limit "A repeated vertex alone is insufficient. The predecessor relation and the distinct certified tips license this comparison."
+  relation subsequent = history where bip == 1
+  relation chained = subsequent link history on previous=id take earlier=k earlierPhase=phase
+  relation earlierHeads = chained link occurrences on previous=id take pastHead=after
+  relation returningHeads = earlierHeads link occurrences on id take newHead=after
+  relation mismatch = returningHeads where pastHead != newHead
+  fact differentHeads = count mismatch
+  check differentHeads == 0
+  verify returningHeads k - earlier == gap
+  verify returningHeads gap > 0
+  verify returningHeads phase == earlierPhase + 1
+  observe returningHeads id previous earlier k pastHead newHead gap
+end
+
+derive <eq:return-identity> as native
+  name "Rebuild each return key from its committed occurrences"
+  premise "For the selected two-traversal words, step back through one hinge and the observed dwell to recover each opening from ancestry. Match both endpoints and the occurrence seal to the linked history."
+  limit "The receiver fixes scope, scale and lineage. This checks the supplied seals against the carrier. The changed endpoint is a negative control and creates no new certificate."
+  relation sealGroups = history fold by seal count as copies
+  relation readPaths = occurrenceAncestry matching history on id
+  relation stepIndex = readPaths link occurrences on ancestor=id take at=k direction=sign
+  relation openingCuts = history calc opensAt = k - dwell - 2
+  relation startsAt = openingCuts link stepIndex on id opensAt=at take opened=ancestor signOut=direction
+  relation closedAt = startsAt link completed on id k seal previous phase dwell opened=start take closed=id carrierSeal=seal signBack=sign traversals
+  verify closedAt traversals == 2
+  verify closedAt signOut == opening
+  verify closedAt signOut + signBack == 0
+  verify sealGroups copies == 1
+  observe closedAt opensAt opened k closed carrierSeal
+  relation replayOrigin = closedAt where bip == 0
+  relation firstRepeat = subsequent first k
+  pick replayStart = replayOrigin.opened
+  pick replayId = replayOrigin.closed
+  pick replaySeal = replayOrigin.carrierSeal
+  pick changedEnd = firstRepeat.id
+  pick nextSeal = firstRepeat.seal
+  record localKey = Return(recurrenceScope, localScale, lineage, startId, closeId, originSeal)
+  record replayKey = Return(recurrenceScope, localScale, lineage, replayStart, replayId, replaySeal)
+  record wrongEndKey = Return(recurrenceScope, localScale, lineage, replayStart, changedEnd, replaySeal)
+  require localKey == replayKey
+  require wrongEndKey != replayKey
+  require nextSeal != originSeal
+  relation falseTips = completed where id == firstRepeat.id and start == replayOrigin.opened and seal == replayOrigin.carrierSeal
+  fact falseReturns = count falseTips
+  fact distinctReturns = count sealGroups
+  fact replayed = count closedAt
+  check falseReturns == 0
+  check replayed == distinctReturns
+end
+
+derive <eq:wave-identity> as native
+  name "Retain the first return as cadence grows"
+  premise "Read the same history at its first and last compatible reclosure. Each new return keeps the origin and extends the recorded gap sequence."
+  limit "The wave key is local to one declared scope, lineage and representation. Counting tips across different branches cannot admit this wave."
+  relation lastRepeat = subsequent first -k
+  fact firstInterval = firstRepeat.gap
+  fact lastInterval = lastRepeat.gap
+  fact cumulativePhase = lastRepeat.phase
+  fact endCut = lastRepeat.k
+  fact beatsHere = count subsequent
+  pick firstPredecessor = firstRepeat.previous
+  pick firstRepeatId = firstRepeat.id
+  pick finalPredecessor = lastRepeat.previous
+  pick lastId = lastRepeat.id
+  require firstPredecessor == closeId
+  require finalPredecessor == firstRepeatId
+  check distinctReturns == beatsHere + 1
+  check cumulativePhase == distinctReturns
+  check endCut == arrivalCut + firstInterval + lastInterval
+  record supportKey = Support(observedAnchor, hingeWord)
+  record waveKey = WaveOrigin(recurrenceScope, localScale, lineage, supportKey, localKey)
+  record earlyReturns = Ordered(closeId, firstRepeatId)
+  record earlyWave = Wave(waveKey, earlyReturns, firstInterval)
+  record laterCadence = Cadence(firstInterval, lastInterval)
+  record laterReturns = Ordered(closeId, firstRepeatId, lastId)
+  record laterWave = Wave(waveKey, laterReturns, laterCadence)
+  part earlyIdentity = earlyWave.1
+  part lateIdentity = laterWave.1
+  require earlyIdentity == lateIdentity
+  require earlyWave != laterWave
+end
+
+derive <eq:directed-leg-operands> as conditional
+  name "Compare the two witnessed legs in one unit"
+  premise "Use the selected last return and its recorded turnaround to split its changed-vertex steps. Apply the common positive quantum from reflectedSupport."
+  limit "The uniform weight is a model input. A hinge or a dwell does not add a phase-bearing step."
+  relation targetWord = completed where id == lastRepeat.id
+  relation turnaround = occurrences where id == targetWord.hinge
+  relation targetEdges = traversed where id == targetWord.id
+  relation leaving = targetEdges where step < turnaround.k
+  relation coming = targetEdges where step > turnaround.k
+  fact nOut = count leaving
+  fact nBack = count coming
+  fact countTarget = targetWord.traversals
+  given quantum = @reflectedSupport.quantum
+  calc deltaOut = nOut * quantum
+  calc deltaBack = nBack * quantum
+  check quantum > 0
+  check min(nOut, nBack) >= 1
+  check nOut + nBack == countTarget
+  check deltaOut + deltaBack == countTarget * quantum
+  observe targetEdges id ancestor step before after
+end
+
+derive <eq:phase-unit-embedding> as model
+  name "Embed a cycle count using the primitive reference"
+  premise "Use the first tip on the same history as the two-edge reference. Map a sum of cycle counts by applying its measured traversal multiplicity and the common weight."
+  limit "This is a declared comparison map. The support quantum supplies no period in seconds."
+  fact referenceEdges = arriving.traversals
+  check referenceEdges == 2
+  calc oneCycle = quantum * referenceEdges
+  calc embeddedTotal = distinctReturns * oneCycle
+  calc embeddedBeats = beatsHere * oneCycle
+  check embeddedTotal == 2 * distinctReturns * quantum
+  check embeddedTotal == embeddedBeats + oneCycle
+  check oneCycle > 0
+end
+
+derive <eq:minimal-phase-quantum-bound> as conditional
+  name "Read the two-step lower bound in the reference domain"
+  premise "Each witnessed leg contributes at least one quantum. Compare the sum with the image of a single certified reference cycle."
+  limit "The bound alone cannot certify a return. A sibling can traverse both edges without receiving a tip."
+  calc leastPair = quantum + quantum
+  calc excessSupport = (nOut - 1) * quantum + (nBack - 1) * quantum
+  check leastPair >= oneCycle
+  check excessSupport >= 0
+  check deltaOut + deltaBack == leastPair + excessSupport
+  relation rejectedEdges = peers where before != after
+  fact siblingCount = count rejectedEdges
+  check siblingCount > 0
+  verify rejectedEdges tip == 0
+end
+
+derive <equation:3:01> as conditional
+  name "Read the two ordered Dion signatures"
+  premise "Use the opening signs of two alternative certified words at a common cut. Complete each sign by its opposite in the compressed Dion grammar."
+  limit "The pair represents orientation. Its zero sum does not identify a word or establish a joint history."
+  given openingA = @positiveOrder
+  given openingO = @negativeOrder
+  calc closingA = -openingA
+  calc closingO = -openingO
+  record dionA = Dion(openingA, closingA)
+  record dionO = Dion(openingO, closingO)
+  record reversedA = Dion(closingA, openingA)
+  check openingA == 1
+  check openingO == -1
+  require dionA != dionO
+  require reversedA == dionO
+end
+
+derive <equation:3:02> as definition
+  name "Leave the middle slot unresolved"
+  premise "Flank a common unresolved pivot with two allowed Dion signatures. Compare the presentations before and after exchanging the two slots."
+  limit "The unresolved position has no pivot value. The two histories provide examples of signs, without claiming their contact."
+  record vacant = Unresolved(mu)
+  record proposedDuon = Duon(dionA, vacant, dionO)
+  record reverseDuon = Duon(dionO, vacant, dionA)
+  part carriedPivot = proposedDuon.2
+  part reversedPivot = reverseDuon.2
+  require carriedPivot == reversedPivot
+  require proposedDuon != reverseDuon
+  require carriedPivot != fibreZero
+end
+
+derive <equation:3:04> as conditional
+  name "Count the resolved grammar by independent slot products"
+  premise "Project distinct observed signs, dropping multiplicity. Allow the two nonzero signs independently at both Dion openings and the whole ternary support at the pivot."
+  limit "The product is a family of possible forms. The observed frequencies give no law of independent admission."
+  relation trits = occurrences fold by sign count as samples
+  relation choices = trits calc unit = 1
+  relation signs = choices where sign != 0
+  relation centered = signs pairs choices on unit take pivotSign=sign
+  relation variants = centered pairs signs on unit take rightSign=sign
+  relation distinctVariants = variants fold by sign pivotSign rightSign count as copies
+  fact dionCount = count signs
+  fact pivotCount = count choices
+  fact formCount = count distinctVariants
+  calc productCount = dionCount * pivotCount * dionCount
+  verify distinctVariants copies == 1
+  check formCount == productCount
+  check dionCount == 2
+  check pivotCount == 3
+  observe distinctVariants sign pivotSign rightSign copies
+end
+
+derive <eq:duad-same-current> as conditional
+  name "Change the seat while retaining the current"
+  premise "Given an admissible seating witness, change only the seat tag around one carried current. Retain its lineage, committed prefix and structural hinge."
+  limit "This checks the required identity preservation. The recurrence scene alone supplies no witness of Duad seating."
+  symbol seatWitness
+  record structuralHinge = Hinge(turnId, middleToken)
+  record carriedCurrent = Current(lineage, committedPrefix, structuralHinge, proposedDuon)
+  given openValue = @dionPair.pivot
+  check openValue == 0
+  record openSeat = Open(openValue)
+  record occupiedSeat = Seated(openingA, seatWitness)
+  record beforeSeat = SupportState(carriedCurrent, openSeat)
+  record afterSeat = SupportState(carriedCurrent, occupiedSeat)
+  part beforeCurrent = beforeSeat.1
+  part afterCurrent = afterSeat.1
+  part afterHinge = afterCurrent.3
+  require beforeCurrent == afterCurrent
+  require afterHinge == structuralHinge
+  require beforeSeat != afterSeat
+end
+
+derive <eq:motif-admission> as conditional
+  name "Bind a motif to the construction it certifies"
+  premise "Use the first certified monon as the core, declare an enclosure class and bind the word, chart, lineage and witness to one scope. Read its opening sign as the order tag."
+  limit "An enclosure label and order tag do not admit a different motif. The test covers the local monon and its reported certificate."
+  symbol enclosureClass
+  record envelope = Enclosure(recurrenceScope, enclosureClass)
+  record stateAtReturn = Completed(recurrenceScope, closeId)
+  record admission = Admitted(lineage, monon, envelope, outwardSign, observedAnchor, localScale, stateAtReturn, trace, certificateKey)
+  part admissionHistory = admission.8
+  part admissionWitness = admission.9
+  part evidenceFromHistory = admissionHistory.7
+  part admissionOwner = admission.1
+  part ownerFromHistory = admissionHistory.3
+  part declaredOrder = admission.4
+  require admissionWitness == evidenceFromHistory
+  require admissionOwner == ownerFromHistory
+  check declaredOrder == openingA
+end
+
+derive <eq:motif-grammar> as definition
+  name "Distinguish a pair of returns from a signed branch pair"
+  premise "Use two distinct completions in one history for a Dimonon example. Compare the support types with an oriented Dion and a Duon carrying a zero-valued pivot."
+  limit "Counting two completions does not establish the ordered relation between Dion branches. These are grammatical distinctions."
+  record mononPair = Dimonon(closeId, firstRepeatId)
+  arity pairSlots = mononPair
+  arity dionSlots = dionA
+  check pairSlots == dionSlots
+  check pairSlots == 2
+  record zeroPivot = Pivot(openValue, structuralHinge)
+  record resolvedDuon = Duon(dionA, zeroPivot, dionO)
+  part resolvedLeft = resolvedDuon.1
+  part resolvedCenter = resolvedDuon.2
+  part resolvedRight = resolvedDuon.3
+  require closeId != firstRepeatId
+  require mononPair != dionA
+  require resolvedLeft == dionA
+  require resolvedRight == dionO
+  require resolvedCenter != vacant
+end
+
+derive <eq:support-expression> as definition
+  name "Retain clause order under a shared enclosure"
+  premise "Use the two support clauses declared in supportOrder. Carry a common enclosure label with the ordered clauses and compare their arithmetic projections."
+  limit "Reducing the ratios loses the distinction between the two proposals. Enclosure and admission remain separate."
+  given orderA = @supportOrder.firstOrder
+  given directionsA = @supportOrder.firstDirections
+  given orderB = @supportOrder.secondOrder
+  given directionsB = @supportOrder.secondDirections
+  symbol enclosureLabel
+  record clauseA = Clause(orderA, directionsA)
+  record clauseB = Clause(orderB, directionsB)
+  record sigma = Support(clauseA, clauseB, enclosureLabel)
+  record permuted = Support(clauseB, clauseA, enclosureLabel)
+  part qualifier = sigma.3
+  part sameQualifier = permuted.3
+  check orderA * directionsB == orderB * directionsA
+  require clauseA != clauseB
+  require qualifier == sameQualifier
+  require permuted != sigma
+end
+
+derive <eq:key-proposed-admitted-trace> as native
+  name "Separate proposals from returns on the outer map"
+  premise "Group actual folds by map and both consumed identities. Read the independent outer return flag on each construction before assigning it to the admitted subset."
+  limit "The selected scene tests a particular pair of inputs. An arbitrary formal support expression still needs its own construction."
+  relation constructionKeys = proposals fold by map leftId rightId count as multiplicity
+  relation admittedFolds = proposals where returned == 1
+  relation pendingFolds = proposals where returned == 0
+  fact proposedCount = count constructionKeys
+  fact closedCount = count admittedFolds
+  fact awaitingCount = count pendingFolds
+  given folded = @foldAttempts
+  given returnedFolds = @foldClosed
+  verify constructionKeys multiplicity == 1
+  verify admittedFolds endCut > k
+  verify admittedFolds vertex == 0
+  check proposedCount == folded
+  check closedCount == returnedFolds
+  check closedCount + awaitingCount == proposedCount
+  check min(closedCount, awaitingCount) > 0
+end
+
+derive <eq:field-organization> as definition
+  name "Resolve two aliases to one recurring member"
+  premise "Declare a singleton field at the later cut. Two aliases refer to the same origin through the two observed wave presentations."
+  limit "The example assumes the membership and field label. Resolving aliases cannot increment phase or admit another return."
+  symbol fieldLabel aliasA aliasB
+  record aliasFirst = Alias(aliasA, earlyIdentity)
+  record aliasSecond = Alias(aliasB, lateIdentity)
+  part resolvedA = aliasFirst.2
+  part resolvedB = aliasSecond.2
+  record indexSet = Members(lineage)
+  record memberSet = Identities(resolvedA)
+  record field = Field(recurrenceScope, fieldLabel, indexSet, memberSet)
+  part resolvedSet = field.4
+  part member = resolvedSet.1
+  require aliasFirst != aliasSecond
+  require resolvedA == resolvedB
+  require member == lateIdentity
+end
+
+derive <eq:retained-lineage-field-separation> as definition
+  name "Recover the origin through a field member"
+  premise "Resolve the declared field to its member identity, then follow the return key back to the retained closure lineage."
+  limit "The field and its member are at the same resolution. Their different records carry distinct information."
+  record retainedLineage = Lineage(localKey, laterReturns, laterCadence)
+  part lineageOrigin = retainedLineage.1
+  part memberOrigin = member.5
+  part fieldMembership = field.4
+  require memberOrigin == lineageOrigin
+  require fieldMembership != retainedLineage
+  require fieldMembership != laterWave
+end
+
+derive <eq:cycle-valued-field-compression> as conditional
+  name "Attach inner provenance only to a witnessed outer cycle"
+  premise "Select the earliest certified fold. Its two input declarations use the same 1:2 clause with enclosure 6. Keep that support as provenance when recording the returned outer cycle."
+  limit "The outer return belongs to the map that consumed these operands. It supplies one cycle without establishing outer recurrence."
+  relation earlyFold = admittedFolds first k
+  relation resolvedFold = earlyFold link operands on map id take leftWord rightWord leftAxis rightAxis
+  pick foldMap = earlyFold.map
+  pick foldId = earlyFold.id
+  pick firstInput = earlyFold.leftId
+  pick secondInput = earlyFold.rightId
+  fact innerCut = earlyFold.k
+  fact outerCut = earlyFold.endCut
+  given enclosureSix as pos = 6
+  check orderA == 1
+  check directionsA == 2
+  record innerSupport = Support(clauseA, enclosureSix)
+  record foldedSupport = Pair(innerSupport, innerSupport)
+  record foldWindow = Window(innerCut, outerCut)
+  record foldKey = Fold(foldMap, firstInput, secondInput)
+  record compressed = OuterCycle(foldKey, foldId, foldWindow, foldedSupport)
+  part carriedSupport = compressed.4
+  require carriedSupport == foldedSupport
+  check outerCut > innerCut
+  observe resolvedFold map id k leftId rightId endCut vertex returned
+end
+
+derive <eq:expose-inner-lineage> as native
+  name "Expose the two returned operands of a fold"
+  premise "Use the map and event key to resolve both complete inner words and their return axes. Check that the selected fold still references those two distinct inputs in order."
+  limit "The inner words were verified against their return cuts by the fold reader. Exposure recovers the operands without creating an emission or reusing an inner return as an outer one."
+  pick wordLeft = resolvedFold.leftWord
+  pick wordRight = resolvedFold.rightWord
+  pick axisLeft = resolvedFold.leftAxis
+  pick axisRight = resolvedFold.rightAxis
+  part exposedKey = compressed.1
+  part exposedLeft = exposedKey.2
+  part exposedRight = exposedKey.3
+  record boundLeft = Input(exposedLeft, wordLeft, axisLeft, innerCut)
+  record boundRight = Input(exposedRight, wordRight, axisRight, innerCut)
+  record outerIdentity = Receiver(foldMap, foldId, outerCut)
+  require exposedLeft == firstInput
+  require exposedRight == secondInput
+  require exposedLeft != exposedRight
+  require axisLeft == axisRight
+  require wordLeft != wordRight
+  require outerIdentity != boundLeft
+  require outerIdentity != boundRight
+  observe resolvedFold map id leftId leftWord leftAxis rightId rightWord rightAxis
+end
+
+derive <eq:cycle-rd-accessor> as model
+  name "Read support duration from the retained clause"
+  premise "Use the symmetric walk model and single-hinge input declared in supportOrder. Project the first clause from the inner support carried by the outer fold."
+  limit "This gives the model support of one constituent. It cannot set the elapsed cuts of an actual fold."
+  part constituent = carriedSupport.1
+  part walkClause = constituent.1
+  part p = walkClause.1
+  part q = walkClause.2
+  given unitHinge = @supportOrder.singleHinge
+  calc branchMinus = q ^ p + q
+  calc branchPlus = q ^ p + q
+  calc modelDuration = branchMinus + unitHinge + branchPlus
+  check modelDuration - unitHinge == 2 * (q ^ p + q)
+  calc comparedSupport = directionsB ^ orderB + directionsB
+  calc comparedDuration = 2 * comparedSupport + unitHinge
+  check comparedDuration > modelDuration
+  check comparedDuration - modelDuration == 2 * (comparedSupport - branchMinus)
+  check min(branchMinus, branchPlus) > 0
+end
+
+derive <equation:3:19> as definition
+  name "Read the explicit branch order before abbreviating it"
+  premise "Resolve the two written presentations at the same hinge by projecting the ordered positions from the title."
+  limit "The abbreviation preserves the hinge reference. It records no event duration."
+  record aoOrder = HingeOrder(leading, middle, trailing)
+  record oaOrder = HingeOrder(backLeading, backMiddle, backTrailing)
+  part aoFirst = aoOrder.1
+  part aoPivot = aoOrder.2
+  part aoLast = aoOrder.3
+  part oaFirst = oaOrder.1
+  part oaPivot = oaOrder.2
+  part oaLast = oaOrder.3
+  require aoFirst == oaLast
+  require aoLast == oaFirst
+  require aoPivot == oaPivot
+  require aoOrder != oaOrder
+end
+
+derive <eq:ao-kernel> as native
+  name "Read the AO kernel from one certified return"
+  premise "Resolve the outgoing branch, its actual hinge, and the closing branch of the first recurrence word. Retain their event identities."
+  limit "This kernel describes an observed order. It adds no instruction for selecting a continuation."
+  record alphaLeg = Leg(startId, firstToken, outwardSign)
+  record omegaLeg = Leg(closeId, lastToken, inwardSign)
+  record orderedKernel = AO(alphaLeg, structuralHinge, omegaLeg)
+  part alphaSlot = orderedKernel.1
+  part kernelPivot = orderedKernel.2
+  part omegaSlot = orderedKernel.3
+  part kernelHingeId = kernelPivot.1
+  part alphaOpening = alphaSlot.3
+  part omegaClosing = omegaSlot.3
+  check alphaOpening == 1
+  check omegaClosing == -1
+  require kernelHingeId == pivotId
+  require alphaSlot != omegaSlot
+end
+
+derive <eq:hinge-chirality-tag> as native
+  name "Compare the AO and OA order tags"
+  premise "Use the two native alternative openings at the shared previous tip. Test the signed order convention against the independently observed change-of-order flags."
+  limit "The signs belong to certified orders in this carrier. A vanishing sum cannot remove either underlying history."
+  given previousSign = @previousOrder
+  given firstChange = @positiveFlip
+  given secondChange = @negativeFlip
+  calc chiAO = previousSign * (1 - 2 * firstChange)
+  calc chiOA = previousSign * (1 - 2 * secondChange)
+  check chiAO == openingA
+  check chiOA == openingO
+  check chiAO == -chiOA
+  check chiAO * chiOA == -1
+end
+
+derive <eq:omega-close> as native
+  name "Identify the witnessed closing branch"
+  premise "From the actual opening and hinge follow the committed siblings. Require the endpoint, opposite orientation and native tip together."
+  limit "This reconstructs the recorded closing leg for one primitive return. Endpoint coincidence alone also selects an uncertified sibling."
+  relation fromHinge = occurrences where parent == turning.id
+  relation reached = fromHinge where after == departing.before
+  relation closing = reached where tip == 1
+  fact reachingCount = count reached
+  fact closingCount = count closing
+  fact returnedSign = closing.sign
+  pick certifiedEnd = closing.id
+  part omegaEvent = omegaSlot.1
+  check reachingCount > closingCount
+  check closingCount == 1
+  check returnedSign == -alphaOpening
+  require certifiedEnd == omegaEvent
+  observe reached id token before after tip
+end
+
+derive <eq:ao-rd-accessor-kernel> as conditional
+  name "Count all three support contributions"
+  premise "Use one unit per event inside the last certified word. Its stationary positions contribute the hinge and any additional dwell on that word."
+  limit "Elapsed separation between successive returns may include events before this particular opening."
+  relation terminalSteps = inWord where id == targetWord.id
+  relation terminalFibre = terminalSteps where before == after
+  fact stationaryUnits = count terminalFibre
+  fact terminalUnits = count terminalSteps
+  fact extraDwell = targetWord.dwell
+  calc wordDuration = nOut + stationaryUnits + nBack
+  check stationaryUnits == hingeCount + extraDwell
+  check wordDuration == terminalUnits
+  check wordDuration <= lastInterval
+  observe terminalSteps ancestor step before after
+end
+
+derive <eq:single-hinge-symmetric-fixture> as identity
+  name "Specialize symmetric support at one hinge"
+  premise "Use the same branch cardinality on both sides. Keep an arbitrary hinge span until the final substitution."
+  limit "The reduction requires equal branch support and a single hinge unit. Its arithmetic does not impose either property on a general return."
+  symbol branchSize hingeSpan
+  calc fullDuration = branchSize + hingeSpan + branchSize
+  calc reducedDuration = 2 * branchSize + 1
+  calc correction = fullDuration - reducedDuration
+  check correction == hingeSpan - 1
+  check branchSize + 1 + branchSize == reducedDuration
+end
+
+derive <eq:free-seat-hinge-provenance> as definition
+  name "Retain where the hinge contribution came from"
+  premise "Compare two provenance declarations on the same formal cycle. One attributes a single hinge unit to the seated cycle. The other attributes its support to a declared free seat."
+  limit "A numeric hinge contribution alone cannot choose between the two accounts. A free-seat declaration supplies no measurement."
+  symbol seatSource cycleName
+  record atCycle = CycleSource(cycleName)
+  record atSeat = FreeSeatSource(cycleName, seatSource)
+  record cycleHinge = Contribution(atCycle, unitHinge)
+  record seatHinge = Contribution(atSeat, unitHinge)
+  part firstAmount = cycleHinge.2
+  part secondAmount = seatHinge.2
+  part seatOrigin = seatHinge.1
+  part underlyingCycle = seatOrigin.1
+  require cycleHinge != seatHinge
+  require underlyingCycle == cycleName
+  check firstAmount == secondAmount
+  check firstAmount == 1
+end
+end

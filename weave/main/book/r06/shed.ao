@@ -1,0 +1,732 @@
+// Passive reads. The short window, contact, route partition, E2 port,
+// upper fold and shell models each keep their own boundary.
+scope shed
+
+derive <eq:duration-overhang> as model
+  name "Separate available duration from pending duration"
+  premise "Use the shortWindow study's 1:2 support, symmetric branches, neutral reflection and one structural hinge. Read it first at width seven, then one cut past completion."
+  limit "These are duration units. Converting them into burden requires the separately declared channel capacity."
+  given order = @shortWindow.order
+  given directions = @shortWindow.directions
+  given width = @shortWindow.width
+  given capacity = @shortWindow.capacity
+  calc branchSpan = directions ^ order + directions
+  calc duration = 2 * branchSpan + 1
+  calc clip = min(duration,width)
+  calc overhang = max(0,duration - width)
+  calc pressure = capacity * clip
+  calc pending = capacity * overhang
+  calc longWidth = duration + 1
+  calc longOverhang = max(0,duration - longWidth)
+  check duration == clip + overhang
+  check longOverhang == 0
+  check pressure + pending == duration * capacity
+  check overhang > 0
+end
+
+derive <eq:cluster-chiral-parity-split> as model
+  name "Count opposing pairs by species and retain their burden"
+  premise "Take three 3:3, two 3:4 and four 1:2 participants. Pair opposite handedness within each species, with equal clipped pressure per participant on this trial window."
+  limit "Multiplicity parity requires that pairing premise. Local seat indices supply neither the counts nor the handedness of the remaining participant."
+  given copies33 as nat = 3
+  given copies34 as nat = 2
+  given copies12 as nat = 4
+  calc odd33 = mod(copies33,2)
+  calc odd34 = mod(copies34,2)
+  calc odd12 = mod(copies12,2)
+  record parity = ChiralParity(odd33, odd34, odd12)
+  calc pairs = div(copies33,2) + div(copies34,2) + div(copies12,2)
+  calc unpaired = odd33 + odd34 + odd12
+  calc pairedSigned = pairs * (pressure - pressure)
+  calc pairedStanding = 2 * pressure * pairs
+  calc standing = pressure * (copies33 + copies34 + copies12)
+  check pairedSigned == 0
+  check pairedStanding > 0
+  check standing == pairedStanding + unpaired * pressure
+  check standing >= 0
+end
+
+derive <eq:closure-residual> as conditional
+  name "Compare the contact burden with a declared compatibility"
+  premise "Use the measured, repeated contact and zero cadence offsets of temporalExcess. For the separate shortWindow control change only its compatibility cost."
+  limit "Closure compatibility is supplied by each trial. A zero residual carries no return certificate."
+  given left = @contactLeft
+  given right = @contactRight
+  given meetings = @contactCount
+  given p = @contactPressure
+  given lag = @contactLag
+  given attention = @contactAttention
+  given contactCost = @temporalExcess.closureCost
+  given lowCost = @shortWindow.low
+  given highCost = @shortWindow.high
+  calc temporal = p * abs(left - right)
+  calc residual = temporal - contactCost
+  calc lowResidual = pressure - lowCost
+  calc highResidual = pressure - highCost
+  check meetings >= 2
+  check left - right == lag
+  check residual + contactCost == abs(attention)
+  check lowResidual - highResidual == highCost - lowCost
+  check highResidual < 0
+end
+
+derive <eq:shedding-excess> as conditional
+  name "Keep only the positive part of each residual"
+  premise "Use the signed contact residual and the two compatibility readings of the same 1:2:7 window."
+  limit "A deficit is left open. Surplus measures a budget, with no destination or receipt implied."
+  calc excess = max(0,residual)
+  calc deficit = max(0,-residual)
+  calc lowSurplus = max(0,lowResidual)
+  calc highSurplus = max(0,highResidual)
+  calc highDeficit = max(0,-highResidual)
+  check excess - deficit == residual
+  check excess * deficit == 0
+  check lowSurplus > highSurplus
+  check highSurplus == 0
+  check highDeficit > 0
+  check pending > lowSurplus
+end
+
+derive <eq:sheddic-path> as conditional
+  name "Distinguish an E₂ port from an even outer route"
+  premise "The independent delivery ledger admits the exo/E₂ port. For a finite outer family take even orders six through ten and ask which orders survive the stated lower and upper bounds."
+  limit "The order test checks a candidate family. Seat compatibility and routing require further evidence. No trial excess is assigned to the port."
+  given portOrder as pos = 2
+  given innerOrder as pos = 4
+  given maxRank as pos = 5
+  calc firstOuter = innerOrder + 2
+  calc lastOuter = 2 * maxRank
+  calc candidateOrder = width + 1
+  calc allowed = eq(mod(candidateOrder,2),0) * eq(max(firstOuter,candidateOrder),candidateOrder) * eq(min(lastOuter,candidateOrder),candidateOrder)
+  calc innerEligible = eq(max(firstOuter,innerOrder),innerOrder)
+  relation portReceipts = delivery where amount > 0
+  fact receiptCount = count portReceipts
+  observe portReceipts issued received amount
+  check firstOuter > portOrder
+  check innerEligible == 0
+  check allowed == 1
+  check receiptCount > 0
+end
+
+derive <equation:5:55> as conditional
+  name "Partition a trial budget into reclosed and outward shares"
+  premise "Take the separate partitionSurplus trial. A declared route allows an internal share of one third. The two symbolic shares also sum to the original amount for any admissible fraction."
+  limit "The allocation does not certify an actual reclosure or an emission."
+  given carried = @partitionSurplus.carriedBurden
+  given compatible = @partitionSurplus.compatibleBurden
+  given internalShare = @partitionSurplus.internalShare
+  calc budget = max(0,carried - compatible)
+  calc reclosed = internalShare * budget
+  calc outward = (1 - internalShare) * budget
+  symbol lambda total
+  calc conserved = lambda * total + (1 - lambda) * total
+  check conserved == total
+  check reclosed + outward == budget
+  check min(reclosed,outward) >= 0
+end
+
+derive <equation:5:56> as conditional
+  name "Retain open loss in the outward account"
+  premise "Apply the partitionSurplus exo and redirection fractions to the already reduced outward remainder. Keep the unused part as open loss."
+  limit "The three amounts belong to the trial route only. They supply no native receipt."
+  given externalShare = @partitionSurplus.externalShare
+  given redirectShare = @partitionSurplus.redirectShare
+  calc exo = externalShare * outward
+  calc redirected = redirectShare * outward
+  calc openLoss = (1 - externalShare - redirectShare) * outward
+  check externalShare + redirectShare <= 1
+  check exo + redirected + openLoss == outward
+  check reclosed + exo + redirected + openLoss == budget
+  check exo + redirected < outward
+end
+
+derive <eq:shed-continuation-witness> as native
+  name "Recover the sender and post-fold state of the E₂ continuation"
+  premise "Read the verified positive E₂ delivery. Keep the sender, branch, boundary, issue cut, route, amount, post-fold vertex and fold digest together. The sender span includes the hinge."
+  limit "The post-state shown here is its committed projection. The amount comes from this port, independently of the contact budget and the example allocation."
+  relation issuedPort = portReceipts first issued
+  verify portReceipts pressure == 3 * (endCut - firstCut + 1)
+  verify portReceipts endCut < issued
+  verify portReceipts issued == postCut
+  verify portReceipts received > issued
+  verify portReceipts amount <= pressure
+  pick branch = issuedPort.branch
+  pick sender = issuedPort.sender
+  pick portReceiver = issuedPort.recipient
+  pick interface = issuedPort.boundary
+  pick tag = issuedPort.route
+  pick postVertex = issuedPort.post
+  pick seal = issuedPort.digest
+  fact issue = issuedPort.issued
+  fact arrival = issuedPort.received
+  fact sent = issuedPort.amount
+  fact postCut = issuedPort.postCut
+  record parent = Sender(sender, branch, seal)
+  record postState = Post(sender, postCut, postVertex)
+  record shedWave = Continuation(parent, interface, issue, tag, sent, postState)
+  part afterFold = shedWave.6
+  require afterFold == postState
+  part boundPort = shedWave.2
+  part issuedAt = shedWave.3
+  part routeName = shedWave.4
+  part boundAmount = shedWave.5
+  require boundPort == interface
+  require routeName == tag
+  check issuedAt == postCut
+  check boundAmount == sent
+  part afterOwner = afterFold.1
+  part issuedBy = shedWave.1
+  part beforeOwner = issuedBy.1
+  require beforeOwner == afterOwner
+  require beforeOwner != portReceiver
+  observe issuedPort branch sender recipient boundary issued route amount postCut post digest
+end
+
+derive <eq:recipient-event-lattice> as conditional
+  name "Separate delivery from acceptance and count only fresh reclosures"
+  premise "The E₂ ledger reaches delivery. Represent the alternatives after that cut without selecting one. Independently test the origin and duplicate rules on the retained recurrence lineage."
+  limit "The recurrence is a separate example of certification. Its tips cannot be attributed to this recipient. No acceptance or seating is inferred."
+  record delivered = Delivery(shedWave, portReceiver, arrival)
+  record accepted = Accepted(delivered)
+  record passed = UnacceptedPass(delivered)
+  record seated = Seated(accepted)
+  record pendingSeat = PendingUnseated(accepted)
+  part accepts = seated.1
+  part acceptsPending = pendingSeat.1
+  part receipt = acceptsPending.1
+  require accepts == acceptsPending
+  require receipt == delivered
+  require passed != accepted
+  require pendingSeat != seated
+  check arrival > issue
+  relation originTips = history where phase == 1
+  relation repeats = history where phase > 1
+  relation linkedTips = repeats link history on previous=id take priorCut=k priorPhase=phase
+  relation distinctTips = history fold by seal count as sightings
+  verify originTips bip == 0
+  verify linkedTips k > priorCut
+  verify linkedTips phase == priorPhase + 1
+  verify linkedTips bip == 1
+  verify distinctTips sightings == 1
+  fact completions = count distinctTips
+  fact beats = count repeats
+  given recordedBips = @bips
+  check max(0,completions - 1) == beats
+  check beats == recordedBips
+  observe linkedTips id previous k phase bip
+end
+
+derive <equation:5:59> as definition
+  name "Place the odd Yro window between two even enclosures"
+  premise "Apply the status suffix to the shortWindow support on its own seven-cut boundary. The adjacent enclosure orders follow from the parity of the width."
+  limit "The parity test identifies a gap on the ladder. The cause of instability needs its own trace."
+  calc halfGap = div(width,2)
+  calc below = 2 * halfGap
+  calc above = 2 * (halfGap + 1)
+  record trialSupport = Support(order, directions)
+  record trialBoundary = Scope(trialSupport, width)
+  record yro = Yro(trialSupport, trialBoundary, width)
+  part yroWidth = yro.3
+  check mod(yroWidth,2) == 1
+  check below < yroWidth
+  check yroWidth < above
+  check yroWidth - below == above - yroWidth
+end
+
+derive <equation:5:60> as definition
+  name "Advance the outer ladder by pairs of seats"
+  premise "Start at the lower neighbour of the illustrated Yro gap. Increase the half-order by one at each step and retain the order of the enclosures."
+  limit "The finite prefix identifies the indexing convention. An available order leaves admission open."
+  calc nextOrder = 2 * (halfGap + 2)
+  record hexon = Enclosure(below)
+  record octon = Enclosure(above)
+  record decon = Enclosure(nextOrder)
+  record enclosures = Ladder(hexon, octon, decon)
+  check below == firstOuter
+  check nextOrder == lastOuter
+  check nextOrder - above == above - below
+  check mod(below,2) + mod(above,2) + mod(nextOrder,2) == 0
+  require yro != octon
+  require hexon != decon
+end
+
+derive <eq:entropic-duon-current> as conditional
+  name "Read the unsigned burden of one contact at a time"
+  premise "Take each signed meeting as a separate one-channel family. Use the common contact span with ternary capacity and the measured count lag of that alternative."
+  limit "The absolute value discards orientation. Reversed alternatives and their later response rows must never be summed as simultaneous channels."
+  given span = @contactSpan
+  given contactWidth = @contactWidth
+  given contactCut = @contactCut
+  relation hits = meeting where applied == 0
+  relation burdens = hits calc burden = pressure * abs(lag)
+  verify burdens lag == beatsA - beatsB
+  verify burdens burden == abs(attention)
+  verify burdens burden >= 0
+  relation negativeHits = burdens where lag < 0
+  relation positiveHits = burdens where lag > 0
+  fact negativeLoad = negativeHits.burden
+  fact positiveLoad = positiveHits.burden
+  calc clippedLoad = 3 * min(contactWidth,span) * abs(lag)
+  check clippedLoad == negativeLoad
+  check negativeLoad == temporal
+  check positiveLoad == negativeLoad
+  observe burdens row k pressure lag burden
+end
+
+derive <equation:5:62> as definition
+  name "Distinguish the first outer enclosure from E₂ and E₄"
+  premise "Two three-role hinge supports supply the smallest outer order. Use one additional half-order for the filled example."
+  limit "The index constraint labels a support family. It does not assert that a seat is occupied."
+  given pivotRoles as pos = 3
+  calc minimum = pivotRoles + pivotRoles
+  calc rank = div(above,2)
+  calc orderAtRank = 2 * rank
+  check minimum == firstOuter
+  check minimum > innerOrder
+  check minimum > portOrder
+  check rank >= 3
+  check orderAtRank == above
+  record outerFamily = Enclosure(orderAtRank)
+  require outerFamily == octon
+end
+
+derive <eq:support-enclosure-excess> as model
+  name "Attach only the allocated share to an enclosure"
+  premise "For the declared trial partition, assign the exo share to the octon and the redirected share to the hexon. Keep internal reclosure and open loss with their own labels."
+  limit "These placements are explicit trial assumptions. The E₂ delivery is independent and provides no evidence for either destination."
+  record exoRoute = Allocation(octon, exo)
+  record redirRoute = Allocation(hexon, redirected)
+  part routeA = exoRoute.1
+  part routeB = redirRoute.1
+  part intoA = exoRoute.2
+  part intoB = redirRoute.2
+  calc placed = intoA + intoB
+  require routeA != routeB
+  check placed == budget - reclosed - openLoss
+  check placed <= outward
+  check intoA < budget
+end
+
+derive <eq:support-enclosure-retention> as model
+  name "Compare the lifetime with the full retention window"
+  premise "Bracket the same seven-cut window with two trial seat lifetimes, one cut short and exactly sufficient. Hold the duration and its clip fixed."
+  limit "The lifetimes are model inputs. A failed retention check leaves re-entry, reclosure and decay open."
+  calc shortLife = width - 1
+  calc fullLife = width
+  record firstSeat = Retention(octon, trialBoundary, shortLife)
+  record secondSeat = Retention(octon, trialBoundary, fullLife)
+  part firstTTL = firstSeat.3
+  part secondTTL = secondSeat.3
+  calc gapShort = max(0,width - firstTTL)
+  calc gapFull = max(0,width - secondTTL)
+  check gapShort > 0
+  check gapFull == 0
+  check firstTTL < clip
+  check secondTTL == clip
+  require firstSeat != secondSeat
+end
+
+derive <equation:5:65> as definition
+  name "Preserve the coordinate and the ordered stack declaration"
+  premise "Keep Z, A, the zero coordinate and the shared order outside the local count-basis support. Compare declarations differing only in A."
+  limit "The labels remain formal. The stack spelling carries no measured nuclide assignment."
+  symbol zLabel massLabel otherMass aSeat bSeat cSeat
+  given coord as nat = 0
+  record basis = Counts(aSeat, bSeat, cSeat, orderAtRank)
+  record stack = Stack(zLabel, massLabel, coord, orderAtRank, basis)
+  record otherStack = Stack(zLabel, otherMass, coord, orderAtRank, basis)
+  part outerL = stack.4
+  part inner = stack.5
+  part innerL = inner.4
+  part otherInner = otherStack.5
+  check outerL == innerL
+  require inner == otherInner
+  require stack != otherStack
+end
+
+derive <equation:5:66> as definition
+  name "Specialize to a filled pair of equal supports"
+  premise "Bind a and b to the same half-order m and set c to zero. The outer and inner declarations share L."
+  limit "Filling is a declared grouping condition. A directional asymmetry can survive the same total seat count."
+  record filled = Counts(rank, rank, coord, orderAtRank)
+  record filledStack = Stack(zLabel, massLabel, coord, orderAtRank, filled)
+  part counts = filledStack.5
+  part firstSide = counts.1
+  part secondSide = counts.2
+  part spare = counts.3
+  part shared = filledStack.4
+  calc unequalA = rank - 1
+  calc unequalB = rank + 1
+  record skew = Counts(unequalA, unequalB, coord, orderAtRank)
+  check firstSide + secondSide + spare == shared
+  check firstSide == secondSide
+  check unequalA + unequalB == shared
+  require filled != skew
+end
+
+derive <equation:5:67> as identity
+  name "Recover the cumulative boundary by first differences"
+  premise "Start with the empty group at m = 2. Show that the candidate polynomial adds exactly 2m seats at each subsequent step. Test the first and last seat of the selected group."
+  limit "The induction is over integer half-orders m ≥ 3. It determines the group independently of A."
+  symbol m
+  calc base = 2 * (2 + 1) - 6
+  calc gamma = m * (m + 1) - 6
+  calc priorGamma = (m - 1) * m - 6
+  check base == 0
+  check gamma - priorGamma == 2 * m
+  calc lower = (rank - 1) * rank - 6
+  calc upper = rank * (rank + 1) - 6
+  calc firstZ = lower + 1
+  calc lastZ = upper
+  check firstZ - lower == 1
+  check lastZ - lower == shared
+  check upper == below + above
+end
+
+derive <eq:packet-recipient-three-outcomes> as model
+  name "Balance reflection, absorption, two release cases and unseated passage"
+  premise "Use the signed ladder study for the gap. Take unit incidence for the oriented SADAR channel. Compare a seated duad and an open duon at the same positive pressure."
+  limit "These are consistency checks on alternatives. No branch is selected, and delivery alone provides no evidence for any proposed recipient outcome."
+  given coreRD = @ladder.core
+  given shellRD = @ladder.shell
+  given nShell = @ladder.inner
+  given mShell = @ladder.outer
+  calc factor = coreRD / (coreRD + shellRD)
+  calc low = -factor / nShell ^ 2
+  calc high = -factor / mShell ^ 2
+  calc step = high - low
+  check mShell > nShell
+  check step > 0
+  given carrierOrder as pos = 2
+  record seatedRole = SeatedDuad(carrierOrder)
+  record openRole = OpenDuon(carrierOrder)
+  given incidence as sign = 1
+  calc offResonance = 2 * step
+  record incident = Packet(seatedRole, offResonance, incidence)
+  part seatIn = incident.1
+  part loadIn = incident.2
+  part directionIn = incident.3
+  calc mismatch = 1 - eq(loadIn,step)
+  check mismatch == 1
+  calc reverseIncidence = -directionIn
+  record reflected = Packet(seatIn, loadIn, reverseIncidence)
+  part seatBack = reflected.1
+  part loadBack = reflected.2
+  part directionBack = reflected.3
+  require seatBack == seatedRole
+  check loadBack > 0
+  check loadBack == loadIn
+  calc incidentSadar = loadIn * directionIn
+  calc reflectedSadar = loadBack * directionBack
+  check reflectedSadar + incidentSadar == 0
+  check reflectedSadar != incidentSadar
+  given blockedTarget as nat = 0
+  given admittedTarget as nat = 1
+  calc resonantLoad = factor * (1 / nShell ^ 2 - 1 / mShell ^ 2)
+  record resonant = Packet(seatedRole, resonantLoad, incidence)
+  part seatUp = resonant.1
+  part loadUp = resonant.2
+  require seatUp == seatedRole
+  calc acceptedUp = eq(loadUp,step) * admittedTarget
+  calc denied = 1 - eq(loadUp,step) * blockedTarget
+  check denied == 1
+  check acceptedUp == 1
+  calc absorbed = low + loadUp
+  check absorbed == high
+  calc down = low - high
+  record emitted = Carrier(seatedRole, step)
+  part seatOut = emitted.1
+  part loadOut = emitted.2
+  require seatOut == seatedRole
+  calc spontaneous = 0 - down
+  calc stimulated = loadUp - down
+  check spontaneous == loadOut
+  check stimulated == 2 * loadOut
+  record openIncident = Packet(openRole, offResonance, incidence)
+  part openSeatIn = openIncident.1
+  part openLoadIn = openIncident.2
+  record passing = Packet(openSeatIn, openLoadIn, incidence)
+  part seatPass = passing.1
+  part openPass = passing.2
+  require seatPass == openRole
+  require seatPass != seatIn
+  check openLoadIn == loadIn
+  check openPass == openLoadIn
+  calc shellChange = openLoadIn - openPass
+  check shellChange == 0
+  check low + shellChange == low
+end
+
+derive <equation:5:72> as model
+  name "Derive the shell step from two signed levels"
+  premise "Use the same core and shell periods and the same positive dressing factor at both ends. First subtract formal dressed pressures, then compare the numerical signed levels."
+  limit "The inverse-square ladder is a model input. No spatial scale or external clock enters this check."
+  symbol dress invN invM
+  calc formalStep = (-dress * invM) - (-dress * invN)
+  check formalStep == dress * (invN - invM)
+  calc upward = factor * (1 / nShell ^ 2 - 1 / mShell ^ 2)
+  calc downward = factor * (1 / mShell ^ 2 - 1 / nShell ^ 2)
+  check coreRD > shellRD
+  check upward == step
+  check downward == down
+  check low + upward == high
+  check upward + downward == 0
+end
+
+derive <eq:fusion-closure> as native
+  name "Separate paired proposals from certified outer returns"
+  premise "The folds reader checks fresh tips on both compressed inputs. Group the actual proposals by ordered input identities, then read the independent outer return flag."
+  limit "An unclosed proposal remains a proposal. The axis agreement check is specific to this fixture. Only the independent outer flag certifies closure."
+  relation pairedInputs = proposals fold by map leftId rightId count as attempts
+  verify pairedInputs attempts == 1
+  relation closedFolds = proposals where returned == 1
+  relation openFolds = proposals where returned == 0
+  verify closedFolds endCut > k
+  verify closedFolds vertex == 0
+  verify openFolds vertex != 0
+  fact pairedCount = count pairedInputs
+  fact sealedCount = count closedFolds
+  fact openCount = count openFolds
+  given knownAttempts = @foldAttempts
+  given knownClosures = @foldClosed
+  check pairedCount == knownAttempts
+  check sealedCount == knownClosures
+  check sealedCount + openCount == pairedCount
+  check min(sealedCount,openCount) > 0
+  relation pairedWords = proposals link operands on map id take leftWord rightWord leftAxis rightAxis
+  relation confirmed = pairedWords where returned == 1
+  relation commonAxis = pairedWords where leftAxis == rightAxis
+  relation missed = commonAxis where returned == 0
+  relation unequal = confirmed where leftAxis != rightAxis
+  fact missedCount = count missed
+  fact unequalCount = count unequal
+  check missedCount + unequalCount == 0
+  relation firstFold = confirmed first k
+  pick lhs = firstFold.leftId
+  pick rhs = firstFold.rightId
+  pick firstOwner = firstFold.map
+  pick firstEvent = firstFold.id
+  fact proposalCut = firstFold.k
+  fact endCut = firstFold.endCut
+  pick leftTrace = firstFold.leftWord
+  pick rightTrace = firstFold.rightWord
+  record leftCompression = Compression(lhs, leftTrace)
+  record rightCompression = Compression(rhs, rightTrace)
+  record compressedPair = AtHinge(leftCompression, rightCompression)
+  record outerSeal = OuterReturn(firstOwner, firstEvent, endCut)
+  record fusion = Fusion(compressedPair, outerSeal)
+  check endCut > proposalCut
+  observe firstFold map id leftId rightId leftWord rightWord leftAxis rightAxis k endCut returned
+end
+
+derive <eq:fusion-ladder-rung> as native
+  name "Repeat the certification check at the next fold"
+  premise "Use the tower map selected by its two inner owners. At each contact cut compare proposals with closed and still-open outcomes on that same upper map."
+  limit "The tower provides aggregate counts per cut. Its upper rows do not identify any specific lower-map occurrence from the independent folds experiment."
+  verify upperRows attempts == closed + open
+  relation upperCensus = upperRows fold by map sum attempts as paired sum closed as seals sum open as unresolved
+  fact upperPairs = upperCensus.paired
+  fact upperSeals = upperCensus.seals
+  fact upperOpen = upperCensus.unresolved
+  given expectedPairs = @upperAttempts
+  given expectedSeals = @upperClosed
+  check upperPairs == expectedPairs
+  check upperSeals == expectedSeals
+  check upperSeals == upperPairs - upperOpen
+  check min(upperOpen,upperSeals) > 0
+  observe upperRows map k attempts closed open
+end
+
+derive <eq:fusion-rung-residual> as conditional
+  name "Clip the ordered fusion duration before charging the rung"
+  premise "Adopt the two compressed supports, single common hinge, neutral reflection, width, weight and independent compatibility cost of fusionRung."
+  limit "The zero balance belongs to this model rung. It carries no native outer identity and establishes no closure."
+  given leftSpan = @fusionRung.leftSupport
+  given rightSpan = @fusionRung.rightSupport
+  given pivot = @fusionRung.rungHinge
+  given rungWidth = @fusionRung.rungWidth
+  given weight = @fusionRung.rungWeight
+  given rungCost = @fusionRung.rungCost
+  calc rungSpan = leftSpan + pivot + rightSpan
+  calc rungPressure = weight * min(rungWidth,rungSpan)
+  calc rungResidual = rungPressure - rungCost
+  calc omitted = weight * max(0,rungSpan - rungWidth)
+  check rungResidual + rungCost + omitted == weight * rungSpan
+  check omitted > 0
+  check rungResidual == 0
+end
+
+derive <eq:fusion-rung-shedding-surplus> as conditional
+  name "Distinguish a neutral rung from a surplus or deficit"
+  premise "Hold the previous rung pressure fixed. Change its compatibility by one weighted cut in each direction and take the positive part separately."
+  limit "These are matched cost controls. Changing a declared cost supplies no new event or route."
+  calc neutral = max(0,rungResidual)
+  calc cheaper = rungPressure - (rungCost - weight)
+  calc dearer = rungPressure - (rungCost + weight)
+  calc extra = max(0,cheaper)
+  calc missing = max(0,-dearer)
+  check rungCost >= weight
+  check neutral == 0
+  check extra == weight
+  check max(0,dearer) == 0
+  check missing == extra
+end
+
+derive <eq:exoshedding-lift> as conditional
+  name "Carry a nonzero exo amount into a proposed lifted support"
+  premise "Use the observed E₂ exo receipt as the input of a trial rank map. Retain its sender, emission witness and amount while relabelling the proposed destination."
+  limit "The port establishes delivery. Interpreting the destination as a higher rank is a separate hypothesis. No higher-scope admission is claimed."
+  symbol rankR
+  calc rankNext = rankR + 1
+  record sourceRank = AtRank(sender, rankR)
+  record targetRank = AtRank(portReceiver, rankNext)
+  record lifted = Proposed(sourceRank, targetRank, shedWave)
+  part proposalWitness = lifted.3
+  part proposalAmount = proposalWitness.5
+  part proposalScope = lifted.2
+  part nextLevel = proposalScope.2
+  check proposalAmount > 0
+  check proposalAmount == sent
+  check nextLevel - rankR == 1
+  require sourceRank != targetRank
+end
+
+derive <eq:lifted-support-admission> as definition
+  name "Bind admission to the actual proposal and destination"
+  premise "Represent the target construction trace as an additional formal operand. Project its proposed support and scope back out of a candidate admission."
+  limit "The construction trace here is a formal slot. The native port evidence ends at delivery and does not fill that slot."
+  symbol construction
+  record trace = ConstructionTrace(lifted, targetRank, construction)
+  record candidate = Admitted(lifted, targetRank, trace)
+  part boundTrace = candidate.3
+  part traceInput = boundTrace.1
+  part traceScope = boundTrace.2
+  part candidateInput = candidate.1
+  part candidateScope = candidate.2
+  require traceInput == candidateInput
+  require traceScope == candidateScope
+  require traceScope != sourceRank
+  require candidate != lifted
+end
+
+derive <eq:higher-scope-fusion> as definition
+  name "Keep the higher return separate from the construction trace"
+  premise "A proposed certificate at the outer hinge must refer to a compressed local input, the admitted lift and the destination scope. Compare its structure with one using the unadmitted proposal."
+  limit "The two certificate slots are formal. The tower's counts cannot identify a continuation of this E₂ transfer."
+  symbol localCompression nextHinge freshReturn
+  record nextInputs = Hinged(localCompression, nextHinge, candidate)
+  record untracedInputs = Hinged(localCompression, nextHinge, lifted)
+  record proposedClosure = Close(targetRank, nextInputs, freshReturn)
+  part boundInputs = proposedClosure.2
+  part rightInput = boundInputs.3
+  part itsScope = rightInput.2
+  part closureScope = proposedClosure.1
+  require boundInputs != untracedInputs
+  require itsScope == closureScope
+  require rightInput == candidate
+end
+
+derive <eq:link-closure-ladder> as conditional
+  name "Join adjacent compressions while preserving local return identities"
+  premise "Assume three admitted compressions and two distinct returns on adjacent boundaries. Test the shared middle operand and apply the two separate compatibility readings of the link study."
+  limit "This compares conditional links. A shared operand cannot transfer a certificate, pay a deficit or deliver support to the next link."
+  symbol compA compB compC edgeAB edgeBC retAB retBC
+  record pairAB = AtHinge(compA, compB)
+  record pairBC = AtHinge(compB, compC)
+  record linkAB = Close(edgeAB, pairAB, retAB)
+  record linkBC = Close(edgeBC, pairBC, retBC)
+  part leftPair = linkAB.2
+  part rightPair = linkBC.2
+  part outgoing = leftPair.2
+  part incoming = rightPair.1
+  part sealAB = linkAB.3
+  part sealBC = linkBC.3
+  require outgoing == incoming
+  require sealAB != sealBC
+  given linkPA = @link.pressureA
+  given linkPB = @link.pressureB
+  given linkCA = @link.costA
+  given linkCB = @link.costB
+  calc localSum = max(0,linkPA - linkCA) + max(0,linkPB - linkCB)
+  calc netOnly = max(0,linkPA + linkPB - linkCA - linkCB)
+  check localSum > netOnly
+end
+
+derive <equation:D:01> as model
+  name "Combine retained burden and unsigned lead–lag span"
+  premise "Use cycleRemainder's prior burden, retention and gain. The two reclosure counts at the chosen contact supply the lead and lag components under the stated zero-offset convention."
+  limit "The proportional span contribution is an Appendix D model choice. It does not determine a carrier update."
+  given previousBurden = @cycleRemainder.previousBurden
+  given retention = @cycleRemainder.retention
+  given gain = @cycleRemainder.spanGain
+  calc disturbance = abs(left - right)
+  calc carry = retention * previousBurden
+  calc provisional = carry + gain * disturbance
+  check disturbance == max(left - right,right - left)
+  check provisional - carry == gain * abs(lag)
+  check provisional >= carry
+end
+
+derive <equation:D:02> as model
+  name "Carry the retained balance into a quiet second step"
+  premise "Use the same compatibility as cycleRemainder. For the next step take equal lead and lag as in burdenCarry, so that only retained burden carries forward."
+  limit "The second step is a matched control. Including the first surplus again would change its provisional burden."
+  given compatibility = @cycleRemainder.compatibility
+  calc surplus = max(0,provisional - compatibility)
+  calc retained = provisional - surplus
+  calc nextQuiet = retention * retained
+  calc countedTwice = retention * provisional
+  calc nextSurplus = max(0,nextQuiet - compatibility)
+  check retained == min(provisional,compatibility)
+  check countedTwice - nextQuiet == retention * surplus
+  check countedTwice > nextQuiet
+  check nextSurplus == 0
+end
+
+derive <equation:D:03> as model
+  name "Recover the two shares of the trial packet"
+  premise "Take the local reclosure share from the same recurrence. Apply both shares to the current positive surplus."
+  limit "Each amount is a scalar. Neither determines the destination of the outward share or the identity of a later reclosure."
+  given share = @cycleRemainder.recloseShare
+  calc localReturn = share * surplus
+  calc outwardPacket = (1 - share) * surplus
+  check min(localReturn,outwardPacket) >= 0
+  check provisional == retained + localReturn + outwardPacket
+  check outwardPacket == surplus - localReturn
+end
+
+derive <app:wave:eq:wave-sadar-presentation> as conditional
+  name "Present one measured SADAR slice with both operand histories"
+  premise "Use each repeated contact at its meeting cut as a separate one-slice presentation. Index the value by cut and ordered histories and compare with the carrier's signed attention."
+  limit "This is a restriction to recorded contacts. The two alternatives do not form a single temporal sequence. The cut following each hit reports its response."
+  relation presented = hits calc value = pressure * (beatsA - beatsB)
+  relation byHistory = presented fold by k left right count as visits sum value as projection sum attention as recorded
+  verify byHistory visits == 1
+  verify byHistory projection == recorded
+  verify presented contacts >= 2
+  fact distinctPresentations = count byHistory
+  fact observedHits = count hits
+  check distinctPresentations == observedHits
+  check observedHits > 0
+  observe byHistory k left right projection
+end
+
+derive <equation:G:01> as native
+  name "Resolve one scoped pressure channel in an oriented basis"
+  premise "Take the signed unit direction of the selected meeting. Check its pressure times lag against the measured attention on the same ordered histories. Reverse the incidence for the other endpoint."
+  limit "The reverse incidence belongs to this channel. The calculation supplies no independent return path or stochastic transition law."
+  fact measuredCut = negativeHits.k
+  fact pressureAtCut = negativeHits.pressure
+  fact lagAtCut = negativeHits.lag
+  fact signedAtCut = negativeHits.attention
+  record boundChannel = Scoped(measuredCut, pressureAtCut, lagAtCut)
+  part pressurePart = boundChannel.2
+  part directionPart = boundChannel.3
+  calc phi = pressurePart * directionPart
+  calc opposite = -signedAtCut
+  check measuredCut == contactCut
+  check phi == attention
+  check phi + opposite == 0
+  check phi - opposite != 0
+end
+end

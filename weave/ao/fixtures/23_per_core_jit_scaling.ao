@@ -1,0 +1,28 @@
+"""
+Fixture 23: Independent Per-Core Self-Learning JIT & 1-Core vs 2-Core Fused Scaling (Task 08A, G28-MC, F15)
+Runs independent per-core SelfLearningJitController instances on Core 0 and Core 1 (induced lag on
+Core 1 demotes Core 1 locally to Tier 0 while Core 0 remains at Tier 2 with zero lock contention
+and bit-exact digests) and validates 1-core vs 2-core aggregate fused-cut throughput scaling.
+"""
+
+scope S23_per_core_jit: a23 ⊢ (
+    role = BETWEEN;
+    mount /hw/caps => supervisor_caps;
+    mount /hw/tier0 => hw_tick_click;
+    mount /ctl/hw => hw_ctl;
+
+    multicore_mesh M_jit {
+        cores = 2;
+        cuts = 1024;
+        packets_per_open_cut = 64;
+        causal_mode = heterogeneous_per_core_jit;
+        sync_kind = wait_free_spsc;
+    };
+
+    ! per_core_jit_scaling {
+        mesh = M_jit;
+        promote_max_rho_d = 4;
+        demote_min_rho_d = 12;
+        min_confirm_beats = 2;
+    };
+)

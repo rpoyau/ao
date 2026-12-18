@@ -1,0 +1,41 @@
+cut k=1 prefixes=1 hinge=0 dwell=0 retained=0 bips=0 flips=0 at_origin=0
+transition k=1 from=0000 to=0001 count=1 total=1
+cut k=2 prefixes=4 hinge=1 dwell=0 retained=0 bips=0 flips=0 at_origin=0
+transition k=2 from=0001 to=0001 count=1 total=4
+transition k=2 from=0001 to=0011 count=1 total=4
+transition k=2 from=0001 to=0101 count=1 total=4
+transition k=2 from=0001 to=1001 count=1 total=4
+cut k=3 prefixes=21 hinge=3 dwell=1 retained=1 bips=0 flips=0 at_origin=2
+transition k=3 from=0001 to=0000 count=2 total=9
+transition k=3 from=0001 to=0001 count=1 total=9
+transition k=3 from=0001 to=0011 count=2 total=9
+transition k=3 from=0001 to=0101 count=2 total=9
+transition k=3 from=0001 to=1001 count=2 total=9
+transition k=3 from=0011 to=0010 count=1 total=4
+transition k=3 from=0011 to=0011 count=1 total=4
+transition k=3 from=0011 to=0111 count=1 total=4
+transition k=3 from=0011 to=1011 count=1 total=4
+transition k=3 from=0101 to=0100 count=1 total=4
+transition k=3 from=0101 to=0101 count=1 total=4
+transition k=3 from=0101 to=0111 count=1 total=4
+transition k=3 from=0101 to=1101 count=1 total=4
+transition k=3 from=1001 to=1000 count=1 total=4
+transition k=3 from=1001 to=1001 count=1 total=4
+transition k=3 from=1001 to=1011 count=1 total=4
+transition k=3 from=1001 to=1101 count=1 total=4
+window name=core start=2 end=3 endpoints=21 retained=1 bips=0
+occupancy name=core cross=0 sweep=0 outward=0 count=15
+occupancy name=core cross=1 sweep=0 outward=1 count=6
+window name=exterior start=2 end=3 endpoints=21 retained=1 bips=0
+occupancy name=exterior cross=-1 sweep=0 outward=-1 count=6
+occupancy name=exterior cross=0 sweep=-1 outward=1 count=1
+occupancy name=exterior cross=0 sweep=0 outward=0 count=12
+occupancy name=exterior cross=0 sweep=1 outward=-1 count=2
+window name=moving start=2 end=3 endpoints=21 retained=1 bips=0
+occupancy name=moving cross=0 sweep=-1 outward=1 count=2
+occupancy name=moving cross=0 sweep=0 outward=0 count=12
+occupancy name=moving cross=0 sweep=1 outward=-1 count=1
+occupancy name=moving cross=1 sweep=0 outward=1 count=6
+window name=system start=2 end=3 endpoints=21 retained=1 bips=0
+occupancy name=system cross=0 sweep=0 outward=0 count=21
+union retained=1 bips=0

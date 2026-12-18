@@ -1,0 +1,5532 @@
+{
+  "schema_version": "1.0",
+  "root": ".",
+  "files": [
+    {
+      "path": "appendices/A_fractal_address_bip_biz.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "28d9883a1898364ce3284983e3c395ec60eb665a2f479a1299c9688e3a72b33d",
+      "line_count": 45,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Fractal address, bip and biz",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Setup",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "title": "Bound bip and biz accessors",
+          "line": 26
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:fractal-address-bip-biz",
+          "file": "appendices/A_fractal_address_bip_biz.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:fractal-address:scope",
+          "file": "appendices/A_fractal_address_bip_biz.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:fractal-address:setup",
+          "file": "appendices/A_fractal_address_bip_biz.typ",
+          "line": 15,
+          "kind": "Other"
+        },
+        {
+          "name": "app:fractal-address:statements",
+          "file": "appendices/A_fractal_address_bip_biz.typ",
+          "line": 26,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "appendices/B_curling_curls.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "5a3ea8f3f8bc48e097c99679ad1ed72cb920501ab2c539992ed328540228cb22",
+      "line_count": 176,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Curling-curls",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Curl-closure names",
+          "line": 8
+        },
+        {
+          "level": 3,
+          "title": "Trion / tetrion / tetron / tetratrion / tetrad",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "title": "Curling curls",
+          "line": 40
+        },
+        {
+          "level": 2,
+          "title": "Support-enclosure names",
+          "line": 72
+        },
+        {
+          "level": 2,
+          "title": "Count compression",
+          "line": 101
+        },
+        {
+          "level": 3,
+          "title": "Count basis",
+          "line": 105
+        },
+        {
+          "level": 3,
+          "title": "Basic shared hexon",
+          "line": 127
+        },
+        {
+          "level": 3,
+          "title": "Filled shared enclosures",
+          "line": 133
+        },
+        {
+          "level": 2,
+          "title": "Active naming set",
+          "line": 141
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:curling-curls",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-naming-conventions",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-hinge-triad",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 9,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-curl",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 10,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-nested-curl",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 11,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-pin-curl",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 12,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-curling-curls",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 13,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-monon",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 14,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-dion",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 15,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-duon-duad-cycle",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 16,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-duad",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 17,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-tetrion-tetron-tetratrion",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 26,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-families",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 40,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:cc-families",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 67,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-support-enclosure-names",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 72,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:cc-support-enclosure-names",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 97,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-count-compression",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 101,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-count-basis",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 105,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-compact-shorthand",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 116,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-basic-shared-hexon",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 127,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-filled-shared-enclosures",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 133,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-active-naming-set",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 141,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cc-standalone-enclosed-names",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 142,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:cc-active-naming-index",
+          "file": "appendices/B_curling_curls.typ",
+          "line": 176,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "CurlingCurl",
+        "Dimonon",
+        "Dion",
+        "Ditrion",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "Monon",
+        "Tetratrion",
+        "Tritrion"
+      ]
+    },
+    {
+      "path": "appendices/C_stochastic_crowning.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "fac320a60e8637a1957bf5f71a632b0e03ca91a455f60f5987b25d47aa308bd2",
+      "line_count": 125,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Stochastic crowning",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Setup",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Crowning and retained-history counts",
+          "line": 26
+        },
+        {
+          "level": 3,
+          "title": "History family",
+          "line": 30
+        },
+        {
+          "level": 3,
+          "title": "Crowning",
+          "line": 35
+        },
+        {
+          "level": 3,
+          "title": "Alpha advantage",
+          "line": 43
+        },
+        {
+          "level": 3,
+          "title": "Retained-history family",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "title": "Derivation",
+          "line": 99
+        },
+        {
+          "level": 2,
+          "title": "Falsification",
+          "line": 109
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:stochastic-crowning",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-scope",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-setup",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 14,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-statements",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 26,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-history-family",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 30,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-crowning",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 35,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-alpha-advantage",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 43,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stochastic:eq:alpha-advantage",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 65,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-retained-history-family",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 69,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stochastic:eq:ret-alpha-advantage",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 95,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-derivation",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 99,
+          "kind": "Other"
+        },
+        {
+          "name": "app:stoch-falsification",
+          "file": "appendices/C_stochastic_crowning.typ",
+          "line": 109,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "appendices/D_cycle_shedding_demonstration.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "338f44d0e93d5f0ece9337603904bd5fc5dacbf5892a99007c19193807ad35fd",
+      "line_count": 43,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Cycle-shedding burden and reclosure model",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope and setup",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Burden and reclosure recurrence",
+          "line": 19
+        },
+        {
+          "level": 2,
+          "title": "Falsification",
+          "line": 34
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:cycle-shedding-demonstration",
+          "file": "appendices/D_cycle_shedding_demonstration.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cycle-shedding-demo-scope",
+          "file": "appendices/D_cycle_shedding_demonstration.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cycle-shedding-demo-setup",
+          "file": "appendices/D_cycle_shedding_demonstration.typ",
+          "line": 9,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cycle-shedding-demo-statements",
+          "file": "appendices/D_cycle_shedding_demonstration.typ",
+          "line": 19,
+          "kind": "Other"
+        },
+        {
+          "name": "app:cycle-shedding-demo-falsification",
+          "file": "appendices/D_cycle_shedding_demonstration.typ",
+          "line": 34,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "appendices/E_glossary.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "1447959e3d008cab98296b56e661738c354bf30485f5120c01ed5f587ed55034",
+      "line_count": 135,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Glossary",
+          "line": 4
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:glossary",
+          "file": "appendices/E_glossary.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:closure-role-separation",
+          "file": "appendices/E_glossary.typ",
+          "line": 115,
+          "kind": "Other"
+        },
+        {
+          "name": "app:index-discipline",
+          "file": "appendices/E_glossary.typ",
+          "line": 125,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:odd-support-index",
+          "file": "appendices/E_glossary.typ",
+          "line": 131,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "ADAR",
+        "CurlingCurl",
+        "Dimonon",
+        "Dion",
+        "Ditrion",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "Monon",
+        "RingGate",
+        "SADAR",
+        "Tetratrion",
+        "Tritrion"
+      ]
+    },
+    {
+      "path": "appendices/F_wave.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "6e8163c6ea8af0c20bb7eb28352cc5617d70935fbdf1ac0ee55aac8ab7b0621e",
+      "line_count": 39,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Wave presentation and audit",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope and presentation audit",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Falsification",
+          "line": 26
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:wave",
+          "file": "appendices/F_wave.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:scope",
+          "file": "appendices/F_wave.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:cycle-wave-identity",
+          "file": "appendices/F_wave.typ",
+          "line": 9,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:fractal-growth-temporal-direction",
+          "file": "appendices/F_wave.typ",
+          "line": 10,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:flux-current",
+          "file": "appendices/F_wave.typ",
+          "line": 11,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:eq:wave-sadar-presentation",
+          "file": "appendices/F_wave.typ",
+          "line": 18,
+          "kind": "Other"
+        },
+        {
+          "name": "app:wave:falsification",
+          "file": "appendices/F_wave.typ",
+          "line": 26,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "SADAR"
+      ]
+    },
+    {
+      "path": "appendices/G_symbolic_cancellation_check.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "97416c8c782f27228050c9374766cbb90761c1ce28d815b6bf810badac3c3263",
+      "line_count": 44,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Scoped flux cancellation",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Scoped pairing and Stokes residual",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "title": "Falsification",
+          "line": 35
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:scoped-flux-cancellation",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:scoped-flux:scope",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:scoped-flux:statements",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 13,
+          "kind": "Other"
+        },
+        {
+          "name": "app:scoped-flux:eq:afc-pairing",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 26,
+          "kind": "Other"
+        },
+        {
+          "name": "app:scoped-flux:eq:residual",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 30,
+          "kind": "Other"
+        },
+        {
+          "name": "app:scoped-flux:falsification",
+          "file": "appendices/G_symbolic_cancellation_check.typ",
+          "line": 35,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Stokes"
+      ]
+    },
+    {
+      "path": "appendices/H_combinatorics_rd_tests.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "3dc45e735b01c0b3877bd6c9d5b37e89de255cc959fd85efafd771de3d7284cb",
+      "line_count": 87,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Reflection Duration on $Q_4$",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Setup",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Choice: Markov kernel",
+          "line": 21
+        },
+        {
+          "level": 2,
+          "title": "Path histories and reflected duration",
+          "line": 32
+        },
+        {
+          "level": 2,
+          "title": "Walk support corollaries",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "Walk-support audit",
+          "line": 82
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:combinatorics-rd-tests",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:scope",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:setup",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 14,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:markov-kernel",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 21,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:statements",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 32,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd:eq:branch-hinge-rd",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 40,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:corollaries",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 53,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd:eq:path-support",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 57,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd:eq:reflected-return",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 61,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd:eq:single-hinge-return",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 65,
+          "kind": "Other"
+        },
+        {
+          "name": "app:rd-tests:audit",
+          "file": "appendices/H_combinatorics_rd_tests.typ",
+          "line": 82,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "appendices/I_path_complexity_prototype_quarantine.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "2e162a8b2d61795dc5402956c593fdaa25eca5f92c335c5ceedaca8dc4f86dfc",
+      "line_count": 53,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Path Complexity and 4-Step Closure",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Four-step closure load",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "title": "Path-growth reference",
+          "line": 30
+        },
+        {
+          "level": 2,
+          "title": "Falsification",
+          "line": 43
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:path-complexity-quarantine",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:proto:scope",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:proto:statements",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 14,
+          "kind": "Other"
+        },
+        {
+          "name": "app:proto:eq:four-step-load",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 26,
+          "kind": "Other"
+        },
+        {
+          "name": "app:proto:path-growth",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 30,
+          "kind": "Other"
+        },
+        {
+          "name": "app:proto:falsification",
+          "file": "appendices/I_path_complexity_prototype_quarantine.typ",
+          "line": 43,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [
+        "Choice 6"
+      ],
+      "motifs": []
+    },
+    {
+      "path": "appendices/J_ao_field_fractal_properties.typ",
+      "tier": "Appendix",
+      "frozen": true,
+      "sha256": "55912a2180b18144fa8eb3b580153d3fb42df122e0d66ce59da44de4d050c412",
+      "line_count": 34,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "A$arrow.l.r Omega$ Field Fractal Properties",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Scope",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Branch/hinge/branch accessor",
+          "line": 17
+        }
+      ],
+      "labels": [
+        {
+          "name": "app:ao-field-fractal-properties",
+          "file": "appendices/J_ao_field_fractal_properties.typ",
+          "line": 4,
+          "kind": "Other"
+        },
+        {
+          "name": "app:ao-field-fractal-properties:scope",
+          "file": "appendices/J_ao_field_fractal_properties.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "app:ao-field-fractal-properties:accessor",
+          "file": "appendices/J_ao_field_fractal_properties.typ",
+          "line": 17,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge"
+      ]
+    },
+    {
+      "path": "layout.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "d900a37aedc5e2aa8c8f211ab1e9f908520eb994dd94cf664475b2c5da10325b",
+      "line_count": 18,
+      "includes": [],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "lib/aod_plots.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "bf0aff2c8a71f5c7d707e4c007b41d2ab308c3193ebcad87533e142fc8504d33",
+      "line_count": 1113,
+      "includes": [],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge"
+      ]
+    },
+    {
+      "path": "lib/aod_schema.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "409f1f28f6cd9fdf42d65049cce87eeecfe20770332e36f2a5a2634f27d6b25e",
+      "line_count": 1106,
+      "includes": [],
+      "headings": [],
+      "labels": [
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 88,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 96,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 117,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 126,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 255,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-use",
+          "file": "lib/aod_schema.typ",
+          "line": 268,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-mainref-use",
+          "file": "lib/aod_schema.typ",
+          "line": 545,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-cite-use",
+          "file": "lib/aod_schema.typ",
+          "line": 885,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-bib-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 931,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 1036,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 1043,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 1061,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 1068,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-meta",
+          "file": "lib/aod_schema.typ",
+          "line": 1087,
+          "kind": "Other"
+        },
+        {
+          "name": "aod-ref-entry",
+          "file": "lib/aod_schema.typ",
+          "line": 1094,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "ADAR",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "399646d99473136228cfd6f16cfe19f7129ba3998fb6de5d9392bbffeb7e09e5",
+      "line_count": 103,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Duad",
+        "Duon",
+        "Hinge"
+      ]
+    },
+    {
+      "path": "lib/figures/main/closure_ladder.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "801895002a70e64b373712019cb33e920cc4fb652a4cc21190f22ef7a0abcc15",
+      "line_count": 150,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Dimonon",
+        "Dion",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "Monon"
+      ]
+    },
+    {
+      "path": "lib/figures/main/curl_to_duon_current_support.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "03df4c9a46b0a338ebbe21aedcd146bcda9477bc4503f34ba6b23e1e0edacdc9",
+      "line_count": 196,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Dimonon",
+        "Dion",
+        "Duad",
+        "Duon",
+        "Hinge"
+      ]
+    },
+    {
+      "path": "lib/figures/main/curling_curl_layers.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "4dcd45168b4de44d2653d562b1759e2df18d1eb376d4340b6d08a71e2ae1f7de",
+      "line_count": 65,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "CurlingCurl",
+        "Dimonon",
+        "Tetratrion",
+        "Tritrion"
+      ]
+    },
+    {
+      "path": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "3642c8e9fed933f006f917957bcac55192c8ab35cb4d576421070ed7bb8b002f",
+      "line_count": 96,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Duon",
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "lib/figures/main/cycle_wave_identity.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "e49cc0e907f430168330c899b760eb5c757bc2c8b7e1c88a1bbde904010cd3d7",
+      "line_count": 155,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "7468ab9519f8148aaecda22c70443e39284a59017d8589c628fb1a5a0bcd7a28",
+      "line_count": 132,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Duon",
+        "Hinge"
+      ]
+    },
+    {
+      "path": "lib/figures/main/field_dynamics_layered_main.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "ed5d76d16e856dd5072c53d66f1496054e636efc769ece4f4569181b7f0a9cc3",
+      "line_count": 121,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "lib/figures/main/fractal_calculus_spine.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "a573e9889bfb4ece9f53d1c4a1612e5fd8956b0e88a05f8d327f8d4795b554ca",
+      "line_count": 112,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "d3510a7ac4451d1dd51aed3a1c35d3c93886199a8e0aad972498e6ca137640ac",
+      "line_count": 66,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Duon",
+        "Hinge",
+        "Monon"
+      ]
+    },
+    {
+      "path": "lib/figures/main/null_four_edge_x_witness.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "d97aeccc96e0008b5a62a93c928036df68aa5346314d7c97ed1e3493e60e6ef9",
+      "line_count": 93,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "Monon"
+      ]
+    },
+    {
+      "path": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "5e96d208f636f949dc451e5defd539ceb6d47b6b0175b323c9fbaf393459958b",
+      "line_count": 168,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "SADAR",
+        "Stokes"
+      ]
+    },
+    {
+      "path": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "892cb70c4d2ac9915cbf3ad43631284a655601f98b45db3653f7784b1437c8ee",
+      "line_count": 113,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "ADAR",
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "a01f2381ef672c072aa9e970694e06e4d9b62f6d03418ceb7bd5341056121780",
+      "line_count": 95,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge",
+        "Stokes"
+      ]
+    },
+    {
+      "path": "lib/figures/main/support_enclosure_retention.typ",
+      "tier": "Other",
+      "frozen": false,
+      "sha256": "389fa90e2377edf9262bc1442f701fd72e4147a8d6c1c38a1589b81bae9ee2b5",
+      "line_count": 62,
+      "includes": [
+        "typst/lib/aod_plots.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "main.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "fd5ddc930acca56250df29c197f1a48cb670066a77ae06d525262d06364febe2",
+      "line_count": 32,
+      "includes": [
+        "preamble.typ",
+        "layout.typ",
+        "sections/00_title.typ",
+        "sections/01_abstract.typ",
+        "sections/03_afc_basis.typ",
+        "sections/04_cut_running_fractal_tesseract.typ",
+        "sections/05_curl_closure_duon_current.typ",
+        "sections/06_wave_state_relational_time.typ",
+        "sections/06_field.typ",
+        "sections/08_awareness_learning_mindfulness.typ",
+        "sections/07_cell_measures_mappings.typ",
+        "appendices/A_fractal_address_bip_biz.typ",
+        "appendices/B_curling_curls.typ",
+        "appendices/C_stochastic_crowning.typ",
+        "appendices/D_cycle_shedding_demonstration.typ",
+        "appendices/E_glossary.typ",
+        "appendices/F_wave.typ",
+        "appendices/G_symbolic_cancellation_check.typ",
+        "appendices/H_combinatorics_rd_tests.typ",
+        "appendices/I_path_complexity_prototype_quarantine.typ",
+        "appendices/J_ao_field_fractal_properties.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "preamble.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "c9e9c510f7f9dd5b8c066d046d201d98c76e6c43eaa6c8d9c4745e06f9c319d1",
+      "line_count": 35,
+      "includes": [
+        "lib/aod_schema.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Awareness",
+        "SADAR",
+        "Stokes"
+      ]
+    },
+    {
+      "path": "sections/00_title.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "bc84ca2a2ec90cf6419661cccee913e9ffdf1cb04499348486f14cf811693b5a",
+      "line_count": 30,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Stokes"
+      ]
+    },
+    {
+      "path": "sections/01_abstract.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "567d74bd51d4198f264d43dcb5781767a66fd6c9b0627e5031299f29ea3875cd",
+      "line_count": 19,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [],
+      "labels": [],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Stokes"
+      ]
+    },
+    {
+      "path": "sections/03_afc_basis.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "8afdbe043c62fb4d5e817bb705856ecffecf0cb449018100bd101e5e9ce63f4c",
+      "line_count": 225,
+      "includes": [
+        "preamble.typ",
+        "lib/figures/main/null_four_edge_x_witness.typ",
+        "lib/figures/main/fractal_tesseract_q4_witness.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Specific distinction and retained support",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Premises and scope",
+          "line": 10
+        },
+        {
+          "level": 2,
+          "title": "First finite anchor",
+          "line": 39
+        },
+        {
+          "level": 2,
+          "title": "Branch, hinge and counterbranch",
+          "line": 54
+        },
+        {
+          "level": 2,
+          "title": "Faithful atomic encoding",
+          "line": 98
+        },
+        {
+          "level": 2,
+          "title": "Common retained records",
+          "line": 157
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:specific-distinction",
+          "file": "sections/03_afc_basis.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "sec:introduction",
+          "file": "sections/03_afc_basis.typ",
+          "line": 5,
+          "kind": "Section"
+        },
+        {
+          "name": "sec:afc-basis",
+          "file": "sections/03_afc_basis.typ",
+          "line": 6,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:intro-aim-stance",
+          "file": "sections/03_afc_basis.typ",
+          "line": 10,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:intro-scope",
+          "file": "sections/03_afc_basis.typ",
+          "line": 11,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:afc-null-potential",
+          "file": "sections/03_afc_basis.typ",
+          "line": 12,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:null-presentation",
+          "file": "sections/03_afc_basis.typ",
+          "line": 19,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:null-axiom",
+          "file": "sections/03_afc_basis.typ",
+          "line": 21,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:null-presentation",
+          "file": "sections/03_afc_basis.typ",
+          "line": 26,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:intro-use",
+          "file": "sections/03_afc_basis.typ",
+          "line": 32,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:afc-fractal-address",
+          "file": "sections/03_afc_basis.typ",
+          "line": 39,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:first-anchor",
+          "file": "sections/03_afc_basis.typ",
+          "line": 44,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:cut-running-fractal-tesseract",
+          "file": "sections/03_afc_basis.typ",
+          "line": 54,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:null-symmetry",
+          "file": "sections/03_afc_basis.typ",
+          "line": 55,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:cut-running",
+          "file": "sections/03_afc_basis.typ",
+          "line": 56,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:local-cut-running-form",
+          "file": "sections/03_afc_basis.typ",
+          "line": 59,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:cut-running-form",
+          "file": "sections/03_afc_basis.typ",
+          "line": 61,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:branch-hinge-branch",
+          "file": "sections/03_afc_basis.typ",
+          "line": 66,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:hinge-grammar",
+          "file": "sections/03_afc_basis.typ",
+          "line": 68,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-reflection-involution",
+          "file": "sections/03_afc_basis.typ",
+          "line": 81,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:hinge-triad",
+          "file": "sections/03_afc_basis.typ",
+          "line": 87,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:hinge-triad",
+          "file": "sections/03_afc_basis.typ",
+          "line": 90,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:fractal-tesseract",
+          "file": "sections/03_afc_basis.typ",
+          "line": 98,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:fractal-recursive-support",
+          "file": "sections/03_afc_basis.typ",
+          "line": 99,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:four-edge-x-witness",
+          "file": "sections/03_afc_basis.typ",
+          "line": 100,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:q4-four-edge-implementation",
+          "file": "sections/03_afc_basis.typ",
+          "line": 101,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:atomic-h1",
+          "file": "sections/03_afc_basis.typ",
+          "line": 106,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:four-edge-ancestor",
+          "file": "sections/03_afc_basis.typ",
+          "line": 115,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:null-four-edge-x-witness",
+          "file": "sections/03_afc_basis.typ",
+          "line": 128,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:v39-fractal-tesseract-q4-witness",
+          "file": "sections/03_afc_basis.typ",
+          "line": 137,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:ternary-capacity",
+          "file": "sections/03_afc_basis.typ",
+          "line": 141,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:atomic-probability-one",
+          "file": "sections/03_afc_basis.typ",
+          "line": 146,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:ternary-capacity",
+          "file": "sections/03_afc_basis.typ",
+          "line": 153,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:afc-boundary-accounting",
+          "file": "sections/03_afc_basis.typ",
+          "line": 157,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:tesseract-admissible-boundary",
+          "file": "sections/03_afc_basis.typ",
+          "line": 168,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:radical-free-arithmetic-policy",
+          "file": "sections/03_afc_basis.typ",
+          "line": 174,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:main-ontology-type-separation",
+          "file": "sections/03_afc_basis.typ",
+          "line": 205,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [
+        "Axiom 1",
+        "Choice 1"
+      ],
+      "motifs": [
+        "Awareness",
+        "Hinge",
+        "RingGate"
+      ]
+    },
+    {
+      "path": "sections/04_cut_running_fractal_tesseract.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "866c7015e09003d0fa8e8e7965976d8ea951bd14fcb3cf1d2b5d78033fbe3e56",
+      "line_count": 212,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Closure-phase cycle and recurring wave",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Completed retained return",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Advance and closure memory",
+          "line": 53
+        },
+        {
+          "level": 2,
+          "title": "Return identity, beat and cadence",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "title": "Reflected-leg comparison",
+          "line": 144
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:closure-phase-wave",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:monon-beat",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:monon-cycle",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 9,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:closure-trace",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 13,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-certificate",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 19,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:monon-cycle",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 25,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-phase-step-count",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 30,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-phase",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 36,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-not-isotropy",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 46,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:crown",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 53,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:crown-advance",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 57,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-memory",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 62,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:return-identity",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 73,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:beat-reclosure",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 79,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:cumulative-closure-counts",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 84,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:closure-phase-window",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 90,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:wave-identity",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 102,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:native-running-standing",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 111,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:localized-wavelet",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 128,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:reflected-leg-phase",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 144,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:directed-leg-operands",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 159,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:phase-unit-embedding",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 165,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:reflected-leg-bound",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 175,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:minimal-phase-quantum-bound",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 180,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:equal-leg-factorization",
+          "file": "sections/04_cut_running_fractal_tesseract.typ",
+          "line": 191,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Duon",
+        "Hinge",
+        "Monon"
+      ]
+    },
+    {
+      "path": "sections/05_curl_closure_duon_current.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "c6139ac032e9dc5323e9e47fe8ecf788db3c636da142d0faa7fa2a4ac5bec044",
+      "line_count": 387,
+      "includes": [
+        "preamble.typ",
+        "lib/figures/main/curl_to_duon_current_support.typ",
+        "lib/figures/main/closure_ladder.typ",
+        "lib/figures/main/curling_curl_layers.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Curl closure and duon current",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Curl forms",
+          "line": 12
+        },
+        {
+          "level": 3,
+          "title": "Curl",
+          "line": 15
+        },
+        {
+          "level": 3,
+          "title": "Nested curl",
+          "line": 24
+        },
+        {
+          "level": 3,
+          "title": "Pin-curl",
+          "line": 33
+        },
+        {
+          "level": 3,
+          "title": "Curling curls",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "title": "Dion",
+          "line": 51
+        },
+        {
+          "level": 2,
+          "title": "Duon",
+          "line": 63
+        },
+        {
+          "level": 3,
+          "title": "Current cell",
+          "line": 79
+        },
+        {
+          "level": 3,
+          "title": "Branch/hinge/branch reflection duration",
+          "line": 98
+        },
+        {
+          "level": 2,
+          "title": "Duad",
+          "line": 113
+        },
+        {
+          "level": 2,
+          "title": "Curling-curl support forms",
+          "line": 168
+        },
+        {
+          "level": 2,
+          "title": "Scoped field organization",
+          "line": 213
+        },
+        {
+          "level": 3,
+          "title": "Region",
+          "line": 236
+        },
+        {
+          "level": 3,
+          "title": "Boundary",
+          "line": 245
+        },
+        {
+          "level": 3,
+          "title": "Tesseract-admissible field boundary",
+          "line": 254
+        },
+        {
+          "level": 3,
+          "title": "Polychiral shell dressing",
+          "line": 260
+        },
+        {
+          "level": 2,
+          "title": "Folded outer closure",
+          "line": 285
+        },
+        {
+          "level": 2,
+          "title": "Cycle-valued field compression",
+          "line": 297
+        },
+        {
+          "level": 2,
+          "title": "Alpha–Omega hinge kernel",
+          "line": 342
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:motif-field-folding",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "sec:curl-closure-duon-current",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 5,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:curl-closure",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 12,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:curl",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 15,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:nested-curl",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 24,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:pin-curl",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 33,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:curling-curls",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 42,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:dion",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 51,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:duon",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 63,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:duon-current",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 73,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:duon-current-cell",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 79,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:finite-q4-witness",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 88,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:branch-hinge-rd",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 98,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:branch-hinge-rd",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 102,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:branch-hinge-rd-symmetric",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 106,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:duad",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 113,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:duad-same-current",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 122,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:motif-admission",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 130,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:motif-grammar",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 140,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:curl-to-duon-current-support",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 155,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:closure-ladder",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 164,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:curling-curl-support-forms",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 168,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:curling-support-model",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 175,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:support-expression",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 185,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:key-proposed-admitted-trace",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 200,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:field",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 213,
+          "kind": "Section"
+        },
+        {
+          "name": "sec:field-disposition",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 214,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:declared-field-choice",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 215,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:field-organization",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 219,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:retained-lineage-field-separation",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 227,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:field-memorum",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 230,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:field-region",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 236,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:field-boundary",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 245,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:tesseract-admissible-boundary",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 254,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:polychiral-shell-dressing",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 260,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:curling-curl-shell-families",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 277,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:field-as-monon-compression",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 285,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:cycle-valued-field-compression",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 297,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:cycle-valued-field-compression",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 303,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fold-outer-closure",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 313,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:expose-inner-lineage",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 323,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:cycle-rd-accessor",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 336,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:ao-kernel",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 342,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:ao-kernel",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 352,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:omega-alpha-hinge-kernel",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 355,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-chirality-tag",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 359,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-chirality-flip",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 363,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:omega-close",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 368,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:ao-rd-accessor-kernel",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 372,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:single-hinge-symmetric-fixture",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 379,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:free-seat-hinge-provenance",
+          "file": "sections/05_curl_closure_duon_current.typ",
+          "line": 383,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "CurlingCurl",
+        "Dimonon",
+        "Dion",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "Monon",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "sections/06_field.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "612f1e804987952d80185e583ab5980d7f65a7d153aa38a4e21aaf26f683ec56",
+      "line_count": 1515,
+      "includes": [
+        "preamble.typ",
+        "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+        "lib/figures/main/duon_current_boundary_accounting.typ",
+        "lib/figures/main/sadar_boundary_relative_balance.typ",
+        "lib/figures/main/cycle_disturbance_shedding.typ",
+        "lib/figures/main/support_enclosure_retention.typ",
+        "lib/figures/main/all_scale_packet_kick_reflection.typ",
+        "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+        "lib/figures/main/field_dynamics_layered_main.typ",
+        "lib/figures/main/fractal_calculus_spine.typ",
+        "lib/figures/main/cycle_wave_identity.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Field and SADAR",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Typed finite flux",
+          "line": 12
+        },
+        {
+          "level": 3,
+          "title": "Finite Stokes",
+          "line": 46
+        },
+        {
+          "level": 3,
+          "title": "$B$-scoped flux contents",
+          "line": 79
+        },
+        {
+          "level": 3,
+          "title": "Slice flux",
+          "line": 144
+        },
+        {
+          "level": 3,
+          "title": "Window current",
+          "line": 161
+        },
+        {
+          "level": 3,
+          "title": "Moving boundary",
+          "line": 186
+        },
+        {
+          "level": 3,
+          "title": "Regional boundary template",
+          "line": 195
+        },
+        {
+          "level": 2,
+          "title": "Field count",
+          "line": 216
+        },
+        {
+          "level": 3,
+          "title": "Scope",
+          "line": 220
+        },
+        {
+          "level": 3,
+          "title": "Retained field family",
+          "line": 229
+        },
+        {
+          "level": 3,
+          "title": "Returned-current channels",
+          "line": 242
+        },
+        {
+          "level": 3,
+          "title": "Field-count term",
+          "line": 251
+        },
+        {
+          "level": 2,
+          "title": "Duonic pressure",
+          "line": 281
+        },
+        {
+          "level": 3,
+          "title": "Scalar burden",
+          "line": 285
+        },
+        {
+          "level": 3,
+          "title": "Pressure weighting",
+          "line": 305
+        },
+        {
+          "level": 3,
+          "title": "Inertial burden",
+          "line": 310
+        },
+        {
+          "level": 2,
+          "title": "SADAR value operator",
+          "line": 326
+        },
+        {
+          "level": 2,
+          "title": "SADAR",
+          "line": 351
+        },
+        {
+          "level": 3,
+          "title": "ADAR channel",
+          "line": 356
+        },
+        {
+          "level": 3,
+          "title": "SADAR balance",
+          "line": 371
+        },
+        {
+          "level": 3,
+          "title": "SADAR attention vector",
+          "line": 385
+        },
+        {
+          "level": 3,
+          "title": "Phase bias, push/pull, and motion",
+          "line": 403
+        },
+        {
+          "level": 3,
+          "title": "Scale-invariant single-field and cluster SADAR",
+          "line": 461
+        },
+        {
+          "level": 2,
+          "title": "Cycle-shedding and temporal SADAR burden",
+          "line": 561
+        },
+        {
+          "level": 3,
+          "title": "Temporal cycle group",
+          "line": 565
+        },
+        {
+          "level": 3,
+          "title": "Lead-lag burden",
+          "line": 576
+        },
+        {
+          "level": 3,
+          "title": "Temporal SADAR burden",
+          "line": 585
+        },
+        {
+          "level": 3,
+          "title": "Shedding",
+          "line": 594
+        },
+        {
+          "level": 3,
+          "title": "Sheddic path",
+          "line": 612
+        },
+        {
+          "level": 3,
+          "title": "Yro odd-window route-status suffix",
+          "line": 651
+        },
+        {
+          "level": 3,
+          "title": "Entropic duon current",
+          "line": 668
+        },
+        {
+          "level": 2,
+          "title": "Seat compatibility and shell/enclosure routing",
+          "line": 713
+        },
+        {
+          "level": 3,
+          "title": "Even sequence and outer enclosures",
+          "line": 717
+        },
+        {
+          "level": 3,
+          "title": "E2$\"\"^(plus.minus)$ duad",
+          "line": 734
+        },
+        {
+          "level": 3,
+          "title": "Closure excess",
+          "line": 741
+        },
+        {
+          "level": 3,
+          "title": "Seat-compatible retention duration",
+          "line": 750
+        },
+        {
+          "level": 3,
+          "title": "Coord-0 grouping",
+          "line": 769
+        },
+        {
+          "level": 3,
+          "title": "All-scale shed duad/duon packets, recipient SADAR outcomes, and shell models",
+          "line": 786
+        },
+        {
+          "level": 2,
+          "title": "Fusion closure and chain reclosure",
+          "line": 930
+        },
+        {
+          "level": 3,
+          "title": "Fusion closure",
+          "line": 934
+        },
+        {
+          "level": 3,
+          "title": "Exoshedding lift",
+          "line": 965
+        },
+        {
+          "level": 3,
+          "title": "Link-closure ladder",
+          "line": 982
+        },
+        {
+          "level": 2,
+          "title": "Fractal Field Ring Gate",
+          "line": 999
+        },
+        {
+          "level": 3,
+          "title": "Distinctions",
+          "line": 1012
+        },
+        {
+          "level": 3,
+          "title": "Relations",
+          "line": 1033
+        },
+        {
+          "level": 3,
+          "title": "Gate contribution",
+          "line": 1065
+        },
+        {
+          "level": 3,
+          "title": "Independent gate-sum value",
+          "line": 1073
+        },
+        {
+          "level": 3,
+          "title": "Cross-return contribution",
+          "line": 1085
+        },
+        {
+          "level": 3,
+          "title": "Recurrent ring value",
+          "line": 1098
+        },
+        {
+          "level": 3,
+          "title": "Field-ring identity",
+          "line": 1110
+        },
+        {
+          "level": 3,
+          "title": "FRG value package",
+          "line": 1124
+        },
+        {
+          "level": 2,
+          "title": "Field dynamics",
+          "line": 1140
+        },
+        {
+          "level": 3,
+          "title": "Field-fluid regime",
+          "line": 1144
+        },
+        {
+          "level": 3,
+          "title": "Support-resolution model",
+          "line": 1160
+        },
+        {
+          "level": 3,
+          "title": "Medium declaration and field count",
+          "line": 1176
+        },
+        {
+          "level": 3,
+          "title": "Nested boundary and inter-layer SADAR coupling",
+          "line": 1194
+        },
+        {
+          "level": 3,
+          "title": "Capacity residual and exoshedding lift",
+          "line": 1210
+        },
+        {
+          "level": 3,
+          "title": "FRG-mediated cross-return in nested boundaries",
+          "line": 1222
+        },
+        {
+          "level": 3,
+          "title": "Finite SADAR moving-boundary dictionary",
+          "line": 1242
+        },
+        {
+          "level": 2,
+          "title": "SADAR value trace of admitted recurrence",
+          "line": 1260
+        },
+        {
+          "level": 2,
+          "title": "Fractal-tesseract cycle range",
+          "line": 1287
+        },
+        {
+          "level": 2,
+          "title": "Fractal-cycle finite accumulation",
+          "line": 1312
+        },
+        {
+          "level": 2,
+          "title": "Polyrhythm coupling",
+          "line": 1333
+        },
+        {
+          "level": 2,
+          "title": "Finite harmonic coordinates of admitted recurrence",
+          "line": 1361
+        },
+        {
+          "level": 3,
+          "title": "Transform, orthogonality, and inversion",
+          "line": 1377
+        },
+        {
+          "level": 3,
+          "title": "Algebraic, convolution, correlation, and Parseval identities",
+          "line": 1396
+        },
+        {
+          "level": 3,
+          "title": "Real symmetry, recurrence subgroup, and product factorization",
+          "line": 1419
+        },
+        {
+          "level": 3,
+          "title": "Finite cancellation residuals",
+          "line": 1438
+        },
+        {
+          "level": 2,
+          "title": "Audit hooks",
+          "line": 1468
+        },
+        {
+          "level": 3,
+          "title": "Spine, boundary, SADAR, and routing audits",
+          "line": 1472
+        },
+        {
+          "level": 3,
+          "title": "Cycle, fusion, ring-gate, naming, and wave audits",
+          "line": 1481
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:stokes-sadar-harmonic",
+          "file": "sections/06_field.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "sec:afc-stokes-seed",
+          "file": "sections/06_field.typ",
+          "line": 5,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:afc-stokes-identity",
+          "file": "sections/06_field.typ",
+          "line": 6,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:flux-types",
+          "file": "sections/06_field.typ",
+          "line": 20,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-divergence",
+          "file": "sections/06_field.typ",
+          "line": 43,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:afc-stokes-used",
+          "file": "sections/06_field.typ",
+          "line": 52,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:afc-flux-ao-resolution",
+          "file": "sections/06_field.typ",
+          "line": 58,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:b-scoped-flux-contents",
+          "file": "sections/06_field.typ",
+          "line": 79,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:path-history-pressure",
+          "file": "sections/06_field.typ",
+          "line": 86,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:path-history-compression",
+          "file": "sections/06_field.typ",
+          "line": 90,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-channel-pressure",
+          "file": "sections/06_field.typ",
+          "line": 94,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-channel-attention",
+          "file": "sections/06_field.typ",
+          "line": 102,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-flux",
+          "file": "sections/06_field.typ",
+          "line": 106,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-flux-expanded",
+          "file": "sections/06_field.typ",
+          "line": 110,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-flux-antisymmetry",
+          "file": "sections/06_field.typ",
+          "line": 120,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:b-scoped-stokes",
+          "file": "sections/06_field.typ",
+          "line": 128,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:sadar-b-scoped-afc-flux",
+          "file": "sections/06_field.typ",
+          "line": 136,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:slice-flux",
+          "file": "sections/06_field.typ",
+          "line": 144,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:slice-flux",
+          "file": "sections/06_field.typ",
+          "line": 154,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:window-current",
+          "file": "sections/06_field.typ",
+          "line": 161,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:window-current",
+          "file": "sections/06_field.typ",
+          "line": 167,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:raw-capacity-crossing-count",
+          "file": "sections/06_field.typ",
+          "line": 174,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:magnitude-current",
+          "file": "sections/06_field.typ",
+          "line": 178,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:current-magnitude-split",
+          "file": "sections/06_field.typ",
+          "line": 182,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:moving-boundary",
+          "file": "sections/06_field.typ",
+          "line": 186,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:moving-boundary",
+          "file": "sections/06_field.typ",
+          "line": 190,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:regional-boundary-template",
+          "file": "sections/06_field.typ",
+          "line": 195,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:v39-duon-current-boundary-accounting",
+          "file": "sections/06_field.typ",
+          "line": 205,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:field-count-sadar-scope",
+          "file": "sections/06_field.typ",
+          "line": 216,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:field-count-fixed-scope",
+          "file": "sections/06_field.typ",
+          "line": 220,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:retained-field-family",
+          "file": "sections/06_field.typ",
+          "line": 229,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:field-count",
+          "file": "sections/06_field.typ",
+          "line": 237,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:returned-current-channels",
+          "file": "sections/06_field.typ",
+          "line": 242,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:field-count-term",
+          "file": "sections/06_field.typ",
+          "line": 251,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:field-count-term",
+          "file": "sections/06_field.typ",
+          "line": 255,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:duonic-pressure-inertia",
+          "file": "sections/06_field.typ",
+          "line": 281,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:duonic-pressure-scalar-burden",
+          "file": "sections/06_field.typ",
+          "line": 285,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:duonic-pressure",
+          "file": "sections/06_field.typ",
+          "line": 298,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:duonic-pressure-weighting",
+          "file": "sections/06_field.typ",
+          "line": 305,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:inertial-burden",
+          "file": "sections/06_field.typ",
+          "line": 310,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:sadar-operator",
+          "file": "sections/06_field.typ",
+          "line": 326,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:sadar-operator-cycle",
+          "file": "sections/06_field.typ",
+          "line": 332,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:sadar-operator-expanded",
+          "file": "sections/06_field.typ",
+          "line": 336,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:sadar-operator-beat-coupling",
+          "file": "sections/06_field.typ",
+          "line": 340,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:sadar-orientation-antisymmetry",
+          "file": "sections/06_field.typ",
+          "line": 346,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:field:sadar",
+          "file": "sections/06_field.typ",
+          "line": 351,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:sadar",
+          "file": "sections/06_field.typ",
+          "line": 352,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:adar-channel",
+          "file": "sections/06_field.typ",
+          "line": 356,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:adar-channel",
+          "file": "sections/06_field.typ",
+          "line": 362,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:sadar-balance",
+          "file": "sections/06_field.typ",
+          "line": 371,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:sadar-field",
+          "file": "sections/06_field.typ",
+          "line": 377,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:sadar-attention-vector",
+          "file": "sections/06_field.typ",
+          "line": 385,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:sadar-attention-vector",
+          "file": "sections/06_field.typ",
+          "line": 391,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:sadar-attention-vector-expanded",
+          "file": "sections/06_field.typ",
+          "line": 395,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:phase-bias-motion",
+          "file": "sections/06_field.typ",
+          "line": 403,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:causal-update",
+          "file": "sections/06_field.typ",
+          "line": 412,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:ao-oa-oriented-value",
+          "file": "sections/06_field.typ",
+          "line": 419,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:incident-return-shift",
+          "file": "sections/06_field.typ",
+          "line": 429,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:matched-return-cancellation",
+          "file": "sections/06_field.typ",
+          "line": 433,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:duration-overhang",
+          "file": "sections/06_field.typ",
+          "line": 453,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:burden-overhang",
+          "file": "sections/06_field.typ",
+          "line": 456,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:cluster-sadar-scale-invariant",
+          "file": "sections/06_field.typ",
+          "line": 461,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:self-cross-return",
+          "file": "sections/06_field.typ",
+          "line": 462,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:boundary-relative-simultaneity",
+          "file": "sections/06_field.typ",
+          "line": 463,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:sadar-sheddic-route-reference",
+          "file": "sections/06_field.typ",
+          "line": 464,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:component-projection",
+          "file": "sections/06_field.typ",
+          "line": 465,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:cluster-sadar-balance",
+          "file": "sections/06_field.typ",
+          "line": 483,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:cluster-chiral-parity-split",
+          "file": "sections/06_field.typ",
+          "line": 498,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:sadar-boundary-relative-balance",
+          "file": "sections/06_field.typ",
+          "line": 518,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:main-cluster-sadar-operators",
+          "file": "sections/06_field.typ",
+          "line": 545,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:cycle-shedding-temporal-sadar-burden",
+          "file": "sections/06_field.typ",
+          "line": 561,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:temporal-cycle-group",
+          "file": "sections/06_field.typ",
+          "line": 565,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:lead-lag-burden",
+          "file": "sections/06_field.typ",
+          "line": 576,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:temporal-sadar-burden",
+          "file": "sections/06_field.typ",
+          "line": 585,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:temporal-sadar-burden",
+          "file": "sections/06_field.typ",
+          "line": 589,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:shedding",
+          "file": "sections/06_field.typ",
+          "line": 594,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:closure-residual",
+          "file": "sections/06_field.typ",
+          "line": 602,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:shedding-excess",
+          "file": "sections/06_field.typ",
+          "line": 605,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:sheddic-path",
+          "file": "sections/06_field.typ",
+          "line": 612,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:sheddic-path",
+          "file": "sections/06_field.typ",
+          "line": 617,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:shedding-route-partition",
+          "file": "sections/06_field.typ",
+          "line": 621,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:shed-continuation-witness",
+          "file": "sections/06_field.typ",
+          "line": 641,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:recipient-event-lattice",
+          "file": "sections/06_field.typ",
+          "line": 645,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:yro-odd-window-route-status",
+          "file": "sections/06_field.typ",
+          "line": 651,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:entropic-duon-current",
+          "file": "sections/06_field.typ",
+          "line": 668,
+          "kind": "Section"
+        },
+        {
+          "name": "eq:entropic-duon-current",
+          "file": "sections/06_field.typ",
+          "line": 677,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:v39-cycle-disturbance-shedding",
+          "file": "sections/06_field.typ",
+          "line": 688,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:seat-shell-enclosure-routing",
+          "file": "sections/06_field.typ",
+          "line": 713,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:support-enclosure-even-sequence",
+          "file": "sections/06_field.typ",
+          "line": 717,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:e2-duon",
+          "file": "sections/06_field.typ",
+          "line": 718,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:outer-enclosures",
+          "file": "sections/06_field.typ",
+          "line": 719,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:e4-tetron",
+          "file": "sections/06_field.typ",
+          "line": 720,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:hexon",
+          "file": "sections/06_field.typ",
+          "line": 721,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:octon",
+          "file": "sections/06_field.typ",
+          "line": 722,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:decon",
+          "file": "sections/06_field.typ",
+          "line": 723,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:higher-even-enclosures",
+          "file": "sections/06_field.typ",
+          "line": 724,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:filled-shared-enclosures",
+          "file": "sections/06_field.typ",
+          "line": 725,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:e2-duad",
+          "file": "sections/06_field.typ",
+          "line": 734,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:support-enclosure-sadar-closure",
+          "file": "sections/06_field.typ",
+          "line": 741,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:support-enclosure-excess",
+          "file": "sections/06_field.typ",
+          "line": 745,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:support-enclosure-retention-condition",
+          "file": "sections/06_field.typ",
+          "line": 750,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:support-enclosure-retention",
+          "file": "sections/06_field.typ",
+          "line": 754,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:support-enclosure-retention",
+          "file": "sections/06_field.typ",
+          "line": 765,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:coord-zero-support-enclosure-grouping",
+          "file": "sections/06_field.typ",
+          "line": 769,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:packet-shell-kick-reflection",
+          "file": "sections/06_field.typ",
+          "line": 786,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:shell-paths",
+          "file": "sections/06_field.typ",
+          "line": 787,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:shell-path-closure-references",
+          "file": "sections/06_field.typ",
+          "line": 788,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:packet-shedding-conservation",
+          "file": "sections/06_field.typ",
+          "line": 801,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:packet-recipient-three-outcomes",
+          "file": "sections/06_field.typ",
+          "line": 828,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:all-scale-packet-kick-reflection",
+          "file": "sections/06_field.typ",
+          "line": 842,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:cluster-core-shell-chiral-beat",
+          "file": "sections/06_field.typ",
+          "line": 853,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:scale-invariant-cadence-shell-law",
+          "file": "sections/06_field.typ",
+          "line": 864,
+          "kind": "Equation"
+        },
+        {
+          "name": "tab:main-enclosure-shedding-ladder",
+          "file": "sections/06_field.typ",
+          "line": 908,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:scale-invariant-concentric-shells-r0-to-r3",
+          "file": "sections/06_field.typ",
+          "line": 915,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:fusion-closure-chain-reclosure",
+          "file": "sections/06_field.typ",
+          "line": 930,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:fusion-closure",
+          "file": "sections/06_field.typ",
+          "line": 934,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:fusion-closure",
+          "file": "sections/06_field.typ",
+          "line": 938,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fusion-branch-hinge-duration",
+          "file": "sections/06_field.typ",
+          "line": 948,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fusion-ladder-rung",
+          "file": "sections/06_field.typ",
+          "line": 953,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fusion-rung-residual",
+          "file": "sections/06_field.typ",
+          "line": 957,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fusion-rung-shedding-surplus",
+          "file": "sections/06_field.typ",
+          "line": 961,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:exoshedding-lift",
+          "file": "sections/06_field.typ",
+          "line": 965,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:exoshedding-lift",
+          "file": "sections/06_field.typ",
+          "line": 969,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:lifted-support-admission",
+          "file": "sections/06_field.typ",
+          "line": 973,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:higher-scope-fusion",
+          "file": "sections/06_field.typ",
+          "line": 977,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:link-closure-ladder",
+          "file": "sections/06_field.typ",
+          "line": 982,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:link-closure-ladder",
+          "file": "sections/06_field.typ",
+          "line": 986,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:link-closure-residual",
+          "file": "sections/06_field.typ",
+          "line": 990,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:fractal-field-ring-gate",
+          "file": "sections/06_field.typ",
+          "line": 999,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-scope",
+          "file": "sections/06_field.typ",
+          "line": 1007,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-distinctions",
+          "file": "sections/06_field.typ",
+          "line": 1012,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-distinctions",
+          "file": "sections/06_field.typ",
+          "line": 1016,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-relations",
+          "file": "sections/06_field.typ",
+          "line": 1033,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-ring-adjacency",
+          "file": "sections/06_field.typ",
+          "line": 1037,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-return-relation",
+          "file": "sections/06_field.typ",
+          "line": 1041,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-adjacent-only-condition",
+          "file": "sections/06_field.typ",
+          "line": 1045,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-admission-order",
+          "file": "sections/06_field.typ",
+          "line": 1056,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-gate-contribution",
+          "file": "sections/06_field.typ",
+          "line": 1065,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-gate-contribution",
+          "file": "sections/06_field.typ",
+          "line": 1069,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-independent-gate-sum",
+          "file": "sections/06_field.typ",
+          "line": 1073,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-independent-gate-sum",
+          "file": "sections/06_field.typ",
+          "line": 1077,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-independent-two-gate",
+          "file": "sections/06_field.typ",
+          "line": 1081,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-cross-return-contribution",
+          "file": "sections/06_field.typ",
+          "line": 1085,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-cross-return-contribution",
+          "file": "sections/06_field.typ",
+          "line": 1089,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-cross-return-two-gate",
+          "file": "sections/06_field.typ",
+          "line": 1094,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-recurrent-ring-value",
+          "file": "sections/06_field.typ",
+          "line": 1098,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-recurrent-ring-value",
+          "file": "sections/06_field.typ",
+          "line": 1102,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-recurrent-two-gate",
+          "file": "sections/06_field.typ",
+          "line": 1106,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-identity",
+          "file": "sections/06_field.typ",
+          "line": 1110,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-identity",
+          "file": "sections/06_field.typ",
+          "line": 1114,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-identity-two-gate",
+          "file": "sections/06_field.typ",
+          "line": 1118,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:frg-value-package",
+          "file": "sections/06_field.typ",
+          "line": 1124,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:frg-value-package",
+          "file": "sections/06_field.typ",
+          "line": 1128,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:frg-value-map",
+          "file": "sections/06_field.typ",
+          "line": 1132,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:field-dynamics",
+          "file": "sections/06_field.typ",
+          "line": 1140,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:field-fluid-regime",
+          "file": "sections/06_field.typ",
+          "line": 1144,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:cycle-beat-resolution-gate",
+          "file": "sections/06_field.typ",
+          "line": 1160,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:medium-declaration-field-count",
+          "file": "sections/06_field.typ",
+          "line": 1176,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:interlayer-sadar-coupling",
+          "file": "sections/06_field.typ",
+          "line": 1194,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:capacity-residual-exoshedding-lift",
+          "file": "sections/06_field.typ",
+          "line": 1210,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:frg-nested-boundary",
+          "file": "sections/06_field.typ",
+          "line": 1222,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:field-dynamics-layered",
+          "file": "sections/06_field.typ",
+          "line": 1238,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:finite-sadar-moving-boundary-dictionary",
+          "file": "sections/06_field.typ",
+          "line": 1242,
+          "kind": "Other"
+        },
+        {
+          "name": "fig:fractal-calculus-spine",
+          "file": "sections/06_field.typ",
+          "line": 1256,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:cycle-wave-identity",
+          "file": "sections/06_field.typ",
+          "line": 1260,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:wave-sadar-presentation",
+          "file": "sections/06_field.typ",
+          "line": 1268,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:ao-chiral-cycle-presentation",
+          "file": "sections/06_field.typ",
+          "line": 1273,
+          "kind": "Equation"
+        },
+        {
+          "name": "fig:cycle-wave-identity",
+          "file": "sections/06_field.typ",
+          "line": 1283,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:fractal-tesseract-cycle-range",
+          "file": "sections/06_field.typ",
+          "line": 1287,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:fractal-tesseract-cycle-range",
+          "file": "sections/06_field.typ",
+          "line": 1292,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:beat-count",
+          "file": "sections/06_field.typ",
+          "line": 1301,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:support-trace-spine",
+          "file": "sections/06_field.typ",
+          "line": 1309,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:fractal-cycle-finite-accumulation",
+          "file": "sections/06_field.typ",
+          "line": 1312,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:fractal-cycle-finite-accumulation",
+          "file": "sections/06_field.typ",
+          "line": 1321,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:polyrhythm-coupling",
+          "file": "sections/06_field.typ",
+          "line": 1333,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:polyrhythm-phase-coordinate",
+          "file": "sections/06_field.typ",
+          "line": 1339,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:polyrhythm-sadar-coupling",
+          "file": "sections/06_field.typ",
+          "line": 1345,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:finite-harmonics",
+          "file": "sections/06_field.typ",
+          "line": 1361,
+          "kind": "Section"
+        },
+        {
+          "name": "eq:fourier-transform",
+          "file": "sections/06_field.typ",
+          "line": 1381,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-orthogonality",
+          "file": "sections/06_field.typ",
+          "line": 1385,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-inversion",
+          "file": "sections/06_field.typ",
+          "line": 1389,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-linearity",
+          "file": "sections/06_field.typ",
+          "line": 1400,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-shift-modulation",
+          "file": "sections/06_field.typ",
+          "line": 1402,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-convolution-product",
+          "file": "sections/06_field.typ",
+          "line": 1408,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-correlation-power",
+          "file": "sections/06_field.typ",
+          "line": 1410,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-parseval",
+          "file": "sections/06_field.typ",
+          "line": 1412,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-real-symmetry",
+          "file": "sections/06_field.typ",
+          "line": 1423,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-running-standing",
+          "file": "sections/06_field.typ",
+          "line": 1425,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-recurrence-support",
+          "file": "sections/06_field.typ",
+          "line": 1431,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:fourier-product-factorization",
+          "file": "sections/06_field.typ",
+          "line": 1433,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:afc-flux-stokes-audit",
+          "file": "sections/06_field.typ",
+          "line": 1438,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:stokes-audit-internal",
+          "file": "sections/06_field.typ",
+          "line": 1442,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:stokes-audit-sums",
+          "file": "sections/06_field.typ",
+          "line": 1445,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:stokes-audit-internal-zero",
+          "file": "sections/06_field.typ",
+          "line": 1449,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:stokes-audit-residual",
+          "file": "sections/06_field.typ",
+          "line": 1453,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:external-comparison-quarantine",
+          "file": "sections/06_field.typ",
+          "line": 1463,
+          "kind": "Other"
+        },
+        {
+          "name": "sec:audit-hooks",
+          "file": "sections/06_field.typ",
+          "line": 1468,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:spine-audit",
+          "file": "sections/06_field.typ",
+          "line": 1472,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:boundary-audit",
+          "file": "sections/06_field.typ",
+          "line": 1473,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:sadar-audit",
+          "file": "sections/06_field.typ",
+          "line": 1474,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:support-enclosure-audit",
+          "file": "sections/06_field.typ",
+          "line": 1475,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:sheddic-path-audit",
+          "file": "sections/06_field.typ",
+          "line": 1476,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:symbol-audit",
+          "file": "sections/06_field.typ",
+          "line": 1477,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:cycle-polyrhythm-audit",
+          "file": "sections/06_field.typ",
+          "line": 1481,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:fusion-closure-audit",
+          "file": "sections/06_field.typ",
+          "line": 1482,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:fractal-field-ring-gate-audit",
+          "file": "sections/06_field.typ",
+          "line": 1483,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:naming-audit",
+          "file": "sections/06_field.typ",
+          "line": 1484,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:wave-audit",
+          "file": "sections/06_field.typ",
+          "line": 1485,
+          "kind": "Other"
+        },
+        {
+          "name": "tab:main-audit-falsification-matrix",
+          "file": "sections/06_field.typ",
+          "line": 1515,
+          "kind": "Other"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "ADAR",
+        "CurlingCurl",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "RingGate",
+        "SADAR",
+        "Stokes"
+      ]
+    },
+    {
+      "path": "sections/06_wave_state_relational_time.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "79d3adfb097fe9e3584e59e0796d83a88f2b7257540f7efe439c53b5c127ef2f",
+      "line_count": 464,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Wave state and relational temporal structure",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Complete state before comparison",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Localized wavelets, overlap aggregation and retained history",
+          "line": 42
+        },
+        {
+          "level": 3,
+          "title": "All-scale duon/duad wavelet packets and standing/propagating decomposition",
+          "line": 115
+        },
+        {
+          "level": 2,
+          "title": "Directional RCD and duration",
+          "line": 175
+        },
+        {
+          "level": 2,
+          "title": "Comparison from committed recurrence",
+          "line": 220
+        },
+        {
+          "level": 3,
+          "title": "Tick/click",
+          "line": 294
+        },
+        {
+          "level": 3,
+          "title": "Markovian and retained-history continuity",
+          "line": 335
+        },
+        {
+          "level": 2,
+          "title": "Downstream continuation model",
+          "line": 379
+        },
+        {
+          "level": 3,
+          "title": "Hinge saturation",
+          "line": 402
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:wave-state-relational-time",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "eq:complete-wave-state",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 13,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:complete-coupling-state",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 19,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:wave-update-trace",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 28,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:coupling-trace",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 36,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:aod-wavelet-continuation",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 42,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:aod-wavelet-continuation",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 55,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:wavelet-overlap-dedup",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 83,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:wavelet-cancellation-retention",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 89,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:all-scale-duon-wavelet-packets",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 115,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:duon-wavelet-packet",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 122,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:packet-standing-propagating-split",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 140,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:packet-rank-transport",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 149,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:boundary-accounting",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 175,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:boundary-scope",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 176,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:reflection-duration-coupling",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 182,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:rcd-coupling",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 185,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:rcd-duration-participation",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 188,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:rcd-additive-realization",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 195,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:returned-duration",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 203,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:returned-current-duration-coordinate",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 205,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:window-clipped-rho",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 212,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:cadence-ratio",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 228,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:native-comparator",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 235,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:count-comparator-realization",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 239,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:relational-time",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 248,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:wavelet-reference-timing",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 267,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:duon-tick-click",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 294,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:duon-continuity",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 335,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:q4-hamming-ternary-kernel",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 379,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:hinge-slide",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 380,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:continuation-domain-split",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 387,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:admitted-kernel",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 392,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-admissible-family",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 411,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:fractal-jitter",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 413,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:hinge-positive-support",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 417,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-saturation",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 422,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-saturation-weighted",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 426,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:hinge-saturation-branch-continuation",
+          "file": "sections/06_wave_state_relational_time.typ",
+          "line": 434,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Dion",
+        "Duad",
+        "Duon",
+        "Hinge",
+        "SADAR"
+      ]
+    },
+    {
+      "path": "sections/07_cell_measures_mappings.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "e3f922a7396ddcdf51f4d5e445c33a50a9d11ebb17989542628bd869fde9ee4e",
+      "line_count": 259,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Cell measures and mappings",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Finite cells and weighted support",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "title": "Folds and projections",
+          "line": 63
+        },
+        {
+          "level": 2,
+          "title": "Typed mappings and conditional error bounds",
+          "line": 95
+        },
+        {
+          "level": 2,
+          "title": "Finite joint laws and approximation scope",
+          "line": 129
+        },
+        {
+          "level": 2,
+          "title": "Observation-map identifiability",
+          "line": 161
+        },
+        {
+          "level": 2,
+          "title": "Conditional SI observation interface",
+          "line": 188
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:m3-cells",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "def:m3-cell-complex",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 11,
+          "kind": "Definition"
+        },
+        {
+          "name": "eq:m3-support-measure",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 23,
+          "kind": "Equation"
+        },
+        {
+          "name": "prop:m3-cell-boundary",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 40,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:m3-cubical-boundary",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 45,
+          "kind": "Equation"
+        },
+        {
+          "name": "prop:m3-fold-support",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 63,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:m3-chain-map",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 69,
+          "kind": "Equation"
+        },
+        {
+          "name": "sec:m3-maps",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 95,
+          "kind": "Section"
+        },
+        {
+          "name": "def:m3-map",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 96,
+          "kind": "Definition"
+        },
+        {
+          "name": "prop:m3-composed-bound",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 107,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:m3-composed-bound",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 115,
+          "kind": "Equation"
+        },
+        {
+          "name": "prop:m3-finite-law",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 129,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:m3-finite-law",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 138,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:m3-linear-covariance",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 149,
+          "kind": "Equation"
+        },
+        {
+          "name": "prop:m3-atomic-gain",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 161,
+          "kind": "Other"
+        },
+        {
+          "name": "subsec:m3-conditional-si-interface",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 188,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:m3-observation-map",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 199,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:m3-conditional-si-anchor",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 214,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:m3-cs133-tau-interface",
+          "file": "sections/07_cell_measures_mappings.typ",
+          "line": 240,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": []
+    },
+    {
+      "path": "sections/08_awareness_learning_mindfulness.typ",
+      "tier": "Main",
+      "frozen": true,
+      "sha256": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac",
+      "line_count": 392,
+      "includes": [
+        "preamble.typ"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "title": "Operative self, learning and retained carriage",
+          "line": 4
+        },
+        {
+          "level": 2,
+          "title": "Retained rebalancing inside complete state",
+          "line": 8
+        },
+        {
+          "level": 2,
+          "title": "Channel operativity and a later response",
+          "line": 61
+        },
+        {
+          "level": 2,
+          "title": "Operative self and relational labels",
+          "line": 106
+        },
+        {
+          "level": 2,
+          "title": "Persistent learning",
+          "line": 150
+        },
+        {
+          "level": 2,
+          "title": "Polycadence, folding and retained carriage",
+          "line": 155
+        },
+        {
+          "level": 2,
+          "title": "Iterated octave carriage and top-down exposure",
+          "line": 200
+        },
+        {
+          "level": 2,
+          "title": "Finite cell densities and boundary-control response",
+          "line": 269
+        }
+      ],
+      "labels": [
+        {
+          "name": "sec:awareness-learning",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 4,
+          "kind": "Section"
+        },
+        {
+          "name": "subsec:awareness-state",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 8,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:awareness-state-factorization",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 17,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:retained-rebalancing",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 30,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:active-awareness",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 61,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:awareness-active",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 77,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:awareness-operative-set",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 81,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:operative-self",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 106,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:operative-source-removal",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 114,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:operative-self",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 124,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:awareness-crescendo",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 155,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:awareness-carriage",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 176,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:awareness-octaves",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 200,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:awareness-iterated-carriage",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 232,
+          "kind": "Equation"
+        },
+        {
+          "name": "subsec:awareness-density-reos",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 269,
+          "kind": "Other"
+        },
+        {
+          "name": "eq:awareness-cell-density",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 306,
+          "kind": "Equation"
+        },
+        {
+          "name": "eq:awareness-reos-response",
+          "file": "sections/08_awareness_learning_mindfulness.typ",
+          "line": 316,
+          "kind": "Equation"
+        }
+      ],
+      "references": [],
+      "distinctions": [],
+      "motifs": [
+        "Hinge"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "origin": "appendices/A_fractal_address_bip_biz.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Ditrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Tetratrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/B_curling_curls.typ",
+      "target": "motif:Tritrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/C_stochastic_crowning.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/D_cycle_shedding_demonstration.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Ditrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Tetratrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/E_glossary.typ",
+      "target": "motif:Tritrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/F_wave.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/F_wave.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/G_symbolic_cancellation_check.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/G_symbolic_cancellation_check.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/H_combinatorics_rd_tests.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/H_combinatorics_rd_tests.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/H_combinatorics_rd_tests.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "appendices/I_path_complexity_prototype_quarantine.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/J_ao_field_fractal_properties.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "appendices/J_ao_field_fractal_properties.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/aod_plots.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/aod_schema.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/aod_schema.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/closure_ladder.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curl_to_duon_current_support.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curling_curl_layers.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/curling_curl_layers.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curling_curl_layers.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curling_curl_layers.typ",
+      "target": "motif:Tetratrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/curling_curl_layers.typ",
+      "target": "motif:Tritrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/cycle_wave_identity.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/cycle_wave_identity.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/cycle_wave_identity.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/field_dynamics_layered_main.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/fractal_calculus_spine.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/fractal_calculus_spine.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/fractal_calculus_spine.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/null_four_edge_x_witness.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/null_four_edge_x_witness.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/null_four_edge_x_witness.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "lib/figures/main/support_enclosure_retention.typ",
+      "target": "typst/lib/aod_plots.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "layout.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/00_title.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/01_abstract.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/03_afc_basis.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/04_cut_running_fractal_tesseract.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/05_curl_closure_duon_current.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/06_wave_state_relational_time.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/06_field.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/08_awareness_learning_mindfulness.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "sections/07_cell_measures_mappings.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/A_fractal_address_bip_biz.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/B_curling_curls.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/C_stochastic_crowning.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/D_cycle_shedding_demonstration.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/E_glossary.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/F_wave.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/G_symbolic_cancellation_check.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/H_combinatorics_rd_tests.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/I_path_complexity_prototype_quarantine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "main.typ",
+      "target": "appendices/J_ao_field_fractal_properties.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "preamble.typ",
+      "target": "lib/aod_schema.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "preamble.typ",
+      "target": "motif:Awareness",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "preamble.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "preamble.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/00_title.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/00_title.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/01_abstract.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/01_abstract.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "lib/figures/main/null_four_edge_x_witness.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "motif:Awareness",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/03_afc_basis.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/04_cut_running_fractal_tesseract.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/curl_to_duon_current_support.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/closure_ladder.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/curling_curl_layers.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/05_curl_closure_duon_current.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/support_enclosure_retention.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/field_dynamics_layered_main.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/fractal_calculus_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "lib/figures/main/cycle_wave_identity.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_field.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/06_wave_state_relational_time.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "sections/07_cell_measures_mappings.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/08_awareness_learning_mindfulness.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "sections/08_awareness_learning_mindfulness.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    }
+  ],
+  "firewall_violations": [],
+  "include_cycles": []
+}

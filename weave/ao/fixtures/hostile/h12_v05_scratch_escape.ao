@@ -1,0 +1,4 @@
+# Hostile: retained 0_H referencing expired 0_D scratch epoch must fail V05 = 305
+scope H12: a0 |- (
+    retain_ref { scratch_epoch = 1; current_epoch = 2; };
+)

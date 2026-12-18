@@ -1,0 +1,245 @@
+--- a/AOD.ao
++++ b/AOD.ao
+@@ -88,23 +88,17 @@
+
+ text <text:Abstract:01> """
+-// Native Typst port of sections/01_abstract.tex (verbatim scientific content).
+ #import "../preamble.typ": *
+
+-#align(center)[#emph[Axioms $arrow.r$ Distinctions $arrow.r$ Relations $arrow.r$ Motifs $arrow.r$ Calculus.] \
+-
+-  #emph[This is the way.]]
+-
+-
++#align(center)[#emph[Null $arrow.r$ Distinctions $arrow.r$ Relations $arrow.r$ Motifs $arrow.r$ Calculus.]]
+
+ #block(width: 100%, above: 1em, below: 1em)[
+   #align(center)[*Abstract*]
+-  #pad(left: 2em, right: 2em)[Alpha$arrow.l.r$Omega Dynamics (A$Omega$D) is a relational temporal form of the Stokes cut of the Axiomatic–Fundamentalism calculus (AFC). The starting point is Null potential, declared distinction, relation, region, boundary, and the Stokes accounting induced by a declared cut.
++  #pad(left: 2em, right: 2em)[Mark a finite set and draw a cut. Sum an antisymmetric flux inside it. The internal terms cancel in pairs, leaving exactly the flux across the cut.
+
+-A$Omega$D continues from that AFC Stokes cut by uncovering its hidden relational temporal motifs. This is the Art of the Leprechaun: tracing the cut closely enough to learn how a larger relational system may be set up as a declared finite scale, with its boundary, window, and accounting choices made explicit.]
++Alpha$arrow.l.r$Omega Dynamics (A$Omega$D) asks what that sum leaves out. Two paths can reach the same site while only one completes a return. Retain the start, the hinge and the traversal order. The successive returns then give a cadence. Moving the cut changes which of those histories the observer counts.]
+ ]
+
+-
+-
+ #aod-literature-note[Axiomatic–Fundamentalism calculus (AFC) #aod-cite("afc"). Axiomatic–Fundamentalism (AF) #aod-cite("reginald2025af").]
++
+ """
+
+@@ -112,5 +106,4 @@
+
+ text <text:1:01> """
+-// Native Typst port of sections/03_afc_basis.tex (verbatim scientific content).
+ #import "../preamble.typ": *
+
+@@ -127,23 +120,14 @@
+
+ text <subsec:intro-aim-stance> """
+-== Premises and scope <subsec:intro-aim-stance>
++== Before the first mark <subsec:intro-aim-stance>
+ #aod-anchor(<subsec:intro-scope>)
+ #aod-anchor(<subsec:afc-null-potential>)
+-
+-AFC begins with Null sameness. A finite distinction supplies its relata;
+-A$Omega$D retains their branch, hinge and counterbranch relation at each
+-admitted scale. Its return and recurrence are constructed in
+-#secref("sec:closure-phase-wave")\; model values follow their admitted support.
+-
+ #aod-anchor(<subsec:null-presentation>)
+
+-"""
++A$Omega$D starts with zero axioms. Write $Null equiv infinity equiv chi$ for
++the unmarked baseline. With no distinctions there are no ordered pairs.
++Here $chi$ names Null and $infinity$ names potential. Neither counts anything.
+
+-distinction distinction at <subsec:intro-aim-stance>
+-  from nullSameness
+-  name "Finite distinction"
+-  definition "The distinction supplies the sides whose relation can be retained."
+-  guard "Treat finite sides as arising together at the distinction."
+-end
++"""
+
+ equation <eq:null-axiom> """
+@@ -151,14 +135,13 @@
+ """
+
+-axiom nullSameness at <eq:null-axiom>
++baseline nullSameness at <eq:null-axiom>
+   name "Null sameness"
+-  definition "Repeated presentations of x express one undistinguished identity."
+-  guard "Null supplies no finite coordinate, event order or probability space."
++  definition "N, ∞ and χ name the same unmarked baseline."
++  guard "Naming it adds no event, coordinate or law."
+ end
+
+ text <text:1:04> """
+
+-Here $infD$ has no assigned finite coordinates, ordered events or probability
+-space. The notation
++Repeating the name adds no mark.
+
+ """
+@@ -170,22 +153,26 @@
+ text <subsec:intro-use> """
+
+-presents one undistinguished identity, including schematic repetitions of
+-$x$. Once events are committed, their distinct identities remain in the trace.
+-
+-
+-#aod-paragraph[AF scope.]#aod-anchor(<subsec:intro-use>)
+-A distinction induces its retained relation; certified returns support
+-recurrence, scoped organization, model values and their projections.
+-The typed constructions are in #appref("app:glossary").
+-The Fractal Field Ring Gate (FRG) is constructed in #secref("subsec:fractal-field-ring-gate").
+-
++#aod-paragraph[First distinction.]#aod-anchor(<subsec:intro-use>)
++Declare a finite family $V$ and a region $R subset.eq V$. The cut
++distinguishes the inside from its complement. The outside is residual
++Null for this view. Its distinctions remain available to another cut.
++
++A$Omega$D retains a start and the order of traversal. For the return
++certificate see #eqref("eq:closure-certificate"). The glossary is in
++#appref("app:glossary") and the ring in #secref("subsec:fractal-field-ring-gate").
+
+ """
+
++distinction distinction at <subsec:intro-aim-stance>
++  from nullSameness
++  name "Finite distinction"
++  definition "The distinction supplies the sides whose relation can be retained."
++  guard "Treat finite sides as arising together at the distinction."
++end
++
+ text <subsec:afc-fractal-address> """
+ == First finite anchor <subsec:afc-fractal-address>
+
+-The first distinction co-creates its start and finite addressability. Write
+-its inevitable anchor as
++The first distinction supplies a start. In octal notation its address is
+
+ """
+@@ -204,11 +191,7 @@
+ text <text:1:07> """
+
+-Octal notation encodes retained address:
+-$mono("00")_8 ,mono("01")_8 , dots.h ,mono("07")_8 ,mono("10")_8 , dots.h$.
+-It chooses no prior finite start; construction below the anchor is unbound.
+-Null, fibre zero, vertex $0000$, anchor $mono("00")_8$ and scope $B_0$
+-are distinct types. The glyph $a mid(|) -$ binds address, with local origin
+-$0 mid(|) -$.
+-
++An address extends the first mark. Null, the address $mono("00")_8$,
++vertex $0000$, fibre zero and scope $B_0$ have different roles.
++Write $a mid(|) -$ for address binding and $0 mid(|) -$ for its local origin.
+
+ """
+@@ -279,14 +262,10 @@
+ text <text:1:10> """
+
+-The hinge $0_H$ is structural; the star permits additional dwell $0_D$.
+-Thus $m = 0$ retains the hinge. The two branches and the hinge belong to one
+-distinction construction. Awareness names this branch / boundary / not-branch
+-dynamical motif. Its role labels are
+-$upright("self") mid(|) mu mid(|) "not-self"$: inside/branch (SELF),
+-interface/boundary (BETWEEN), and not-inside/not-branch (NOT-SELF).
+-
++The hinge $0_H$ remains when $m=0$. Only additional dwell $0_D$ is optional.
++Awareness names the three roles of this distinction. The branch is SELF,
++the hinge BETWEEN and the counterbranch NOT-SELF.
+
+ #aod-paragraph[Oriented reflection.]
+-Reflection exchanges their branch roles and retains the hinge:
++Exchange the branches and retain the hinge.
+
+ """
+@@ -3168,5 +3147,4 @@
+
+ text <text:5:01> """
+-// Native Typst port of sections/06_field.tex (verbatim scientific content).
+ #import "../preamble.typ": *
+
+@@ -3187,9 +3165,9 @@
+ == Typed finite flux
+
+-
+ #aod-paragraph[Setup.]
+-AFC declares normalized memory $p_i^(upright("mem")) gt.eq 0$, $sum_i p_i^(upright("mem")) = 1$,
+-and a stochastic kernel $P$. A$Omega$D separately resolves pressure-bearing
+-values of admitted returned channels. Keep their types explicit:
++On nonempty $V$ choose memory $p^(upright("mem"))$ and a kernel $P$.
++The entries are nonnegative. Memory sums to one, as does each row of $P$.
++AFC subtracts the opposed directed masses. A$Omega$D reads the pressure
++and orientation of a returned channel separately.
+
+ """
+@@ -3231,15 +3209,11 @@
+ text <text:5:04> """
+
+-Each normalized product lies in $[0,1]$, hence
+-$bar.v phi.alt^(upright("AFC"))_(i j) bar.v lt.eq 1$. A$Omega$D pressure-bearing channel values
+-use their declared count domain. Orientation reversal of a
+-fixed antisymmetric flux changes its sign. A separately constructed reverse
+-channel retains its own directional RCD and need not have the same magnitude.
+-
++Each AFC mass lies in $[0,1]$, so $bar.v phi.alt^(upright("AFC"))_(i j) bar.v lt.eq 1$.
++A pressure count has its own scale. Reversing the orientation of a fixed
++flux negates it. A new reverse channel has its own directional RCD.
+
+ #aod-paragraph[Joint invariance.]
+-For a relabelling $g$, $p^(upright("mem"))_(g i) = p^(upright("mem"))_i$ and
+-$P_(g i,g j) = P_(i j)$ imply $phi.alt^(upright("AFC"))_(g i,g j) = phi.alt^(upright("AFC"))_(i j)$
+-by substitution. With only kernel invariance, the flux difference is
++Relabelling preserves AFC flux when it preserves both $p^(upright("mem"))$
++and $P$. If only $P$ is fixed, the difference is
+
+ """
+@@ -3251,10 +3225,9 @@
+ text <text:5:05> """
+
+-which need not vanish.
+-
++which can be nonzero.
+
+ #aod-paragraph[Region and boundary.]
+-Let $V$ be the finite vertex set, $R subset.eq V$, and
+-$partial R = brace.l (i,j):i in R,j in.not R brace.r$ its oriented cut.
++For $R subset.eq V$ the oriented cut consists of all $(i,j)$ with $i in R$
++and $j in.not R$. Divergence sums the signed contributions at one site.
+
+ """
+@@ -3266,10 +3239,8 @@
+ text <text:5:06> """
+
+-
+ === Finite Stokes
+
+-
+ #aod-paragraph[Derivation.]
+-For either one declared antisymmetric flux type, split the double sum:
++Split the sum by the second endpoint. Use one antisymmetric flux throughout.
+
+ """
+@@ -3281,7 +3252,7 @@
+ text <text:5:07> """
+
+-The internal sum is zero because each ordered pair cancels its reverse and
+-diagonal entries are zero. Cancellation removes a summed value, not the
+-two contributing lineage records. The same finite argument holds componentwise.
++Inside $R$, each $(i,j)$ cancels $(j,i)$ and each diagonal term vanishes.
++Only the cut remains. Both histories survive the cancellation.
++The argument holds componentwise, including the empty and whole regions.
+
+ """
+@@ -3295,7 +3266,7 @@
+ In the remaining pressure formulas $phi.alt$ abbreviates $phi.alt^(upright("AOD"))$.
+
+-#aod-paragraph[Falsification.] Wrong antisymmetry or an omitted boundary channel
+-breaks the finite identity.
++#aod-paragraph[Falsification.] Omitting one nonzero crossing from the boundary sum
++changes the residual by that signed amount.
+
+
+ #aod-provenance[#eqref("eq:rcd-coupling"),

@@ -1,0 +1,4 @@
+0 ⊢ (R, ∂_T R, (0,1])
+calc R cadence = p / q
+calc R cube = cadence * cadence
+calc R residual = cube * q * q - p * p

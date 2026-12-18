@@ -1,0 +1,705 @@
+// The ring observer and Fourier read have distinct input scopes.
+// Only the shared relation and exact expression operations connect them.
+scope spectral
+
+derive <eq:frg-scope> as model
+  name "Bind a retained address and a cut window"
+  premise "Choose two one-digit octal addresses. Retain the window from the Manual profile with two aperture owners."
+  limit "The addresses label this model. The path-pair table has no owner receipt for either aperture."
+  given addressA as nat = 0
+  given addressB as nat = 1
+  fact lowCut = screen.lowCut
+  fact highCut = screen.highCut
+  calc extent = highCut - lowCut
+  check extent > 0
+  check mod(addressA,8) == addressA
+  check mod(addressB,8) == addressB
+  record addresses = Octal(addressA, addressB)
+  record window = Cuts(lowCut, highCut)
+  record portFrame = Frame(addresses)
+  record ringBoundary = Boundary(portFrame, window)
+  part ringCuts = ringBoundary.2
+  require ringCuts == window
+end
+
+derive <eq:frg-distinctions> as model
+  name "Keep ring labels distinct from signed offsets"
+  premise "Take N equal to the enclosure width for this trial. The Manual aperture test compares offsets modulo the enclosure. Keep the original signed coordinates beside their residues."
+  limit "The program binds two gate owners. The six residue sites are a separate choice of cyclic index for Main. No return follows from this order."
+  fact offsetA = screen.offsetA
+  fact offsetB = screen.offsetB
+  calc aSite = mod(offsetA,extent)
+  calc bSite = mod(offsetB,extent)
+  calc lastSite = extent - 1
+  check aSite != bSite
+  record ringVertices = Residues(extent)
+  record gateIndices = Indices(aSite, bSite)
+  record gateA = Gate(aSite, offsetA)
+  record gateB = Gate(bSite, offsetB)
+  record assigned = Gates(gateA, gateB)
+  record swapped = Gates(gateB, gateA)
+  record distinctions = Distinctions(addresses, ringBoundary, ringVertices, gateIndices, assigned)
+  part chosenGates = distinctions.5
+  require chosenGates == assigned
+  require chosenGates != swapped
+end
+
+derive <equation:5:85> as model
+  name "Embed the six-site ring inside a sixteen-site field"
+  premise "Enumerate the residue classes represented on this screen. Choose a closed Gray path through sites 0, 1, 3, 2, 6, 4 of the four-bit field."
+  limit "The index and the vertex label play different roles. The six-site embedding is one declared example."
+  relation ringDomain = gates calc batch = 1
+  relation ringBins = ringDomain fold by batch bin count as copies
+  verify ringBins copies == 1
+  relation residues = ringBins calc v = mod(bin,extent)
+  relation sites = residues fold by batch v count as lifts
+  fact order = count sites
+  check order == extent
+  check order == 6
+  verify sites mod(v,order) == v
+  verify sites v <= lastSite
+  relation firstBit = sites calc x = eq(v,1) + eq(v,2)
+  relation lowerBits = firstBit calc y = eq(v,2) + eq(v,3) + eq(v,4)
+  relation vertices = lowerBits calc point = x + 2*y + 4*(eq(v,4) + eq(v,5))
+  relation distinctPoints = vertices fold by point count as copies
+  verify distinctPoints copies == 1
+  calc fieldSize = 2 ^ 4
+  check order < fieldSize
+  verify vertices point < fieldSize
+  record patch = Subregion(ringVertices, fieldSize)
+  observe vertices v point
+end
+
+derive <equation:5:86> as model
+  name "Induce the four-cube boundary from the embedded patch"
+  premise "Flip one address bit at each point. Retain precisely those oriented edges with their first endpoint inside and their second endpoint outside."
+  limit "The induced internal edges include a chord. A geometric contact alone does not make that chord a ring edge."
+  relation axes = sites where v < 4
+  relation roots = vertices pairs axes on batch take axis=v
+  relation strides = roots calc stride = 2 ^ axis
+  relation incident = strides calc endpoint = point + (1 - 2*mod(div(point,stride),2))*stride
+  relation full = vertices calc present = 1
+  relation allEdges = incident zeroLink full on endpoint=point take inside=present
+  relation cutEdges = allEdges where inside == 0
+  relation internal = allEdges where inside == 1
+  verify cutEdges endpoint >= 0
+  verify cutEdges endpoint < fieldSize
+  verify cutEdges abs(endpoint-point) == stride
+  fact edgeCount = count cutEdges
+  fact innerCount = count internal
+  check edgeCount + innerCount == order * 4
+  check innerCount > 2 * order
+  record cutFrame = Induced(patch, edgeCount)
+  observe cutEdges v point axis endpoint
+end
+
+derive <equation:5:87> as model
+  name "Check that each indexed gate has a boundary port"
+  premise "Use the high bit for the two aperture ports. Select their starting sites by the declared offset residues."
+  limit "This choice of ports is part of the finite embedding. Its existence gives no history of traversal."
+  relation high = cutEdges where axis == 3
+  relation flagged = high calc active = eq(v,aSite) + eq(v,bSite)
+  relation ports = flagged where active == 1
+  verify ports endpoint - point == 8
+  fact attachedGates = count ports
+  arity selectedIndices = gateIndices
+  check attachedGates == selectedIndices
+  part firstGate = assigned.1
+  part secondGate = assigned.2
+  part firstSite = firstGate.1
+  part secondSite = secondGate.1
+  part firstIndex = gateIndices.1
+  part secondIndex = gateIndices.2
+  require firstSite == firstIndex
+  require secondSite == secondIndex
+  require firstIndex != secondIndex
+  observe ports v point endpoint
+end
+
+derive <equation:5:88> as conditional
+  name "Preserve the screen bin in every sum"
+  premise "Read the distinct signed bin coordinates of the declared Manual screen. Check contiguity by cardinality and extremal values."
+  limit "A bin is an observer coordinate. Its index is independent of a gate index and a cut number."
+  relation leftmost = ringBins first bin
+  relation rightmost = ringBins first -bin
+  fact firstBin = leftmost.bin
+  fact finalBin = rightmost.bin
+  fact binCount = count ringBins
+  fact declaredLow = screen.firstBin
+  fact declaredHigh = screen.finalBin
+  check declaredLow == firstBin
+  check declaredHigh == finalBin
+  check binCount == finalBin - firstBin + 1
+  check firstBin < 0
+  check finalBin > 0
+  record binDomain = IntegralRange(firstBin, finalBin)
+end
+
+derive <eq:frg-ring-adjacency> as definition
+  name "Wrap the successor and predecessor modulo the ring order"
+  premise "Join every ring label to its two modular neighbors. Verify that both directed edges belong to the chosen one-bit support."
+  limit "The six-site trial leaves out the internal chord. For the separate two-site trial both signs reach one neighbor."
+  relation clockwise = vertices calc cw = mod(v + 1,order)
+  relation ringEdges = clockwise calc ccw = mod(v - 1,order)
+  verify ringEdges cw != ccw
+  verify ringEdges cw != v
+  relation roundTrip = ringEdges link ringEdges on cw=v take back=ccw forward=point
+  relation perimeter = roundTrip link vertices on ccw=v take reverse=point
+  verify perimeter back == v
+  relation supportedCW = perimeter matching internal on v forward=endpoint
+  relation supportedCCW = perimeter matching internal on v reverse=endpoint
+  fact clockwiseCount = count supportedCW
+  fact reverseCount = count supportedCCW
+  check clockwiseCount == order
+  check reverseCount == order
+  given forwardStep as sign = 1
+  calc reverseStep = -forwardStep
+  record adjacency = Neighbors(ringVertices, forwardStep, reverseStep)
+  relation twoOwners = vertices where v < 2
+  relation twoCW = twoOwners calc fwd = mod(v + 1,attachedGates)
+  relation twoWays = twoCW calc rev = mod(v - 1,attachedGates)
+  verify twoWays fwd == rev
+  verify twoWays fwd != v
+  observe twoWays v fwd rev
+  observe perimeter v cw ccw
+end
+
+derive <eq:frg-return-relation> as conditional
+  name "Select an ordered gate pair independently of adjacency"
+  premise "For the Manual comparison, admit the ordered pair from the first aperture to the second. Enumerate its ambient product first."
+  limit "An admitted return relation here specifies a path-pair comparison. It does not certify a live return."
+  relation gatePairs = ports pairs ports on batch take other=v
+  relation directed = gatePairs calc selected = eq(v,aSite) * eq(other,bSite)
+  relation permitted = directed where selected == 1
+  fact candidatePairs = count gatePairs
+  fact selectedPairs = count permitted
+  check candidatePairs == attachedGates ^ 2
+  check selectedPairs == 1
+  fact returnFrom = permitted.v
+  fact returnTo = permitted.other
+  record pairAB = Edge(returnFrom, returnTo)
+  record pairBA = Edge(returnTo, returnFrom)
+  record returns = ReturnSet(pairAB)
+  require pairAB != pairBA
+end
+
+derive <eq:frg-adjacent-only-condition> as conditional
+  name "Apply the optional adjacent-only restriction"
+  premise "Read both cyclic neighbors of each selected source. Intersect the return set with the perimeter and compare with an independent modular distance test."
+  limit "For the supplied offsets and N equal to six, residues four and two fail the optional restriction. The two-owner trial instead makes distinct gates neighbors. The Manual cross sum uses the declared ordered pair."
+  relation candidateEdges = permitted link ringEdges on v take cw ccw
+  relation flags = candidateEdges calc adjacent = eq(cw,other) + eq(ccw,other)
+  relation restricted = flags where adjacent == 1
+  fact keptNeighbors = count restricted
+  calc separation = mod(returnTo-returnFrom,order)
+  check keptNeighbors == eq(separation,1) + eq(separation,order-1)
+  verify flags adjacent * (other-cw) * (other-ccw) == 0
+  observe flags v other cw ccw adjacent
+end
+derive <equation:5:92> as model
+  name "Keep a single path separate from a paired path"
+  premise "Use RC-030 two-step integer paths. Each leg lies between minus three and three. The pair uses targets k minus each signed aperture offset."
+  limit "These are path sums on a six-cut preparation. The table provides no timestamps for individual owner deliveries."
+  calc radius = div(extent,2)
+  check 2 * radius == extent
+  relation stepWindow = ringBins calc feasible = eq(max(abs(bin),radius),radius)
+  relation coordinates = stepWindow where feasible == 1
+  fact coordinateCount = count coordinates
+  check coordinateCount == 2 * radius + 1
+  relation starts = ringBins pairs coordinates on batch take x=bin
+  relation direct = starts calc y = bin - x
+  relation directRange = direct calc inside = eq(max(abs(y),radius),radius)
+  relation singles = directRange where inside == 1
+  relation west = starts calc y = bin - offsetA - x
+  relation east = starts calc y = bin - offsetB - x
+  relation westRange = west calc inside = eq(max(abs(y),radius),radius)
+  relation fromA = westRange where inside == 1
+  relation eastRange = east calc inside = eq(max(abs(y),radius),radius)
+  relation fromB = eastRange where inside == 1
+  relation pathsAB = fromA pairs fromB on bin take u=x z=y
+  verify singles x + y == bin
+  verify pathsAB x + y - u - z == offsetB - offsetA
+  relation onePair = pathsAB first bin x u
+  fact stepA = onePair.x
+  fact finishA = onePair.y
+  fact stepB = onePair.u
+  fact finishB = onePair.z
+  fact linkedBin = onePair.bin
+  check stepA + finishA + offsetA == linkedBin
+  check stepB + finishB + offsetB == linkedBin
+end
+
+derive <eq:frg-admission-order> as definition
+  name "Place the weight and readout after admission"
+  premise "Keep the selected path geometry and certificate parameter inside the admission record. Supply a formal bin weight and readout only to its consumer."
+  limit "The certificate is a parameter of this type. An application must supply independent return evidence before claiming actual admission."
+  symbol certificate kappa readout
+  record retained = Retain(distinctions, adjacency, returns)
+  record admitted = Admit(retained, certificate)
+  record model = Read(admitted, binDomain, kappa, readout)
+  part beforeWeight = model.1
+  part retainedPrefix = beforeWeight.1
+  part initial = retainedPrefix.1
+  require initial == distinctions
+  require retainedPrefix == retained
+  require beforeWeight == admitted
+end
+
+derive <eq:frg-gate-contribution> as conditional
+  name "Fold an aperture’s contributions into each bin"
+  premise "First distribute one formal weight over two path-cycle values. For RC-030 at unit weight, count ordered path pairs after subtracting the eligible reversal budget."
+  limit "The numerical sample reproduces the detached Manual profile, whose path scores already cover the window. It cannot recover separate cut-resolved SADAR histories."
+  symbol sFirst sLast
+  calc weightedA = kappa * sFirst + kappa * sLast
+  check weightedA == kappa * (sFirst + sLast)
+  relation reversals = singles calc credit = max(0,min(x,-y)) ^ 2
+  relation straight = reversals calc stays = eq(max(x * y,0),x * y)
+  relation pathCounts = straight fold by bin count as n sum credit as reserve sum stays as plain
+  relation losses = pathCounts calc removed = eq(max(n,extent),n) * reserve
+  verify losses removed <= n ^ 2 - plain ^ 2
+  relation gateValues = losses calc value = n ^ 2 - removed
+  relation singleRead = gateValues link gates on bin take actual=single
+  verify singleRead actual == value
+  fact fundedBins = count singleRead
+  check fundedBins == binCount
+  observe singleRead bin n removed value actual
+end
+
+derive <eq:frg-independent-gate-sum> as conditional
+  name "Sum one contribution per distinct open gate"
+  premise "Both apertures in the Manual profile share the one-gate count. Expand every bin by the declared port relation before summing."
+  limit "Equal one-gate values are particular to this profile. No returned path enters the independent fold."
+  relation repeated = gateValues calc batch = 1
+  relation byGate = repeated pairs ports on batch take aperture=v
+  relation independentSum = byGate fold by bin count as terms sum value as total
+  relation baseline = independentSum link gates on bin take actual=independent
+  verify baseline terms == attachedGates
+  verify baseline total == actual
+  fact expandedSize = count byGate
+  check expandedSize == attachedGates * binCount
+end
+
+derive <eq:frg-independent-two-gate> as identity
+  name "Specialize the independent sum to a and b"
+  premise "Keep the two gate values independent as formal scalars. Project the Manual rows by aperture and join them on the same bin."
+  limit "The symbolic result holds for two declared values under a common weight. Independence refers to omission of cross terms."
+  symbol sOther
+  calc weightedB = kappa * sOther
+  calc base = weightedA + weightedB
+  check base == kappa * (sOther + sFirst + sLast)
+  relation labelled = byGate calc first = eq(aperture,aSite)
+  relation leftGate = labelled where first == 1
+  relation rightGate = labelled where first == 0
+  relation two = leftGate link rightGate on bin take rightValue=value
+  relation compared = two link baseline on bin take total
+  verify compared value + rightValue == total
+end
+
+derive <eq:frg-cross-return-contribution> as conditional
+  name "Accumulate the signed path-pair contributions"
+  premise "Use the selected pair, two-step paths and the Manual sign projection. Opposed steps and equal lengths contribute separately. End saturation supplies the negative correction."
+  limit "These signs belong to the chosen RC-030 path projection. They are read downstream and impose no dynamics on the carrier."
+  relation products = pathsAB calc dot = x * u + y * z
+  relation lengthsA = products calc lenA = abs(x) + abs(y)
+  relation lengths = lengthsA calc lenB = abs(u) + abs(z)
+  relation opposing = lengths calc opposed = 1 - eq(min(dot,0),0)
+  relation direction = opposing calc sameSign = 1 - eq(max((x+y) * (u+z),0),0)
+  relation primary = direction calc lo = opposed - (1 - opposed) * sameSign
+  relation secondary = primary calc hi = opposed * eq(lenA,lenB) - eq(max(lenA,lenB),extent) * eq(abs(lenA-lenB),extent-2)
+  relation scores = secondary calc contribution = lo + hi
+  relation pairsByBin = scores fold by bin count as nPairs sum contribution as raw
+  relation pairedBins = ringBins zeroLink pairsByBin on bin take nPairs raw
+  relation pairedCheck = pairedBins link gates on bin take actual=cross
+  verify pairedCheck actual == raw
+  fact pairedCount = count pairedCheck
+  check pairedCount == binCount
+  observe pairedCheck bin nPairs raw actual
+end
+
+derive <eq:frg-cross-return-two-gate> as conditional
+  name "Count each returned path pair only once"
+  premise "The declared relation contains just the ordered pair a to b. Expand it against the bin contributions without adding a second orientation."
+  limit "An empty path set contributes zero in its bin. Zero net value alone cannot certify the absence of a path."
+  relation indexedPairs = pairedBins pairs permitted on batch take fromGate=v toGate=other
+  relation returned = indexedPairs fold by bin count as owners sum raw as crossSum
+  relation oneCross = returned link pairedBins on bin take raw
+  verify oneCross owners == 1
+  verify oneCross crossSum == raw
+  relation negativeBins = oneCross where crossSum < 0
+  relation positiveBins = oneCross where crossSum > 0
+  fact decreases = count negativeBins
+  fact increases = count positiveBins
+  check decreases + increases > 0
+  check decreases + increases <= binCount
+end
+
+derive <eq:frg-recurrent-ring-value> as conditional
+  name "Add the selected return fold to the independent sum"
+  premise "Join the two sums on bin identity. Compare each reconstructed total with the independently exported coupled column."
+  limit "Common units and window are required. No comparator or detector enters the path sum."
+  relation both = baseline link returned on bin take crossSum
+  relation totals = both calc value = total + crossSum
+  relation totalRead = totals link gates on bin take measured=coupled
+  verify totalRead value == measured
+  fact checkedTotal = count totalRead
+  check checkedTotal == binCount
+  observe totalRead bin total crossSum value
+end
+
+derive <eq:frg-recurrent-two-gate> as identity
+  name "Factor the common weight for a single returned pair"
+  premise "Treat the two cross-path contributions as independent scalars. Retain the common bin weight in all three terms, then substitute the separate ringBin study inputs."
+  limit "This is a distributive identity for the declared path family. It supplies no magnitude for an unobserved path."
+  symbol qEarly qLate
+  calc pairWeight = kappa * (qEarly + qLate)
+  calc coupledTotal = weightedA + weightedB + pairWeight
+  check coupledTotal == kappa * (sFirst + sLast + sOther + qEarly + qLate)
+  given halfWeight = @ringBin.binWeight
+  given pathA = @ringBin.gateA
+  given pathB = @ringBin.gateB
+  given pathQ = @ringBin.crossPath
+  calc ringValue = halfWeight * (pathA + pathB + pathQ)
+  check ringValue - halfWeight * pathQ == halfWeight * pathA + halfWeight * pathB
+  relation singlePair = compared link oneCross on bin take raw
+  relation combined = singlePair link gates on bin take coupled
+  verify combined value + rightValue + raw == coupled
+end
+
+derive <eq:frg-identity> as identity
+  name "Recover exactly the selected cross-return"
+  premise "Subtract a baseline made from the same two one-gate values. Check both a formal sum of two returned pairs and every signed screen bin."
+  limit "The subtraction would also retain any mismatch of the underlying one-gate terms."
+  symbol otherPair
+  calc manyPairs = coupledTotal + kappa * otherPair
+  calc isolated = manyPairs - base
+  check isolated == kappa * (qEarly + qLate + otherPair)
+  verify totalRead measured - actual == crossSum
+  relation comparison = totalRead first crossSum bin
+  fact before = comparison.actual
+  fact after = comparison.measured
+  fact paired = comparison.crossSum
+  check after - before == paired
+  verify totalRead crossSum >= paired
+end
+
+derive <eq:frg-value-package> as definition
+  name "Retain the scope and return relation beside the readout"
+  premise "Assemble the address, boundary, induced patch, graph, gates, bins, weight, returns and map in their declared order."
+  limit "The compact value package retains an interface. It cannot replace the path history or the admission record."
+  record package = FRG(addresses, ringBoundary, patch, cutFrame, ringVertices, adjacency, gateIndices, assigned, binDomain, kappa, returns, readout)
+  arity slots = package
+  check slots == 12
+  part packagedCut = package.4
+  part packagedGraph = package.6
+  part packagedReturns = package.11
+  part inducedFrom = packagedCut.1
+  require inducedFrom == patch
+  require packagedGraph == adjacency
+  require packagedReturns == returns
+  require packagedReturns != packagedGraph
+end
+
+derive <eq:frg-value-map> as model
+  name "Project the coupled bin family to a signed first moment"
+  premise "Choose one exact observer map. Multiply each coupled value by its signed screen label, then sum over the full declared range."
+  limit "A symmetric profile can have zero first moment while its total remains nonzero. This chosen map has no detector calibration."
+  relation indexed = totalRead calc batch = 1
+  relation moments = indexed calc weighted = bin * measured
+  relation summary = moments fold by batch sum weighted as moment sum measured as mass
+  fact moment = summary.moment
+  fact totalMass = summary.mass
+  relation contributionsA = indexed calc independentMoment = bin * actual
+  relation contributionsB = contributionsA calc pairedMoment = bin * crossSum
+  relation momentsByPath = contributionsB fold by batch sum independentMoment as basePart sum pairedMoment as crossPart
+  fact freeMoment = momentsByPath.basePart
+  fact returnMoment = momentsByPath.crossPart
+  check moment == freeMoment + returnMoment
+  check totalMass > 0
+  observe summary moment mass
+end
+
+// Exact Z/4 character sums. Each coordinate retains its parent occurrence.
+// Real and imaginary columns are ordinary signed scalars, not a new FFT primitive.
+// Marking the same four positions gives independent formal signals v and w.
+derive <eq:fourier-transform> as conditional
+  name "Transform a witnessed trace and two formal traces on the same four positions"
+  premise "Index the last four cuts of the selected return by Z/4. Use the signed leg and bip flag as two coordinates of one measured trace. Mark each position with independent real and imaginary coefficients for the algebraic tests."
+  limit "The complex coordinate is an observer choice. The four positions acquire no periodic extension in the carrier, and a harmonic coefficient cannot certify a return."
+  relation latest = history first -k
+  relation lineage = occurrenceAncestry where id == latest.id
+  relation ticks = lineage link occurrences on ancestor=id take k sign bip
+  relation bounded = ticks link latest on id take stop=k
+  relation numbered = bounded calc g = k - stop + 3
+  relation lastFour = numbered where g > -1
+  relation samples = lastFour calc batch = 1
+  fact groupOrder = count samples
+  check groupOrder == 4
+  verify samples mod(g,4) == g
+  observe samples g k ancestor sign bip
+  relation firstReal = samples mark g as vr 0=ar 1=br 2=cr 3=dr
+  relation firstComplex = firstReal mark g as vi 0=ai 1=bi 2=ci 3=di
+  relation bothReal = firstComplex mark g as wr 0=er 1=fr 2=gr 3=hr
+  relation signals = bothReal mark g as wi 0=ei 1=fi 2=gi 3=hi
+  relation productGrid = signals pairs samples on batch take f=g
+  relation rootsOfUnity = productGrid calc turn = mod(f*g,4)
+  relation realPart = rootsOfUnity calc c = eq(turn,0) - eq(turn,2)
+  relation chars = realPart calc s = eq(turn,1) - eq(turn,3)
+  verify chars c ^ 2 + s ^ 2 == 1
+  relation vCos = chars calc r = (vr*c + vi*s) / 4
+  relation vAll = vCos calc j = (vi*c - vr*s) / 4
+  relation wCos = vAll calc t = (wr*c + wi*s) / 4
+  relation wAll = wCos calc u = (wi*c - wr*s) / 4
+  relation knownCos = wAll calc a = (sign*c + bip*s) / 4
+  relation projected = knownCos calc b = (bip*c - sign*s) / 4
+  relation spectrum = projected fold by batch f sum r as A sum j as B sum t as C sum u as D sum a as P sum b as Q
+  relation zeroFrequency = spectrum where f == 0
+  relation directSums = signals fold by batch sum vr as re sum vi as im sum sign as legs sum bip as beats
+  relation dc = zeroFrequency link directSums on batch take re im legs beats
+  verify dc 4*A == re
+  verify dc 4*B == im
+  verify dc 4*P == legs
+  verify dc 4*Q == beats
+  relation hermitian = signals calc real = (vr*wr + vi*wi) / 4
+  relation components = hermitian calc imag = (vi*wr - vr*wi) / 4
+  relation inner = components fold by batch sum real as x sum imag as y
+  observe spectrum f P Q A B
+  observe inner x y
+end
+
+derive <eq:fourier-orthogonality> as identity
+  name "Pair all characters and all sample positions"
+  premise "For each pair, multiply the first row by the conjugate of the second. Sum once over positions and once over frequencies."
+  limit "This proves both delta kernels on Z/4. It does not enumerate all finite abelian groups."
+  relation sameSite = chars pairs chars on g take other=f ca=c sa=s
+  relation kernelRe = sameSite calc real = (c*ca + s*sa)/4
+  relation kernel = kernelRe calc imag = (s*ca - c*sa)/4
+  relation gram = kernel fold by f other sum real as re sum imag as im
+  verify gram re == eq(f,other)
+  verify gram im == 0
+  relation sameMode = chars pairs chars on f take other=g ca=c sa=s
+  relation dualRe = sameMode calc real = (c*ca + s*sa)/4
+  relation dual = dualRe calc imag = (s*ca - c*sa)/4
+  relation dualGram = dual fold by g other sum real as re sum imag as im
+  verify dualGram re == eq(g,other)
+  verify dualGram im == 0
+  fact modesChecked = count gram
+  fact positionsChecked = count dualGram
+  check modesChecked == groupOrder ^ 2
+  check positionsChecked == groupOrder ^ 2
+  relation sumIndex = sameMode calc h = mod(g + other,4)
+  relation productCharacter = sumIndex link chars on f h=g take ch=c sh=s
+  verify productCharacter ch == c*ca - s*sa
+  verify productCharacter sh == c*sa + s*ca
+end
+
+derive <eq:fourier-inversion> as identity
+  name "Reconstruct every coefficient-bearing position"
+  premise "Use positive character phase for reconstruction. The factor one quarter is already in the forward transform."
+  limit "All four modes and their phase are available. Recovering a coordinate does not recover a unique lineage."
+  relation modeAt = chars link spectrum on f take A B C D P Q
+  relation fieldRe = modeAt calc vx = A*c - B*s
+  relation field = fieldRe calc vy = A*s + B*c
+  relation traceRe = field calc px = P*c - Q*s
+  relation trace = traceRe calc py = P*s + Q*c
+  relation reconstructed = trace fold by g sum vx as x sum vy as y sum px as leg sum py as beat
+  relation recovery = reconstructed link signals on g take vr vi sign bip ancestor
+  verify recovery x == vr
+  verify recovery y == vi
+  verify recovery leg == sign
+  verify recovery beat == bip
+  observe recovery g ancestor leg beat
+end
+
+derive <eq:fourier-linearity> as identity
+  name "Commute arbitrary complex scaling and addition with the transform"
+  premise "Four independent coefficients form two complex scalars common to every row. Evaluate the combined trace before projection, then distribute those scalars over the transformed terms."
+  limit "Linearity applies to this readout on a fixed domain. It supplies no update law."
+  relation aReal = chars mark batch as m 1=scaleR
+  relation aBoth = aReal mark batch as n 1=scaleI
+  relation bReal = aBoth mark batch as p 1=otherR
+  relation scaled = bReal mark batch as q 1=otherI
+  relation linearRe = scaled calc x = m*vr - n*vi + p*wr - q*wi
+  relation linear = linearRe calc y = n*vr + m*vi + q*wr + p*wi
+  relation linearModeRe = linear calc r = (x*c + y*s)/4
+  relation linearMode = linearModeRe calc j = (y*c - x*s)/4
+  relation byMode = linearMode fold by f m n p q sum r as real sum j as imag
+  relation common = byMode link spectrum on f take A B C D
+  verify common real == m*A - n*B + p*C - q*D
+  verify common imag == n*A + m*B + q*C + p*D
+end
+
+derive <eq:fourier-shift-modulation> as identity
+  name "Separate a shift of the trace from a shift of its frequencies"
+  premise "Translate by subtraction in Z/4 and modulate by a positive character. Test every choice of shift and output frequency."
+  limit "The sign of translation fixes the conjugation. Reversing that convention reverses the phase factor."
+  relation shifts = chars pairs samples on batch take d=g
+  relation sourceSite = shifts calc h = mod(g - d,4)
+  relation translated = sourceSite link signals on h=g take x=vr y=vi
+  relation trRe = translated calc r = (x*c + y*s)/4
+  relation tr = trRe calc j = (y*c - x*s)/4
+  relation oscillator = tr link chars on g d=f take co=c si=s
+  relation modRe = oscillator calc mx = co*vr - si*vi
+  relation modSignal = modRe calc my = co*vi + si*vr
+  relation modModeRe = modSignal calc u = (mx*c + my*s)/4
+  relation modModes = modModeRe calc t = (my*c - mx*s)/4
+  relation shifted = modModes fold by f d sum r as sr sum j as sj sum u as mr sum t as mj
+  relation phases = shifted link chars on f d=g take c s
+  relation original = phases link spectrum on f take A B
+  verify original sr == c*A + s*B
+  verify original sj == c*B - s*A
+  relation sourceMode = original calc index = mod(f-d,4)
+  relation rotated = sourceMode link spectrum on index=f take r=A j=B
+  verify rotated mr == r
+  verify rotated mj == j
+  fact shiftsChecked = count rotated
+  check shiftsChecked == groupOrder ^ 2
+end
+
+derive <eq:fourier-convolution-product> as identity
+  name "Exchange pointwise products and cyclic convolution"
+  premise "Convolution is an unnormalized sum over all h. Build both time-domain operations first and compare their transforms with independent operations over the dual group."
+  limit "Only the transform of the unnormalized convolution carries the factor four. The trace remains a downstream coordinate choice."
+  relation offsets = samples pairs signals on batch take h=g x=vr y=vi
+  relation diff = offsets calc i = mod(g-h,4)
+  relation terms = diff link signals on i=g take z=wr t=wi
+  relation convRe = terms calc r = x*z - y*t
+  relation conv = convRe calc j = x*t + y*z
+  relation convolved = conv fold by g sum r as xr sum j as xi
+  relation pairValues = chars link convolved on g take xr xi
+  relation multipliedRe = pairValues calc pr = vr*wr - vi*wi
+  relation multiplied = multipliedRe calc pi = vr*wi + vi*wr
+  relation convModeRe = multiplied calc ax = (xr*c + xi*s)/4
+  relation convMode = convModeRe calc ay = (xi*c - xr*s)/4
+  relation productModeRe = convMode calc bx = (pr*c + pi*s)/4
+  relation productMode = productModeRe calc by = (pi*c - pr*s)/4
+  relation transformed = productMode fold by f sum ax as cr sum ay as ci sum bx as rr sum by as ri
+  relation values = transformed link spectrum on f take A B C D
+  verify values cr == 4*(A*C - B*D)
+  verify values ci == 4*(A*D + B*C)
+  relation dualPairs = spectrum pairs spectrum on batch take other=f x=A y=B
+  relation dualIndex = dualPairs calc i = mod(f-other,4)
+  relation dualTerms = dualIndex link spectrum on i=f take z=C t=D
+  relation spectralRe = dualTerms calc r = x*z - y*t
+  relation spectral = spectralRe calc j = x*t + y*z
+  relation dualSum = spectral fold by f sum r as real sum j as imag
+  relation productCheck = dualSum link transformed on f take rr ri
+  verify productCheck rr == real
+  verify productCheck ri == imag
+end
+
+derive <eq:fourier-correlation-power> as identity
+  name "Recover lagged cross-correlation from the conjugate spectrum"
+  premise "Correlate v at h plus the lag with conjugated w at h. Compare every lag with synthesized values and every frequency with the transformed correlation."
+  limit "The zero-lag row also checks the Hermitian inner product. Equal power does not identify phase or causal effect."
+  relation lags = samples pairs signals on batch take h=g x=wr y=wi
+  relation displaced = lags calc i = mod(g+h,4)
+  relation partners = displaced link signals on i=g take z=vr t=vi
+  relation corrRe = partners calc r = z*x + t*y
+  relation corr = corrRe calc j = t*x - z*y
+  relation correlation = corr fold by batch g sum r as real sum j as imag
+  relation zeroLag = correlation where g == 0
+  relation dotProduct = zeroLag link inner on batch take x y
+  verify dotProduct real == 4*x
+  verify dotProduct imag == 4*y
+  relation powerRe = modeAt calc px = 4*(A*C + B*D)
+  relation power = powerRe calc py = 4*(B*C - A*D)
+  relation synthRe = power calc x = px*c - py*s
+  relation synth = synthRe calc y = py*c + px*s
+  relation lagValues = synth fold by g sum x as a sum y as b
+  relation lagCheck = lagValues link correlation on g take real imag
+  verify lagCheck a == real
+  verify lagCheck b == imag
+  relation lagKernel = chars link correlation on g take real imag
+  relation lagRe = lagKernel calc r = (real*c + imag*s)/4
+  relation lagMode = lagRe calc j = (imag*c - real*s)/4
+  relation crossSpectrum = lagMode fold by f sum r as a sum j as b
+  relation pairPower = crossSpectrum link spectrum on f take A B C D
+  verify pairPower a == 4*(A*C + B*D)
+  verify pairPower b == 4*(B*C - A*D)
+end
+
+derive <eq:fourier-real-symmetry> as identity
+  name "Pair opposite frequencies of a real trace"
+  premise "Discard the independent imaginary coordinate and transform the arbitrary real signal. Compare mode f with its additive inverse."
+  limit "The real premise is required. The two self-conjugate frequencies must each have zero imaginary part."
+  relation rc = chars calc r = vr*c/4
+  relation rs = rc calc j = -vr*s/4
+  relation realSpectrum = rs fold by f sum r as real sum j as imag
+  relation conjugates = realSpectrum calc other = mod(-f,4)
+  relation reflected = conjugates link realSpectrum on other=f take x=real y=imag
+  verify reflected x == real
+  verify reflected y == -imag
+  relation fixed = reflected where f == other
+  verify fixed imag == 0
+  fact realModes = count fixed
+  check realModes == 2
+end
+
+derive <eq:fourier-running-standing> as identity
+  name "Combine a running pair into cosine and sine coordinates"
+  premise "Obtain both character directions from the group. Sum the two complex contributions and independently reconstruct the real trace with its fixed modes counted once."
+  limit "This is a change of analytical coordinates. It confers no running-wave status on an open history."
+  relation realModesAt = chars link reflected on f take real imag other
+  relation opposite = realModesAt link chars on g other=f take backC=c backS=s
+  relation standingCos = opposite calc cosine = (c + backC)/2
+  relation standing = standingCos calc sine = (s - backS)/2
+  verify standing cosine == c
+  verify standing sine == s
+  verify standing (real*c - imag*s) + (real*backC + imag*backS) == 2*real*cosine - 2*imag*sine
+  verify standing real*s + imag*c + real*backS - imag*backC == 0
+  relation representatives = standing where f < 3
+  relation contributions = representatives calc value = (2 - eq(f,other)) * (real*cosine - imag*sine)
+  relation rebuilt = contributions fold by g sum value as amplitude
+  relation realCheck = rebuilt link signals on g take vr
+  verify realCheck amplitude == vr
+end
+
+derive <eq:fourier-recurrence-support> as identity
+  name "Resolve the translation defect into precisely the forbidden modes"
+  premise "For the subgroup generated by two in Z/4, read the kernel of evaluation at two. Transform the difference of a signal and its two-step translate, then recover the difference from the two remaining modes."
+  limit "The zero-defect equivalence belongs to this subgroup and this indexing. A finite witness does not certify dynamical recurrence beyond the observed cuts."
+  relation testShift = original where d == 2
+  relation annihilator = testShift where c == 1 and s == 0
+  relation forbidden = testShift where c != 1
+  verify annihilator A - sr == 0
+  verify annihilator B - sj == 0
+  verify forbidden A - sr == 2*A
+  verify forbidden B - sj == 2*B
+  fact passModes = count annihilator
+  fact stopModes = count forbidden
+  check passModes == 2
+  check stopModes == 2
+  relation oddTerms = field matching forbidden on f
+  relation defect = oddTerms fold by g sum vx as x sum vy as y
+  relation originalSamples = signals calc h = mod(g+2,4)
+  relation flipped = originalSamples link signals on h=g take r=vr j=vi
+  relation reconstructedDefect = flipped link defect on g take x y
+  verify reconstructedDefect vr - r == 2*x
+  verify reconstructedDefect vi - j == 2*y
+  observe annihilator f c s
+end
+
+derive <eq:fourier-product-factorization> as identity
+  name "Factor a separable trace on two independent order-two indices"
+  premise "Use Z/2 × Z/2 with independent formal complex factors on its two axes. Transform the product on the full Cartesian index and separately multiply the two normalized transforms."
+  limit "The order-four product group differs from the earlier cyclic group. Separability of the chosen trace is essential."
+  relation twoSites = signals where g < 2
+  relation twoGrid = twoSites pairs twoSites on batch take f=g
+  relation twoCharacters = twoGrid calc weight = 1 - 2*mod(f*g,2)
+  relation factorsA = twoCharacters calc a = weight * vr / 2
+  relation factorsB = factorsA calc b = weight * vi / 2
+  relation factorsC = factorsB calc c = weight * wr / 2
+  relation factors = factorsC calc d = weight * wi / 2
+  relation marginals = factors fold by f sum a as A sum b as B sum c as C sum d as D
+  relation cartesian = twoCharacters pairs twoCharacters on batch take h=g t=f z=wr u=wi second=weight
+  relation separableRe = cartesian calc r = (vr*z - vi*u)*weight*second/4
+  relation separable = separableRe calc j = (vr*u + vi*z)*weight*second/4
+  relation directProduct = separable fold by f t sum r as x sum j as y
+  relation firstFactor = directProduct link marginals on f take A B
+  relation productTest = firstFactor link marginals on t=f take C D
+  verify productTest x == A*C - B*D
+  verify productTest y == A*D + B*C
+  fact evaluatedModes = count productTest
+  check evaluatedModes == 2 ^ 2
+end
+end

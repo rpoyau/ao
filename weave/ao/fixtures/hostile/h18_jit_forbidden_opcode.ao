@@ -1,0 +1,12 @@
+"""
+Hostile h18 (Task 06 / Gate 19, Code 321): Forbidden FP / trap opcode inside JIT target MUST be rejected.
+"""
+
+scope S_h18_opcode: a18 ⊢ (
+    role = BETWEEN;
+
+    target x86_64_linux {
+        wx = rx;
+        op = addsd;
+    };
+)

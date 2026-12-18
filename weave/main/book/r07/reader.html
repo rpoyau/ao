@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' about:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>AΩD · Main in a|Ω</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffef9;--desk:#f3f2e9;--ink:#182e32;--soft:#526568;--line:#d4dad1;--green:#006456;--mint:#e2f2e8;--rust:#a64120;--mono:ui-monospace,'DejaVu Sans Mono',Consolas,monospace;--book:Georgia,'Liberation Serif',serif;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--desk)}
+body,h1,h2,h3,p{margin:0}
+button,select,input,a{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button{padding:0;border:0;background:transparent}
+a{text-underline-offset:4px}
+button:hover,a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #bd722a;outline-offset:2px}
+[hidden]{display:none!important}
+.bar,.group,.steps,.toolbar,.badge,.dialoghead,.brand{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.bar{background:var(--ink);color:var(--paper);padding:.85rem 2.15vw;justify-content:space-between}
+.bar a,.bar button{font-weight:560;font-size:.84rem}
+.bar a:hover,.bar button:hover{color:#ffca9f}
+.brand{font:1.62rem var(--book);gap:.65rem}
+.brand span{font:500 .88rem system-ui;border-left:1px solid #6d817e;color:#d5e7e0;padding-left:.75rem}
+.bar .group{gap:1.35rem}
+.bar .open,.action{padding:.53rem .92rem;border-radius:4px;background:#beefd5;color:#103d37;font-weight:650}
+.bar .open:hover,.action:hover{background:#f8d2ac;color:#351908}
+#layout{display:grid;grid-template-columns:minmax(250px,23%) minmax(0,1fr);max-width:1710px;margin:auto;background:var(--paper);height:calc(100dvh - var(--bar,68px));min-height:25rem}
+.index{display:flex;flex-direction:column;min-height:0;background:var(--desk);border-right:1px solid var(--line)}
+.filters{padding:1rem 1.1rem .68rem;border-bottom:1px solid var(--line)}
+.kicker,h3{font:650 .71rem/1.5 system-ui;letter-spacing:.11em;text-transform:uppercase;color:var(--soft)}
+.filters label{display:block;margin:.3rem 0}
+select,input{border:1px solid #b8c6bd;background:var(--paper);border-radius:4px;padding:.6rem .53rem;font-size:.86rem;min-width:0;width:100%}
+.filters .group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem;margin:.55rem 0}
+.count{font-size:.77rem;display:flex;justify-content:space-between;align-items:center;gap:.45rem;color:var(--soft)}
+.count button{color:var(--green);font-weight:600;padding:4px}
+#list{overflow:auto;padding:.5rem 0;scrollbar-width:thin;overscroll-behavior:contain}
+.item{display:block;text-align:left;font-size:.87rem;line-height:1.4;overflow-wrap:anywhere;width:100%;padding:.68rem 1.05rem;border-left:4px solid transparent}
+.item+ .item{border-top:1px solid #dfe2d9}
+.item:hover{background:#fff9eb}
+.item[aria-current]{background:#ddebe2;border-left-color:var(--green);font-weight:600}
+.small,.item small{display:block;font:500 .75rem/1.5 system-ui;color:var(--soft)}
+.item small{margin-bottom:.2rem}
+.item[aria-current] small{color:var(--green)}
+#folio{overflow:auto;scrollbar-gutter:stable;min-width:0}
+.toolbar{padding:.87rem clamp(1rem,3vw,4rem);border-bottom:1px solid var(--line);justify-content:space-between;gap:.42rem}
+.toolbar .group{gap:.4rem}
+.toolbar button,.steps button,.outline{border:1px solid var(--line);border-radius:4px;color:var(--green);padding:.42rem .7rem;font-size:.82rem;font-weight:600}
+.toolbar button:hover,.steps button:hover,.outline:hover{background:var(--mint)}
+button:disabled{opacity:.35;cursor:default}
+#entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(195px,23%);gap:clamp(1.25rem,3.5vw,4rem);padding:clamp(1.2rem,3vw,4rem);max-width:1280px;margin:auto}
+article,aside{min-width:0;overflow-wrap:anywhere}
+.badge{gap:.7rem}
+.badge b{font-size:.73rem;line-height:1.4;border-radius:3px;padding:.25rem .45rem;color:var(--green);background:var(--mint);text-transform:uppercase;letter-spacing:.085em}
+.badge b.assumed{color:#813019;background:#f8ebde}
+h1,h2{font-family:var(--book);font-weight:500;text-wrap:pretty}
+h1{font-size:clamp(1.86rem,3.5vw,3.45rem);line-height:1.08;letter-spacing:-.027em;margin:.85rem 0 .95rem}
+h2{font-size:1.6rem;line-height:1.2;margin:1.5rem 0 .6rem}
+.lead,.copy,.note p{font:1.21rem/1.53 var(--book);max-width:71ch;text-wrap:pretty}
+.note{padding:.7rem 1rem;margin:1.35rem 0;border-left:3px solid var(--rust);background:#fcf6ea}
+.note h3{color:var(--rust);margin-bottom:.25rem}
+.note p{font-size:1.04rem}
+.result,.check,.input{display:grid;gap:.3rem 1rem;align-items:center;padding:.64rem .18rem;border-bottom:1px solid var(--line)}
+.result{grid-template-columns:minmax(0,1fr) minmax(3rem,auto)}
+.result strong{font:600 .88rem var(--mono)}
+.result code,.input span,.check code{font: .8rem/1.55 var(--mono)}
+.result code{display:block;color:var(--soft);margin-top:.25rem}
+.result output{font:600 1.22rem var(--mono);color:var(--green);max-width:19ch;text-align:right}
+.input{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.45fr);font:.81rem/1.5 var(--mono)}
+.input strong{text-align:right}
+.input button,.jump{font:600 .8rem/1.5 var(--mono);color:var(--green);overflow-wrap:anywhere;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.check{grid-template-columns:auto minmax(0,1fr)}
+.check b{color:var(--green);font-size:.74rem}
+details{border-bottom:1px solid var(--line);margin:1rem 0}
+summary{padding:.55rem .1rem;cursor:pointer;font-weight:600;font-size:.9rem}
+pre{font:.82rem/1.64 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3eb;color:#173b3f;border-radius:4px;padding:1rem;margin:.85rem 0;tab-size:3;max-width:100%}
+
+.transport{margin:1.2rem 0;padding:1rem 1.1rem;background:#edf5ed;border-top:2px solid var(--green);border-radius:2px}
+.cutlab{margin:.62rem 0 1rem;padding:.7rem .9rem;border:1px solid #bed0c3;border-radius:4px}
+.cutlab .group{gap:.28rem .5rem}
+.cutlab select{width:auto;padding:.34rem;margin-left:.35rem}
+.cutlab label{font-size:.81rem;cursor:pointer}
+.cutlab input{width:auto;margin:0;accent-color:var(--green)}
+.cutlab .sites{margin-top:.45rem}
+.sites label{font:500 .83rem var(--mono);display:flex;align-items:center;gap:.35rem;padding:.58rem .42rem;background:var(--desk);border-radius:4px}
+.sites label:has(:checked){background:var(--mint);color:var(--green)}
+.cutlab .values{grid-template-columns:repeat(3,minmax(0,1fr));margin:.45rem 0}
+.cutlab .uniform{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cutlab .weight{font:600 .8rem system-ui;margin-top:.58rem;border-top:1px solid var(--line);padding-top:.6rem}
+.cutlab .values strong{font-size:clamp(1rem,3.6vw,1.3rem)}
+.transport select{width:auto;max-width:100%;padding:.36rem}
+.transport .group{justify-content:space-between}
+.transport details{margin:.4rem 0 .65rem}
+.transport .scroll{overflow:auto;max-height:18rem}
+.transport table{border-collapse:collapse;text-align:right;width:100%;font:.78rem/1.65 var(--mono)}
+.transport th,.transport td{padding:.22rem .48rem;border-bottom:1px solid var(--line)}
+.transport tr.swept{background:#ffe8cd;color:#672e0f}
+.members{border-top:1px solid #bed0c3;margin:.42rem 0;padding:.55rem 0;font:.78rem/1.65 var(--mono)}
+.members b{display:inline-block;min-width:5rem;font:600 .78rem system-ui}
+.manuscript{font:1.12rem/1.68 var(--book);white-space:pre-wrap;margin:.8rem 0;overflow-wrap:anywhere}
+.transport th{position:sticky;top:0;background:var(--ink);color:#fff;font:500 .78rem system-ui}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem .55rem;margin:.8rem 0}
+.values span{font:500 .79rem system-ui;color:var(--soft)}
+.values strong{display:block;font:600 1.22rem/1.44 var(--mono)}
+.values>div:nth-child(-n+3) strong{color:var(--green);font-size:1.52rem}
+.rail{margin:0 0 1.4rem;border-top:1px solid #a8b9b2;padding-top:.65rem}
+.rail .small{margin:.36rem 0}
+.related{display:block;text-align:left;line-height:1.35;width:100%;font-size:.88rem;overflow-wrap:anywhere;padding:.53rem 0;border-bottom:1px dotted var(--line);color:var(--green)}
+.related small{display:block;color:var(--soft);margin-top:.14rem}
+.related:last-child{border:0}
+.steps{justify-content:space-between;margin:1.55rem 0}
+.rail .action{font-size:.9rem;margin-top:.55rem}
+dialog{background:var(--paper);border:none;border-radius:7px;color:inherit;max-width:98vw;max-height:97dvh;width:min(96vw,1040px);padding:0}
+dialog::backdrop{background:#0a1c24c9}
+.dialoghead{background:var(--desk);padding:.8rem 1rem;justify-content:space-between;position:sticky;top:0;z-index:1}
+.dialoghead .outline{background:var(--paper)}
+#atlas{width:98vw;height:97dvh}
+#atlas[open]{display:flex;flex-direction:column}
+#atlas iframe{display:block;width:100%;flex:1;border:none;background:var(--ink)}
+#evidence{padding:1rem 1.5rem}
+#evidence h2{margin:.6rem 0}
+#rows{white-space:pre;overflow:auto;max-height:46dvh;font-size:.77rem}
+#rows mark{background:#ffe2a3;color:var(--ink)}
+.empty{padding:1rem;font-size:.88rem}
+.ribbon{background:#e9eee6;padding:.52rem clamp(1rem,3vw,4rem);display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;border-bottom:1px solid #becdc3}
+.ribbon button{color:var(--green);font-size:.83rem;font-weight:650;padding:.46rem .55rem}
+.ribbon button:hover{color:var(--rust);text-decoration:underline}
+.ribbon .allnew{background:var(--green);color:white;padding:.56rem .78rem;border-radius:4px}
+.ribbon .allnew:hover{color:#ffebbf}
+.ribbon .group{gap:.25rem}
+.ribbon .small{margin-left:auto}
+.route{margin:.7rem 0 1rem;border-left:3px solid var(--green);padding:.7rem .9rem;background:#edf4ec}
+.route .group{gap:.35rem .68rem}
+.route button,.route b,.revisit button{font:600 .81rem/1.3 system-ui;color:var(--green);padding:.42rem 0}
+.route button{border-bottom:1px solid currentColor}
+.route button:hover{color:var(--rust)}
+.route b{color:var(--ink)}
+.route p{font:1.06rem/1.48 var(--book);margin-top:.5rem}
+.revisit{display:flex;flex-wrap:wrap;gap:.25rem;margin:.6rem 0}
+.revisit button{border:1px solid #bfcec1;padding:.46rem .6rem;border-radius:4px}
+.revisit button[aria-pressed=true]{color:white;background:var(--green);border-color:transparent}
+.revisit button:hover{background:#ffe8cd;color:#692c18}
+.lineage{border:1px solid var(--line);padding:.65rem .9rem .75rem;margin:.95rem 0 1rem;border-radius:4px}
+.lineage p{font-size:.88rem}
+.lineage .small{margin:.2rem 0}
+.lineage .tagset{margin:.4rem 0 .25rem;align-items:center}
+.lineage .tagset span{font:500 .79rem/1.4 system-ui}
+.lineage .tagset button{font:600 .82rem/1.4 system-ui}
+.lineage h3{margin-bottom:.3rem}
+@media(min-width:771px) and (max-height:610px){.filters{max-height:64%;overflow:auto}}
+#readFilters{border-top:1px solid var(--line);margin-bottom:.6rem}
+#readFilters .group{margin-top:.25rem}
+#readFilters .group>div{min-width:0}
+#readFilters label.kicker{display:block;font-size:.65rem}
+.derivehead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem;border-top:1px solid var(--line);padding-top:.9rem;margin:.9rem 0 1rem}
+.derivehead .group{gap:.35rem}
+.derivehead .outline{font-size:.77rem}
+.derivehead span{font:600 .79rem var(--mono);color:var(--green)}
+.equation-source{margin:.55rem 0 1.2rem;border-left:3px solid #9db9ad;background:#edf2ed}
+.readback{list-style:none;counter-reset:ordinal;padding:0;margin:.5rem 0 1.5rem}
+.readback li{position:relative;counter-increment:ordinal;border-bottom:1px solid var(--line);padding:.8rem .4rem .8rem 2.38rem}
+.readback li::before{content:counter(ordinal,decimal-leading-zero);position:absolute;top:.95rem;left:.36rem;font:500 .75rem var(--mono);color:var(--soft)}
+.readback code{display:block;font:.82rem/1.6 var(--mono)}
+.readback output{display:block;font:600 .87rem/1.6 var(--mono);color:var(--green);margin-top:.25rem;white-space:pre-wrap}
+.readback .assertion{background:linear-gradient(90deg,#e6f3e9,transparent)}
+.readback .assertion output{font:700 .77rem/1.55 system-ui}
+.readback details{margin:.28rem 0 0;border:none}
+.readback summary{color:var(--green);font-size:.8rem;padding:.28rem 0}
+.readback pre{white-space:pre;overflow:auto;max-height:18rem;margin:.5rem 0}
+.readback pre.wrap{white-space:pre-wrap}
+.reading-note{margin:.9rem 0 1rem}
+.tagset{display:flex;gap:.38rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.tagset :is(button,span){font:500 .76rem/1.5 var(--mono);border-radius:4px;padding:.38rem .47rem;overflow-wrap:anywhere;text-align:left;max-width:100%}
+.tagset button{background:var(--mint);color:var(--green);text-decoration:underline;text-underline-offset:.2rem}
+.tagset button:hover{background:#ffe8cd;color:var(--rust)}
+.tagset span{background:#edf0ee}
+#derivation details[open] summary{color:var(--green)}
+#derivation pre{max-height:25rem;overflow:auto}
+#derivation>h2{margin-top:1.1rem}
+@media(max-width:650px){
+ .ribbon{padding:.58rem 1rem;gap:.22rem .5rem}
+ .ribbon .group{gap:.18rem}
+ .route{padding:.55rem .7rem}
+ .revisit button{padding:.54rem .4rem;font-size:.78rem}
+ .lineage{padding:.55rem .62rem}
+ .lineage .tagset button{font-size:.78rem}
+ .ribbon .small{margin-left:0}
+ .ribbon button,.ribbon .allnew{font-size:.78rem;padding:.46rem .43rem}
+ .readback li{padding-left:1.95rem}
+ .readback li::before{left:.2rem;font-size:.71rem}
+ .readback code{font-size:.77rem}
+ .readback output{font-size:.82rem}
+ .toolbar .group{flex-wrap:wrap}
+}
+@media(max-width:1090px){
+ #entry{grid-template-columns:minmax(0,1fr)}
+ aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem}
+ .bar .group{gap:.8rem}
+}
+@media(max-width:770px){
+ body{background:var(--paper)}
+ .bar{padding:.65rem 1rem}
+ .brand{font-size:1.4rem}
+ .bar .group{width:100%;justify-content:space-between;gap:.36rem}
+ .bar .group a,.bar .group button{font-size:.77rem}
+ #layout{display:block;height:auto}
+ .index{border:0}
+ .filters{padding:.55rem 1rem}
+ .filters label.kicker{display:none}
+ #list{max-height:36dvh}
+ .toolbar{padding:.6rem 1rem}
+ #folio{overflow:visible}
+ #entry{padding:1.18rem 1rem}
+ .input{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.46fr);gap:.45rem}
+ .result output{max-width:9ch;font-size:1rem}
+ .lead,.copy{font-size:1.12rem}
+ .dialoghead{padding:.7rem}
+ #evidence{padding:.75rem}
+}
+@media(min-width:771px){#toggle{display:none}#list[hidden]{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.plateNav,.balance,.pairlist,.plates{display:grid;gap:.62rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.05rem 0}
+.plateNav{grid-template-columns:1fr auto 1fr;align-items:center}
+.plate,.plate img,.lesson{display:block;width:100%;height:auto}
+.plate{cursor:zoom-in;border:1px solid var(--line);background:#fff;padding:.4em;margin:1em 0}
+#expand{max-width:98vw;width:78rem;padding:.6rem}
+#expand img{display:block;width:100%;max-height:83vh;object-fit:contain}
+#balance{margin:1.5rem 0}
+#balance .outline[aria-pressed=true]{color:white;background:var(--green)}
+.balance{grid-template-columns:repeat(3,minmax(0,1fr));color:var(--ink);font-size:.8rem}
+.balance span{display:grid;background:var(--desk);padding:.7rem 1rem;border-top:3px solid var(--line)}
+.balance span:first-child{border-color:var(--rust)}
+.balance span:last-child{border-color:var(--green)}
+.balance strong{font:2.5rem var(--book)}
+.term{font-weight:600;color:var(--green);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pair{padding:.58rem .1rem;border-bottom:1px solid var(--line);font-size:.92rem}
+@media(max-width:650px){.pairlist,.plates{grid-template-columns:1fr}.balance span{padding:.5rem}.plateNav button{font-size:.7rem}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="brand"><svg width="39" height="36" viewBox="0 0 44 40" fill="none" stroke="#b7efd5" stroke-width="1.6" aria-hidden="true">
+  <path d="M3 8h26v27H3zM15 3h26v26H15zM3 8l12-5M29 8l12-5M3 35l12-6M29 35l12-6"/>
+  <circle cx="15" cy="29" r="3.5" fill="#f3ae73" stroke="none"/></svg>AΩD <span id="edition">Main in a|Ω · R07</span></div>
+  <div class="group">
+    <span id="live" aria-live="polite" hidden style="font: .8rem var(--mono);color:#b7efd5"></span>
+    <button id="self" hidden>Read the paper’s own links</button>
+    <button id="pictures">Figures</button>
+    <button id="save">Save AOD.ao</button>
+    <button class="open" data-atlas>Open tesseract ↗</button>
+  </div>
+</header>
+<div id="layout">
+<nav aria-label="Manuscript index" class="index">
+  <div class="filters">
+    <label class="kicker" for="search">Find a passage</label>
+    <input type="search" id="search" placeholder="Search names, facts or text" aria-label="Find a passage">
+    <div class="group"><select id="unit" aria-label="Unit"></select><select id="type" aria-label="Kind">
+    <option value="study">Studies</option>
+    <optgroup label="Study basis"><option value="basis-native">Native studies</option><option value="basis-identity">Identities</option><option value="basis-conditional">Conditional studies</option><option value="basis-model">Models</option></optgroup>
+    <optgroup label="Equation blocks"><option value="unlinked">Equation readings</option><option value="linked">R05 · With studies</option></optgroup><option value="concept">Concepts</option><option value="native">Scenes</option>
+    <optgroup label="Manuscript" id="types"></optgroup><option value="figure">Figures</option><option value="table">Tables</option><option value="equation">Equations</option>
+    <option value="text">Text</option><option value="resource">Resources</option><option value="">All kinds</option>
+    </select></div>
+    <div id="readFilters" hidden>
+      <div class="group">
+        <div><label class="kicker" for="prior">In R06</label><select id="prior"></select></div>
+        <div><label class="kicker" for="reach">Inputs now</label><select id="reach"></select></div>
+      </div>
+      <div class="group">
+        <div><label class="kicker" for="focus">Scope</label><select id="focus"></select></div>
+        <div><label class="kicker" for="basis">Basis</label><select id="basis"></select></div>
+      </div>
+    </div>
+    <div class="count"><span id="count" aria-live="polite"></span><button id="reset">Clear filters</button><button id="toggle" aria-controls="list">Show list</button></div>
+  </div>
+  <div id="list" tabindex="0" aria-label="Matching blocks"></div>
+</nav>
+<main id="folio">
+  <div class="toolbar">
+    <div class="group"><button id="back" disabled>← Back</button><button id="forward" disabled>Next →</button></div>
+    <div class="group"><button data-start="conditionHOne">§4 Traversal</button><button data-start="movingAccount">§5 Sweep</button><button id="appendix">Appendices</button></div>
+  </div>
+  <nav class="ribbon" aria-label="Equation readings">
+    <div class="group">
+      <button class="allnew" data-prior="both" id="revisit">R07 · Revisit</button>
+      <button data-prior="local" data-first="eq:null-axiom">Null</button>
+      <button data-browse="flux" data-first="eq:afc-stokes-used">Stokes</button>
+    </div>
+    <div class="group">
+      <button data-browse="" id="allnew">All readings</button>
+      <button data-browse="spectral" data-first="eq:fourier-transform">Spectral</button>
+      <button data-browse="observer">Observer</button>
+    </div>
+    <span class="small" id="coverage"></span>
+  </nav>
+  <div id="entry"></div>
+</main>
+</div>
+<dialog id="trace" aria-labelledby="trace-title">
+  <div class="dialoghead"><strong id="trace-title">Native observations</strong><button class="outline" data-close="trace">Close ×</button></div>
+  <div id="evidence"></div>
+</dialog>
+<dialog id="atlas" aria-labelledby="atlas-title">
+  <div class="dialoghead"><div><strong id="atlas-title">§4 · Moving observer</strong><span class="small">R04 replay over the transition scene. The §5 region study uses its own membership sets.</span></div>
+    <button class="outline" data-close="atlas">Close ×</button></div>
+  <iframe id="frame" title="Moving boundary and event histories" sandbox="allow-scripts"></iframe>
+</dialog>
+<dialog id="expand"><div class="dialoghead"><strong id="caption"></strong><button class="outline" data-close="expand">Close ×</button></div><img id="large" alt=""></dialog>
+<noscript>The offline reader needs JavaScript to display the stored native reads.</noscript>
+<script type="application/json" id="book">__AO_BOOK__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const data = JSON.parse($("book").textContent);
+const lines = data.source.split("\n"), blocks = data.blocks;
+const concepts = new Map(), studies = new Map(), labels = new Map(), units = new Map();
+const receipts = new Map();
+function rows(s){return s.split("\n").filter(Boolean).map(line => line.split("\t"))}
+for(const [kind,id,...fields] of rows(data.receipts)){
+    if(!receipts.has(id))receipts.set(id, {given:[],calc:[],check:[]});
+    receipts.get(id)[kind].push(fields);
+}
+function metadata(source){
+    const obj = {};
+    for(const m of source.matchAll(/^  (name|definition|guard|premise|limit|read) (".*")$/gm)){
+        try {obj[m[1]] = JSON.parse(m[2])}catch{}
+    }
+    return obj;
+}
+function unitName(unit){
+    return /^\d+$/.test(unit)?"§"+unit:/^[A-J]$/.test(unit)?"Appendix "+unit:unit;
+}
+function short(id){
+    return id.replace(/^(eq|fig|app|sec|subsec|tab):/,"").replace(/[-_]+/g," ").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,x=>x.toUpperCase());
+}
+for(const [i,b] of blocks.entries()){
+    b.index=i;
+    b.raw=lines.slice(b.line-1,b.last).join("\n");
+    b.group=/^(baseline|axiom|distinction|relation|motif|calculus|model|audit)$/.test(b.kind)?"concept":
+        /^(style|bibliography|layout|drawing)$/.test(b.kind)?"resource":b.kind;
+    if(b.group==="concept")concepts.set(b.id,b);
+    if(b.kind==="study")studies.set(b.id,b);
+    for(const label of b.labels)labels.set(label,b);
+    if(!units.has(b.unit))units.set(b.unit,unitName(b.unit));
+    b.meta=["study","concept","figure","table"].includes(b.group)?metadata(b.raw.split('\n"""')[0]):{};
+    const heading = b.raw.match(/^=+ (.+?)\s*<[^>]+>$/m)?.[1];
+    if(heading&&b.raw.match(/^= /m))units.set(b.unit,unitName(b.unit)+" · "+heading);
+    const prose=b.kind==="text"&&b.raw.split("\n").find(s=>/^[A-Za-z]/.test(s)&&!s.startsWith("text <"));
+    const excerpt=prose&&prose.length>65?prose.slice(0,64)+"…":prose;
+    b.title=b.meta.name||heading||excerpt||(b.group==="resource"?b.id.split("/").pop():short(b.id));
+    b.search=(b.raw+"\n"+b.title).toLowerCase();
+}
+$("unit").innerHTML='<option value="">All units</option>'+Array.from(units,([id,title])=>`<option value="${esc(id)}">${esc(title)}</option>`).join("");
+const anchors=new Set([...studies.values()].map(b=>b.anchor));
+// Every new reading belongs to an existing equation block. Only the
+// native results are shown. No formula is evaluated in this view.
+const equations=blocks.filter(b=>b.kind==="equation");
+const byEquation=new Map(equations.map(b=>[b.id,b]));
+const derived=new Map(),dependents=new Map();
+for(const r of data.derivations){
+    const b=byEquation.get(r.id);
+    if(!b||derived.has(r.id)||b.labels.some(x=>anchors.has(x)))throw Error("Unbound or repeated reading");
+    derived.set(r.id,b);
+    b.reading=r;
+    b.title=r.name;
+    b.search+="\n"+[r.name,r.id,r.scope,r.basis,r.prior,r.reach,r.premise,r.limit,r.code,...r.sources].join("\n").toLowerCase();
+    for(const input of r.uses){
+        if(!dependents.has(input))dependents.set(input,[]);
+        dependents.get(input).push(b);
+    }
+}
+const readings=equations.filter(b=>b.reading), earlier=equations.filter(b=>b.labels.some(x=>anchors.has(x)));
+if(earlier.length+readings.length!==equations.length)throw Error("Missing equation reading");
+const countsFor=(field,arr)=>arr.reduce((m,b)=>{
+    const key=b.reading[field];
+    m.set(key,(m.get(key)||0)+1);
+    return m;
+},new Map());
+const descriptions=new Map([
+    ["native","A read of committed observations in this scope."],
+    ["definition","A check of structure or notation under the stated definition."],
+    ["conditional","The result depends on the stated inputs and restrictions."],
+    ["identity","An exact equality in the stated algebra or finite domain."],
+    ["model","A calculation under the selected model assumptions."]
+]);
+function options(field,text){
+    const counts=countsFor(field,readings);
+    const names=Array.from(counts.keys()).sort();
+    return `<option value="">${esc(text)}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(short(n))} · ${counts.get(n)}</option>`).join("");
+}
+$("focus").innerHTML=options("scope","All scopes");
+$("basis").innerHTML=options("basis","All bases");
+const priorCounts=countsFor("prior",readings);
+const reachCounts=countsFor("reach",readings);
+const reviewed=(priorCounts.get("given")||0)+(priorCounts.get("local")||0);
+const previous=new Map([["both","Revisited"],["given","From studies"],["local","Local"]]);
+const feedsNow=new Map([["observed","Observed"],["given","Study inputs"],["local","Local"]]);
+function choices(labels,counts,first){
+    return '<option value="">'+first+'</option>'+Array.from(labels,([kind,title])=>
+        '<option value="'+kind+'">'+title+' · '+(kind==="both"?reviewed:(counts.get(kind)||0))+'</option>').join("");
+}
+$("prior").innerHTML=choices(previous,priorCounts,"All readings");
+$("reach").innerHTML=choices(feedsNow,reachCounts,"All inputs");
+$("allnew").textContent="All "+readings.length;
+$("revisit").textContent="R07 · "+reviewed+" revisited";
+$("coverage").textContent=earlier.length+" linked to studies + "+readings.length+" readings · "+equations.length+" equations";
+function priorMatches(r,kind){
+    return !kind||(kind==="both"?!!r.prior:r.prior===kind);
+}
+function selected(b,type){
+    if(type==="unlinked")return !!b.reading&&priorMatches(b.reading,$("prior").value)
+        &&(!$("reach").value||b.reading.reach===$("reach").value)
+        &&(!$("basis").value||b.reading.basis===$("basis").value)&&(!$("focus").value||b.reading.scope===$("focus").value);
+    if(type==="linked")return b.kind==="equation"&&b.labels.some(l=>anchors.has(l));
+    if(type.startsWith("basis-"))return b.kind==="study"&&b.basis===type.slice(6);
+    return !type||type===b.group;
+}
+const nav=[], start=id=>studies.get(id)?.index;
+let cursor=-1, current, visible=[];
+function ref(b,name=b.title){
+    return `<button class="related" data-go="${b.index}">${esc(name)}<small>${esc(unitName(b.unit))} · ${esc(b.reading?.basis||b.kind)}</small></button>`;
+}
+function rail(label,items){
+    return items.length?`<section class="rail"><h3>${label}</h3>${items.map(b=>ref(b)).join("")}</section>`:"";
+}
+function dependencyRail(b){
+    if(b.reading){
+        const used=b.reading.uses.map(id=>derived.get(id)).filter(Boolean);
+        const children=dependents.get(b.id)||[];
+        return `<section class="rail"><h3>Reading</h3>
+            <button class="related" data-browse="${esc(b.reading.scope)}" data-first="${esc(b.id)}">${esc(short(b.reading.scope))} · view scope</button>
+            <button class="related" data-base="${esc(b.reading.basis)}" data-first="${esc(b.id)}">${esc(short(b.reading.basis))} · view basis</button>
+        </section>`+rail("Uses earlier readings",used)+rail("Used by later readings",children);
+    }
+    if(b.kind==="study"){
+        const tied=readings.filter(x=>x.reading.sources.some(source=>source.startsWith("@"+b.id+".")));
+        if(b.id==="movingAccount")tied.unshift(derived.get("eq:stokes-audit-residual"));
+        return rail("Equation readings",[...new Set(tied)].filter(Boolean));
+    }
+    return "";
+}
+function links(b){
+    const target=labels.get(b.anchor);
+    const peers=blocks.filter(x=>x!==b&&x.anchor&&(x.anchor===b.anchor||b.labels.includes(x.anchor)));
+    const users=b.group==="concept"?blocks.filter(x=>x.requires.includes(b.id)):[];
+    const cited=Array.from(new Set(Array.from(b.raw.matchAll(/#(?:eqref|secref|figref|tabref|aod-ref)\("([^"]+)"\)/g),m=>labels.get(m[1])).filter(x=>x&&x!==b)));
+    const images=blocks.filter(x=>x.kind==="drawing"&&b.kind==="figure"&&b.raw.includes(x.id.split("/").pop()));
+    const sources=blocks.filter(x=>b.kind==="drawing"&&x.kind==="figure"&&x.raw.includes(b.id.split("/").pop()));
+    const related=({movingAccount:["stokesVector","conditionHOne"],stokesVector:["movingAccount"],conditionHOne:["movingAccount","memoryIncidence"]})[b.id]||[];
+    const badges=[...new Set(receipts.get(b.id)?.given.map(x=>data.origins[x[2]?.slice(1)]).filter(Boolean)||[])];
+    const evidence=badges.map(origin=>`<button class="related" data-read="${esc(origin)}">${esc(short(origin))} ↗<small>Observer source and records</small></button>`).join("");
+    return `<section class="rail"><h3>Location</h3>
+        <span class="small">${selfRead?"Main.ao":"AOD.ao"} · Lines ${b.line}–${b.last}</span>
+        <span class="small">${esc(b.id)}</span>
+        ${target?ref(target,b.anchor):""}</section>
+        ${dependencyRail(b)}
+        ${evidence?'<section class="rail"><h3>Read the events</h3>'+evidence+'</section>':""}
+        ${rail("Follow the argument",(Array.isArray(related)?related:[]).map(id=>studies.get(id)).filter(Boolean))}
+        ${rail("Depends on",b.requires.map(x=>concepts.get(x)).filter(Boolean))}
+        ${rail("At this passage",peers)}
+        ${rail("Uses this concept",users)}
+        ${rail("In the text",cited)}
+        ${rail("Drawing source",images)}${rail("In the paper",sources)}
+        <section class="rail"><h3>In this unit</h3>${["study","unlinked","concept","native",""].map(k=>{
+          const n=blocks.filter(x=>x.unit===b.unit&&(k==="unlinked"?!!x.reading:!k||x.group===k)).length;
+          return n?`<button class="related" data-filter="${k}">${n} ${({study:"studies",unlinked:"equation readings",concept:"concepts",native:"scenes","":"blocks"})[k]}</button>`:"";
+        }).join("")}</section>`;
+}
+function note(label,text){
+    return text?`<div class="note"><h3>${label}</h3><p>${esc(text)}</p></div>`:"";
+}
+function source(b,open=false){
+    const code=`<pre>${esc(b.raw)}</pre>`;
+    return open?code:`<details><summary>Source · ${selfRead?"Main.ao":"AOD.ao"}, line ${b.line}</summary>${code}</details>`;
+}
+function evidenceTable(id){
+    const {calc,given,check}=receipts.get(id);
+    return `<h2>Exact results</h2>${calc.map(([key,value,expr])=>
+      `<div class="result"><div><strong>${esc(key)}</strong><code>${esc(expr)}</code></div><output>${esc(value)}</output></div>`).join("")}
+      ${given.length?'<h2>Inputs</h2>':""}
+      ${given.some(([, ,v])=>v[0]==="@")?'<span class="small">Open an @fact to follow its native read.</span>':""}
+      ${given.map(([key,value,rhs])=>{
+        const name=rhs.slice(1), origin=data.origins[name];
+        const from=rhs.startsWith("@")&&origin?`<button class="jump" data-read="${esc(origin)}" data-fact="${esc(name)}">${esc(rhs)}</button>`:esc(rhs);
+        return `<div class="input"><span>${esc(key)}</span><span>${from}</span><strong>${esc(value)}</strong></div>`;
+      }).join("")}
+      <h2>Checks <small>· ${check.length}</small></h2>
+      ${check.map(([status,expr])=>`<div class="check"><b>${esc(status)}</b><code>${esc(expr)}</code></div>`).join("")}`;
+}
+const motion=rows(data.reads.transport);
+const balances=motion.filter(r=>r[0]==="balance"), passages=motion.filter(r=>r[0]==="passage");
+function account(){
+    return `<section class="transport"><div class="group">
+        <h3>§5 · Oriented incidence</h3>
+        <select id="region" aria-label="Observed region">${balances.map(([,k,region])=>`<option value="${esc(region)}" ${region==="moving"?"selected":""}>${esc(short(region))} · cut ${esc(k)}</option>`).join("")}</select>
+        </div><div id="balance"></div>
+        <button class="jump" data-read="transport">Open transport plan and records ↗</button>
+    </section>`;
+}
+function showRegion(region){
+    const record=balances.find(r=>r[2]===region);
+    if(!record)return;
+    const [,k,,count,divergence,boundary,cancelled,crossing,sweep,outward]=record;
+    const selected=passages.filter(r=>r[1]===k&&r[2]===region);
+    const members=tag=>motion.filter(r=>r[0]===tag&&r[1]===region).map(r=>esc(r[2])).join(" · ");
+    const cols=["ID","From","To","Departure","Arrival","Admitted","Crossing","Sweep","Outward"];
+    const item=(key,val)=>`<div><span>${key}</span><strong>${esc(val)}</strong></div>`;
+    $("balance").innerHTML=`<p class="small">Cut ${esc(k)} · ${esc(count)} alternatives</p><div class="values">${item("Crossing",crossing)}${item("Sweep",sweep)}${item("Outward",outward)}
+        ${item("Divergence",divergence)}${item("Boundary",boundary)}${item("Internal net",cancelled)}</div>
+        <p class="small">Outward occupancy counts crossing minus signed sweep. This scope has no independent record of emission.</p>
+        <div class="members"><div><b>Before</b>${members("regions")}</div><div><b>After</b>${members("changed")}</div></div>
+        <details><summary>Inspect ${esc(count)} passages</summary>
+        <p class="small">Departure and arrival use the old set. Admitted reads the same arrival in the new set. Amber marks a nonzero sweep.</p>
+        <div class="scroll" tabindex="0"><table><thead><tr>${cols.map(c=>"<th>"+c+"</th>").join("")}</tr></thead>
+        <tbody>${selected.map(r=>(r[10]==="0"?"<tr>":'<tr class="swept">')+r.slice(3).map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")}</tbody></table></div></details>`;
+}
+const tableFeeds=new Map([
+    ["ends","transport"],["passages","transport"],["core","transport"],["system","transport"],["moving","transport"],["exterior","transport"],
+    ["events","transition"],["ancestry","transition"],["history","returns"],
+    ["meeting","measures"],["proposals","measures"],["upperRows","measures"]
+]);
+const ledgers=new Map([
+    ["foldTimes","folds.tsv"],["towerMaps","tower.maps.tsv"],["bench","port.tsv"],["delivery","port.tsv"],["gates","gates.csv"],["screen","screen.tsv"],["operands","folds.tsv"],
+    ["receiver","recurrence.tsv"],["occurrences","recurrence.tsv"],["occurrenceAncestry","recurrence.tsv"],
+    ["leftTips","contact.tips.tsv"],["rightTips","contact.tips.tsv"]
+]);
+function sourceTag(x){
+    if(x.startsWith("@")){
+        const name=x.slice(1), target=studies.get(name.split(".")[0]);
+        if(name.includes(".")&&target)return `<button data-go="${target.index}">${esc(x)} ↗</button>`;
+        if(Object.hasOwn(data.origins,name))return `<button data-read="${esc(data.origins[name])}" data-fact="${esc(name)}">${esc(x)} ↗</button>`;
+    }
+    const file=ledgers.get(x);
+    if(file)return `<span>${esc(x)} · ${esc(file)}</span>`;
+    if(tableFeeds.has(x))return `<button data-read="${tableFeeds.get(x)}" title="Open the related native observations">${esc(x)} ↗</button>`;
+    return `<span>${esc(x)}</span>`;
+}
+function readStep([statement,result]){
+    const op=statement.split(" ")[0], isCheck=["check","verify","require"].includes(op);
+    const observe=op==="observe",long=observe||result.length>180||result.includes("\n");
+    const lines=result.trimEnd().split("\n").length;
+    const value=long?`<details><summary>${observe?"Observed rows · "+(result==="empty"?0:lines):"Expand value"}</summary>
+        <pre class="${observe?"":"wrap"}" tabindex="0">${esc(result)}</pre></details>`:`<output>${esc(result)}</output>`;
+    return `<li data-operation="${esc(op)}"${isCheck?' class="assertion"':""}><code>${esc(statement)}</code>${value}</li>`;
+}
+// Show one shortest chain to a recorded input. All direct links remain
+// available below the premise and in the dependency list.
+function inputPath(r){
+    if(r.reach==="local")return "";
+    const todo=[[r]], seen=new Set([r.id]);
+    for(const path of todo){
+        const last=path.at(-1);
+        const source=last.sources.find(x=>x.includes(".")===(r.reach==="given"));
+        if(source){
+            const steps=path.slice(1).map(x=>'<button data-go="'+derived.get(x.id).index+'">'+esc(x.name)+' ↗</button>');
+            return '<div class="tagset">'+[sourceTag(source),...steps.reverse()].join(" → ")+'</div>';
+        }
+        for(const id of last.uses){
+            if(!seen.has(id)){
+                seen.add(id);
+                todo.push([...path,derived.get(id).reading]);
+            }
+        }
+    }
+    return "";
+}
+function lineage(r){
+    if(!r.prior)return "";
+    const buttons=Array.from(previous,([key,name])=>'<button data-prior="'+key+'" data-first="'+esc(r.id)+'" aria-pressed="'+($("type").value==="unlinked"&&$("prior").value===key)+'">'+
+        (key==="both"?"All "+reviewed:priorCounts.get(key)+" "+name.toLowerCase())+'</button>').join("");
+    const before=r.prior==="given"?"This reading used earlier study inputs in R06.":"This reading used only local declarations in R06.";
+    const now=r.reach==="observed"?"An observation now enters the calculation. The stated assumptions still apply.":
+        r.reach==="given"?"Its external inputs come from study premises.":"It uses local definitions and assumptions alone.";
+    return '<section class="lineage"><h3>Inputs in R06</h3><div class="revisit">'+buttons+'</div><p>'+before+' '+now+'</p>'+inputPath(r)+'</section>';
+}
+function route(b){
+    const way=[
+        [derived.get("eq:null-axiom"),"Null","N ≡ ∞ ≡ χ names the unmarked baseline. There are no distinctions, edges or transitions."],
+        [concepts.get("distinction"),"Distinction","Declare a finite family V and choose R ⊆ V. Its complement contains the distinguished sites outside the cut."],
+        [studies.get("memoryIncidence"),"AFC flux","Choose a memory p and a stochastic kernel P. Subtract reverse mass from forward mass to obtain φᵢⱼ = pᵢPᵢⱼ − pⱼPⱼᵢ."],
+        [derived.get("eq:afc-stokes-used"),"Stokes","Sum the signed flux from each site in R. Each internal pair cancels its reverse. Self-flux vanishes. Only crossings to the complement remain."],
+        [derived.get("eq:stokes-audit-residual"),"Omitted edge","Remove one outward contribution while keeping the vertex totals. The residual measures the missing contribution."]
+    ].filter(([target])=>target);
+    const active=way.find(([target])=>target===b);
+    if(!active&&b.id!=="movingAccount")return "";
+    const steps=way.map(([target,label])=>target===b?'<b aria-current="step">'+label+'</b>':'<button data-go="'+target.index+'">'+label+'</button>').join("");
+    return '<nav class="route" aria-label="From Null to the cut"><h3>From Null to the cut</h3><div class="group">'+steps+'</div>'+(active?'<p>'+active[2]+'</p>':"")+'</nav>';
+}
+// The toggles choose among native rows. Neither cut numbers nor flux
+// values are inferred from button order or recomputed in the browser.
+function cutLab(reading){
+    const table=(statement,width)=>{
+        const found=reading.results.filter(([s])=>s===statement);
+        if(found.length!==1)return [];
+        return found[0][1].split("\n").map(row=>row.split("  ")).filter(row=>row.length===width);
+    };
+    const regions=table("observe regions k cut before inside",4);
+    const totals=table("observe agreements k cut members volume internal outgoing",6);
+    const alternate=table("observe reversedMemory k cut volume altVolume altSurface",5);
+    const times=[...new Set(regions.map(row=>row[0]))];
+    const sites=[...new Set(regions.map(row=>row[2]))];
+    const unavailable='<p class="small">No matching cut record is available.</p>';
+    $("cutLab").innerHTML=unavailable;
+    if(!times.length||!sites.length||!totals.length)return;
+    $("cutLab").innerHTML='<div class="group"><h3>AFC · Choose a cut</h3><label>Frame k<select id="cutTime">'+
+        times.map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join("")+'</select></label></div>'+
+        '<div class="group sites"><span class="small">Include in R</span>'+sites.map((v,i)=>
+        '<label><input type="checkbox" id="cutSite'+i+'">'+esc(v)+'</label>').join("")+'</div>'+
+        '<div id="cutResult" aria-live="polite"></div>';
+    const time=$("cutTime"), toggles=sites.map((v,i)=>$("cutSite"+i));
+    function show(){
+        const records=regions.filter(([k])=>k===time.value);
+        const cuts=[...new Set(records.map(row=>row[1]))].filter(cut=>{
+            const rows=records.filter(row=>row[1]===cut);
+            return rows.length===sites.length&&sites.every((vertex,i)=>
+                rows.some(([, ,v,flag])=>vertex===v&&flag===(toggles[i].checked?"1":"0")));
+        });
+        const matches=totals.filter(([k,cut])=>k===time.value&&cut===cuts[0]);
+        if(cuts.length!==1||matches.length!==1){$("cutResult").innerHTML=unavailable;return}
+        const [,cut,n,volume,internal,outgoing]=matches[0];
+        const field=(title,value)=>'<div><span>'+title+'</span><strong>'+esc(value)+'</strong></div>';
+        const alt=alternate.filter(([k,c])=>k===time.value&&c===cut);
+        const comparison=alt.length===1&&alt[0][2]===volume?
+            '<div class="values uniform">'+field("Divergence sum",alt[0][3])+field("Cut flux",alt[0][4])+'</div>':unavailable;
+        $("cutResult").innerHTML='<p class="weight">Equal weight per prefix</p><div class="values">'+field("Divergence sum",volume)+field("Internal net",internal)+
+            field("Cut flux",outgoing)+'</div><p class="weight">Equal weight per site</p><p class="small">Change the memory p and keep the same transition kernel P.</p>'+
+            comparison+'<p class="small">Cut '+esc(cut)+' · '+esc(n)+' of '+sites.length+
+            ' sites in R · Recorded by a|Ω</p>';
+    }
+    time.value=times.at(-1);
+    time.onchange=show;
+    toggles.forEach((input,i)=>{input.checked=i===0;input.onchange=show});
+    show();
+}
+function derivation(b){
+    const r=b.reading;
+    const inFilter=$("type").value==="unlinked"&&visible.includes(b);
+    const deck=inFilter?visible:readings;
+    const pos=deck.indexOf(b);
+    const step=(to,l)=>`<button class="outline" ${to?'data-go="'+to.index+'"':"disabled"}>${l}</button>`;
+    const inputs=r.sources.length?`<h3>Direct inputs</h3><div class="tagset">${r.sources.map(sourceTag).join("")}</div>`:"";
+    return `<section id="derivation" aria-label="R07 equation reading">
+      <div class="derivehead"><span>${esc(short(r.scope))} · ${pos+1} / ${deck.length}</span>
+        <div class="group">${step(deck[pos-1],"← Prior reading")}${step(deck[pos+1],"Next reading →")}</div>
+      </div>
+      ${lineage(r)}
+      <h3>Premise</h3><p class="lead reading-note">${esc(r.premise)}</p>
+      <details><summary>Equation source · ${selfRead?"Main.ao":"AOD.ao"}, line ${b.line}</summary><pre class="equation-source" tabindex="0">${esc(b.raw)}</pre></details>
+      <details><summary>Read a|Ω · ${esc(r.scope)}.ao</summary><pre tabindex="0">${esc(r.code)}</pre></details>
+      ${inputs}
+      <h2>Derivation · ${esc(r.checks)} ${r.checks===1?"check":"checks"}</h2>
+      <p class="small">${esc(descriptions.get(r.basis)||r.basis)}</p>
+      <ol class="readback">${r.results.map(readStep).join("")}</ol>
+      ${note("Scope of this result",r.limit)}
+    </section>`;
+}
+// Optional press assets. The live reader can operate on the native record alone.
+const plates = {}; // R08_PRINT
+const selfRead = blocks.find(b=>b.kind==="inspect");
+const figures = blocks.filter(b=>b.kind==="figure");
+if(selfRead){
+    selfRead.title="A cut through this paper";
+    $("self").hidden=false;
+    $("self").onclick=()=>openBlock(selfRead.index);
+    $("edition").textContent="Main in a|Ω · R08";
+    $("save").textContent="Save Main.ao";
+    $("types").innerHTML='<option value="inspect">The paper reads itself</option>';
+}
+$("pictures").onclick=()=>{filter("","figure");openBlock(figures[0]?.index)};
+function observed(name){
+    const result=(data.inspections||[]).flatMap(x=>x.results).find(([stmt])=>stmt.startsWith("observe "+name+" "))?.[1];
+    return !result||result==="empty"?[]:result.split("\n").map(s=>s.split("  "));
+}
+function termLink(key){
+    const b=concepts.get(key);
+    return b?'<button class="term" data-go="'+b.index+'">'+esc(b.title)+'</button>':esc(key);
+}
+function balance(stage){
+    const cuts=observed("cuts"),row=cuts.find(r=>r[0]===stage)||cuts[0];
+    if(!row)return "";
+    const [key,members,inner,exits,entries,net]=row;
+    const buttons=cuts.map(([label])=>'<button class="outline" data-stage="'+esc(label)+'" aria-pressed="'+(label===key)+'">'+esc(short(label))+'</button>').join("");
+    const pairs=observed("edges"), groups=[[],[],[]];
+    for(const [a,b,i,j] of pairs){
+        if(i===key||j===key)groups[i===j?1:i===key?2:0].push([a,b]);
+    }
+    const names=["Enter","Internal","Leave"];
+    function edges(which){
+        return '<details><summary>'+names[which]+' · '+groups[which].length+'</summary>'+groups[which].map(([a,b])=>'<div class="pair">'+termLink(a)+' → '+termLink(b)+'</div>').join("")+'</details>';
+    }
+    return '<div class="group">'+buttons+'</div><div class="balance"><span>Enter <strong>'+esc(entries)+'</strong></span><span>Internal <strong>'+esc(inner)+'</strong></span><span>Leave <strong>'+esc(exits)+'</strong></span></div>'+
+        '<p class="lead">'+esc(members)+' declarations. Each internal arrow contributes +1 and −1. The net outward count is <b>'+esc(exits)+' − '+esc(entries)+' = '+esc(net)+'</b>.</p>'+[0,1,2].map(edges).join("");
+}
+function selfPanel(){
+    const intro='<p class="lead">A prerequisite points to the declaration using it. Choose a group as the inside and follow any arrow to its source.</p>';
+    const pairs=observed("dependencies").map(([a,b])=>'<div class="pair">'+termLink(a)+' → '+termLink(b)+'</div>').join("");
+    const visuals=figures.map((b,i)=>'<button class="related" data-go="'+b.index+'"><small>'+esc(unitName(b.unit))+' · Figure '+(i+1)+'</small>'+esc(b.title)+'</button>').join("");
+    return intro+'<section id="balance" aria-live="polite">'+balance("motif")+'</section>'+
+        '<h2>Motif order</h2><p class="small">Direct links between motifs in source order. Each prerequisite precedes the declaration that uses it.</p><div class="pairlist">'+pairs+'</div>'+
+        '<h2>Figures in Main</h2><div class="plates">'+visuals+'</div><h2>Read the checks</h2>'+
+        data.inspections.map(r=>'<details><summary>'+esc(r.name)+'</summary><p>'+esc(r.premise)+'</p><ol class="readback">'+r.results.map(readStep).join("")+'</ol>'+note("Scope",r.limit)+'</details>').join("");
+}
+function picture(b){
+    const n=figures.indexOf(b),url=plates[b.id];
+    const move=(i,title)=>figures[i]?'<button class="outline" data-go="'+figures[i].index+'">'+title+'</button>':"";
+    const image=url?'<button class="plate" data-enlarge="'+b.index+'"><img id="plateImage" alt="'+esc(b.meta.read)+'"> </button>':"";
+    return '<div class="plateNav">'+move(n-1,"← Previous")+'<span class="kicker">Figure '+(n+1)+' / '+figures.length+'</span>'+move(n+1,"Next →")+'</div>'+image;
+}
+function manualExample(){
+    const m=plates.example;
+    if(!m)return "";
+    return '<section><h2>Manual I · Which return?</h2><p class="lead">Follow the two paths to cut five. The visible vertices agree. The hinge carries a different history.</p><img class="lesson" alt="Two histories grouped by visible path with distinct return flags" id="lessonImage"><p class="small">Each parent gives three equally weighted continuations. Given arrival at 0001, read the fraction that certify a fresh return.</p>'+
+    m.values.map(([id,count,hits,q])=>'<div class="pair">Parent '+esc(id)+' · '+esc(hits)+' of '+esc(count)+' → <strong>'+esc(q)+'</strong></div>').join("")+
+    '<details><summary>Manual I · a|Ω source</summary><pre>'+esc(m.source)+'</pre></details></section>';
+}
+function passage(b){
+    const m=b.meta;
+    const badge=b.reading?"R07 · "+b.reading.basis:b.kind==="study"?b.basis+" study":b.kind==="native"?"scene · "+b.basis:b.kind;
+    const title=`<div class="badge"><b class="${(b.reading?["conditional","model"].includes(b.reading.basis):b.kind==="study"&&b.basis!=="native")?"assumed":""}">${esc(badge)}</b>
+        <span class="kicker">${esc(units.get(b.unit))}</span></div><h1 id="heading" tabindex="-1">${esc(b.title)}</h1>`;
+    const lead=m.premise||m.definition||m.read;
+    let body=lead?`<p class="lead">${esc(lead)}</p>`:"";
+    switch(b.group){
+      case "inspect":body+=selfPanel()+source(b);break;
+      case "figure":body=picture(b)+body+source(b);break;
+      case "study":
+        if(b.id==="conditionHOne")body+=manualExample();
+        if(b.id==="movingAccount")body+=account();
+        if(b.id==="stokesVector")body+=`<p class="note"><button class="jump" data-start="movingAccount">Compare with §5 moving occupancy →</button></p>`;
+        if(b.id==="movingAccount")body+='<p class="small">The study below always uses the moving set. Change the selector above to compare its complementary and fixed regions.</p>';
+        body+=evidenceTable(b.id)+note("Scope of this result",m.limit)+source(b);
+        break;
+      case "concept":if(["baseline","axiom"].includes(b.kind))body+='<p class="small">This starting convention adds no event to the carrier.</p>';body+=note("Guard",m.guard)+source(b);break;
+      case "native":
+        body+='<span class="small">Native scene in the manuscript</span>'+source(b,true);
+        for(const origin of (b.id==="motion"?["measures","transport"]:b.id==="transition"?["transition","returns"]:b.basis.startsWith("prefix")?["returns"]:["measures"])){
+            body+=`<button class="related" data-read="${origin}">Read ${esc(origin)} records ↗</button>`;
+        }
+        if(b.id==="transition")body+='<button class="action" data-atlas>Open tesseract ↗</button>';
+        break;
+      case "equation":
+        body+=b.reading?derivation(b):'<p class="small">R05 · Follow the attached studies to inspect their premises and checks.</p>'+source(b,true);
+        break;
+      case "text":{
+        const content=b.raw.split("\n").slice(1,-1).join("\n").trim();
+        body+='<span class="small">Manuscript text with inline Typst</span><div class="manuscript">'+esc(content)+'</div>'+source(b);
+        break;
+      }
+      default:
+        body+='<span class="small">Publication source · '+(b.group==="resource"?"resource":"display")+'</span>'+source(b,true);
+    }
+    const cut=b.id==="eq:afc-stokes-used"&&b.reading?'<section class="cutlab" id="cutLab" aria-label="AFC cut records"></section>':"";
+    return title+route(b)+cut+body+`<div class="steps"><button data-go="${b.index-1}" ${b.index===0?"disabled":""}>← Previous block</button>
+        <button data-go="${b.index+1}" ${b.index===blocks.length-1?"disabled":""}>Next block →</button></div>`;
+}
+function detailsFor(origin,fact){
+    const trace=data.reads[origin];
+    const plan=data.plans[origin];
+    const line=fact?plan.split("\n").find(l=>l.trim().startsWith("fact "+fact+" ")):"";
+    $("trace-title").textContent=short(origin)+" · Native observations";
+    $("evidence").innerHTML=`${fact?`<h2>@${esc(fact)} = ${esc(data.facts[fact])}</h2><pre>${esc(line||"")}</pre>`:""}
+      <details><summary>Read the a|Ω observer</summary><pre>${esc(plan)}</pre></details>
+      <label class="kicker" for="record">Find an event, relation or value</label>
+      <input type="search" id="record" placeholder="Filter all native records">
+      <span class="small" id="matches"></span>
+      <pre id="rows" tabindex="0"></pre>`;
+    const all=trace.split("\n").filter(Boolean);
+    const display=()=>{
+        const query=$("record").value.trim().toLowerCase();
+        const selected=all.filter(s=>s.toLowerCase().includes(query));
+        $("rows").innerHTML=selected.map(s=>fact&&s.startsWith("fact\t"+fact+"\t")?"<mark>"+esc(s)+"</mark>":esc(s)).join("\n");
+        $("matches").textContent=selected.length+" of "+all.length+" records";
+        $("rows").scrollTop=0;
+    };
+    $("record").value="";
+    $("record").oninput=display;
+    display();
+    $("trace").showModal();
+    $("trace").scrollTop=0;
+    const focus=$("rows").querySelector("mark");
+    if(focus)$("rows").scrollTop=Math.max(0,focus.offsetTop-$("rows").offsetTop-$("rows").clientHeight/2);
+}
+function list(scroll=false){
+    const unit=$("unit").value, type=$("type").value, query=$("search").value.trim().toLowerCase();
+    $("readFilters").hidden=type!=="unlinked";
+    visible=blocks.filter(b=>(!unit||unit===b.unit)&&selected(b,type)&&b.search.includes(query));
+    $("count").textContent=visible.length+" of "+(type==="unlinked"?readings.length:type==="linked"?earlier.length:blocks.length);
+    $("list").innerHTML=visible.map(b=>`<button class="item" data-go="${b.index}" ${b===current?'aria-current="page"':""}><small>${esc(unitName(b.unit))} · ${esc(b.reading?.basis||b.basis||b.kind)}</small>${esc(b.title)}</button>`).join("")||'<p class="empty">No matches. Clear filters to search the whole paper.</p>';
+    if(scroll){
+        const active=$("list").querySelector("[aria-current]");
+        if(active)active.scrollIntoView({block:"nearest"});
+    }else $("list").scrollTop=0;
+}
+function expanded(show){
+    $("list").hidden=!show;
+    $("toggle").setAttribute("aria-expanded",String(show));
+    $("toggle").textContent=show?"Hide list":"Show list";
+}
+function filter(unit,type){
+    $("prior").value=$("reach").value=$("focus").value=$("basis").value="";
+    $("search").value="";
+    $("type").value=type;
+    $("unit").value=unit;
+    expanded(true);
+    list(true);
+}
+function openBlock(i,remember=true){
+    const b=blocks[i];
+    if(!b)return;
+    if(!visible.includes(b))filter("",b.reading?"unlinked":b.group);
+    current=b;
+    if(remember){
+        if(nav[cursor]?.i!==i){
+            nav.splice(cursor+1);
+            nav.push({i});
+            cursor=nav.length-1;
+        }
+        nav[cursor].filters=Object.fromEntries(["type","unit","search","focus","basis","prior","reach"].map(k=>[k,$(k).value]));
+    }
+    $("back").disabled=cursor<1;
+    $("forward").disabled=cursor>=nav.length-1;
+    $("entry").innerHTML="<article>"+passage(b)+"</article><aside>"+links(b)+"</aside>";
+    if(b.kind==="figure"&&plates[b.id])$("plateImage").src=plates[b.id];
+    if(b.id==="conditionHOne"&&plates.example)$("lessonImage").src=plates.example.image;
+    if(b.id==="eq:afc-stokes-used"&&b.reading)cutLab(b.reading);
+    if(b.id==="movingAccount"){
+        showRegion("moving");
+        $("region").onchange=()=>showRegion($("region").value);
+    }
+    expanded(false);
+    list(true);
+    $("folio").scrollTop=0;
+    if(nav.length>1){
+        $("heading").focus({preventScroll:true});
+        if(matchMedia("(max-width:770px)").matches)$("folio").scrollIntoView({block:"start"});
+    }
+}
+document.addEventListener("click",event=>{
+    const button=event.target.closest("button");
+    if(!button||button.disabled)return;
+    const d=button.dataset;
+    if(d.browse!=null||d.base!=null||d.prior!=null||d.reach!=null){
+        filter("","unlinked");
+        $("prior").value=d.prior||"";
+        $("reach").value=d.reach||"";
+        $("focus").value=d.browse||"";
+        $("basis").value=d.base||"";
+        list();
+        const target=visible.find(b=>b.id===d.first)||visible[0];
+        if(target)openBlock(target.index);
+    }
+    if(d.stage&&current===selfRead)$("balance").innerHTML=balance(d.stage);
+    if(d.enlarge!=null){const item=blocks[Number(d.enlarge)];if(item&&plates[item.id]){$("large").src=plates[item.id];$("large").alt=item.meta.read;$("caption").textContent=item.title;$("expand").showModal()}}
+    if(d.go!=null)openBlock(Number(d.go));
+    if(d.start)openBlock(start(d.start));
+    if(d.read)detailsFor(d.read,d.fact);
+    if(d.close)$(d.close).close();
+    if(d.atlas!=null){
+        if(!$("frame").srcdoc)$("frame").srcdoc=data.atlas;
+        $("atlas").showModal();
+    }
+    if(d.filter!=null){
+        filter(current.unit,d.filter);
+        if(matchMedia("(max-width:770px)").matches)$("search").scrollIntoView({block:"start"});
+    }
+});
+function revisit(index){
+    const entry=nav[index];
+    if(!entry)return;
+    cursor=index;
+    for(const [key,value] of Object.entries(entry.filters))$(key).value=value;
+    list();
+    openBlock(entry.i,false);
+}
+$("back").onclick=()=>revisit(cursor-1);
+$("forward").onclick=()=>revisit(cursor+1);
+$("appendix").onclick=()=>openBlock(blocks.find(b=>b.unit==="A"&&b.kind==="study")?.index??blocks.find(b=>b.unit==="A")?.index);
+$("toggle").onclick=()=>expanded($("list").hidden);
+$("reset").onclick=()=>filter("","");
+$("type").onchange=()=>{
+    $("prior").value=$("reach").value=$("focus").value=$("basis").value="";
+    expanded(true);
+    list();
+};
+$("prior").onchange=$("reach").onchange=$("unit").onchange=$("focus").onchange=$("basis").onchange=()=>{expanded(true);list()};
+$("search").oninput=()=>{expanded(true);list()};
+$("save").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([data.source],{type:"text/plain;charset=utf-8"}));
+    a.download=selfRead?"Main.ao":"AOD.ao";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+if(typeof ResizeObserver!=="undefined"){
+    new ResizeObserver(()=>document.documentElement.style.setProperty("--bar",$("bar").offsetHeight+"px")).observe($("bar"));
+}
+let first=start("movingAccount")??start("conditionHOne")??0;
+if(blocks.some(b=>b.kind==="baseline")&&derived.has("eq:null-axiom")){
+    first=derived.get("eq:null-axiom").index;
+    filter("","unlinked");
+    $("prior").value="local";
+    list();
+}
+if(data.live){
+    const status=$("live");
+    status.hidden=false;
+    status.textContent="Live · verified";
+    const key=b=>b.kind+"/"+b.id;
+    const keep=blocks.find(b=>"#"+encodeURIComponent(key(b))===location.hash);
+    if(keep)first=keep.index;
+    async function poll(){
+        try{
+            const response=await fetch("/changes?since="+data.rev,{cache:"no-store"});
+            if(response.status===200){
+                const change=await response.json();
+                if(change.rev!==data.rev){
+                    history.replaceState(null,"","#"+encodeURIComponent(key(current)));
+                    location.reload();
+                    return;
+                }
+            }
+            status.textContent=response.status===503?"Edit rejected · last verified read":response.ok?"Live · verified":"Offline · last verified read";
+        }catch{status.textContent="Offline · last verified read"}
+        setTimeout(poll,650);
+    }
+    setTimeout(poll,650);
+}
+openBlock(first);
+</script>
+</body>
+</html>

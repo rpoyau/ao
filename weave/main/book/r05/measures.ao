@@ -1,0 +1,92 @@
+// Four independent declarations in Main. Every fact here is a read.
+scope measures
+  // A proposed pair only counts once. Keep the receiver's own return cut.
+  relation identities = proposals fold by map leftId rightId count as occurrences
+  check identities occurrences == 1
+  relation certified = proposals where returned == 1
+  check certified certificate == endCut
+  check certified vertex == 0
+  relation unclosed = proposals where returned == 0
+  check unclosed vertex != 0
+  observe proposals map id k leftId rightId endCut vertex returned
+  fact foldAttempts = count proposals
+  fact foldClosed = count certified
+
+  // Identify the upper map by its two actual inner outputs.
+  relation carried = lifts matching lifts on ownerA=outer
+  relation upper = carried matching lifts on ownerB=outer
+  relation mapCuts = tower fold by map k count as occurrences
+  check mapCuts occurrences == 1
+  check tower closed >= 0
+  check tower open >= 0
+  check tower attempts == open + closed
+  relation upperRows = tower matching upper on map
+  observe upperRows map k attempts closed open
+  relation upperTotals = upperRows fold by map sum attempts as total sum closed as certified
+  fact upperAttempts = upperTotals.total
+  fact upperClosed = upperTotals.certified
+
+  // Alternatives carry their multiplicity. Outward is independently emitted.
+  check occupancy weight > 0
+  check occupancy outward == cross - sweep
+  relation crossed = occupancy calc cx = cross * weight
+  relation swept = crossed calc sw = sweep * weight
+  relation reported = swept calc net = outward * weight
+  relation totals = reported fold by region sum cx as flux sum sw as motion sum net as outward sum weight as paths
+  relation windows = totals link domains on region take start endCut endpoints
+  check windows paths == endpoints
+  observe windows region start endCut flux motion outward paths
+  relation inside = regions link windows on moving=region take start endCut flux motion outward paths
+  relation paired = inside link windows on exterior=region take otherStart=start otherEnd=endCut otherFlux=flux otherMotion=motion otherNet=outward otherPaths=paths
+  check paired start == otherStart
+  check paired endCut == otherEnd
+  check paired paths == otherPaths
+  check paired flux + otherFlux == 0
+  check paired motion + otherMotion == 0
+  check paired outward + otherNet == 0
+  fact movingCross = paired.flux
+  fact movingSweep = paired.motion
+  fact movingOutward = paired.outward
+  fact movingExterior = paired.otherNet
+  fact movingCount = paired.paths
+
+  // A shared contact needs both words at the same cut. A first return
+  // establishes an origin and cannot also count as a recurrence.
+  relation aTotals = leftTips fold by row count as returnsA
+  relation bTotals = rightTips fold by row count as returnsB
+  relation shared = leftTips matching rightTips on row tip
+  relation hits = shared fold by row count as contacts
+  relation leftRead = witnesses link aTotals on row take returnsA
+  relation both = leftRead link bTotals on row take returnsB
+  relation meeting = both link hits on row take contacts
+  check meeting returnsA == beatsA + 1
+  check meeting returnsB == beatsB + 1
+  check meeting contacts >= 2
+  check meeting lag == beatsA - beatsB
+  check meeting attention == pressure * lag
+  check meeting after - before == applied * lag
+  observe meeting row k left right contacts beatsA beatsB pressure lag attention applied before after
+
+  // The first native comparison and its actual next-cut continuation.
+  relation comparisons = meeting where applied == 0
+  relation source = comparisons first row
+  relation current = source link shared on row k=tip take span
+  relation updates = meeting where applied == 1
+  relation successor = current link updates on left=parentA right=parentB take later=k prior=before next=after
+  check successor later == k + 1
+  check successor after == prior
+  check successor next - prior == lag
+  relation interval = exposure calc width = hi - lo
+  fact contactWidth = interval.width
+  fact contactSpan = current.span
+  fact contactCut = current.k
+  fact contactLeft = current.beatsA
+  fact contactRight = current.beatsB
+  fact contactCount = current.contacts
+  fact contactPressure = current.pressure
+  fact contactLag = current.lag
+  fact contactAttention = current.attention
+  fact responseCut = successor.later
+  fact responseBefore = successor.prior
+  fact responseAfter = successor.next
+end

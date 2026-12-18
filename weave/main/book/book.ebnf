@@ -1,0 +1,58 @@
+(* Weave 05. UTF-8, LF. Each header occupies one line. Metadata and
+   calculations are indented by two spaces. A triple quote on its own line
+   terminates a literal. Empty lines between declarations are ignored.
+   The profile fixes the unit order to Book, Title, Abstract, 1..7, A..J,
+   Resources and whitelists the output paths in publication.py. *)
+paper       = "paper AOD in a|Ω", LF, units, resources, "end paper", LF ;
+units       = unit, { unit } ;
+unit        = "unit ", unitName, LF, { manuscript | concept | native | study | inspection } ;
+(* Optional and unique within Book. The literal holds a scope manuscript
+   in the same derive language used to read the paper's equations. *)
+inspection  = "inspect manuscript ", literalBlock ;
+manuscript  = ("text" | "equation"), key, " ", literalBlock
+            | ("figure" | "table"), key, LF, name, requires, "read", string, LF, literalBlock ;
+key         = " <", blockId, ">" ;
+literalBlock= '"""', LF, literalLines, '"""', LF ;
+resources   = "unit Resources", LF, { resource } ;
+resource    = ("drawing" | "bibliography" | "layout" | "style"),
+              " ", quotedOutputPath, " ", literalBlock ;
+concept     = stage, id, at, [ requires ], name, "definition", string,
+              "guard", string, "end" ;
+stage       = "baseline" | "axiom" | "distinction" | "relation" | "motif" |
+              "calculus" | "model" | "audit" ;
+at          = "at", "<", localTypstLabel, ">" ;
+requires    = "from", id, { ", ", id } ;
+name        = "name", string ;
+native      = "native", id, at, "via", operation,
+              [ " with localReturns" ], LF, nativeAoLines, "end" ;
+(* Only a prefix read can export localReturns. This edition uses it
+   on the recurrence unit. The body is identical in both exports. *)
+operation   = "prefix" | "witness" | "events" | "live" | "region" | "kernel" ;
+study       = "study", id, at, "as", basis, requires, name, "premise", string,
+              "limit", string, { given }, calc, { calc }, check, { check }, "end" ;
+basis       = "native" | "conditional" | "identity" | "model" ;
+given       = "given", id, ( " as ", domain, " = ", literal |
+               " = ", ( "@", id | vector ) ) ;
+domain      = "pos" | "nat" | "integer" | "positive" | "nonnegative" |
+              "share" | "sign" | "rational" ;
+vector      = "{", component, { ", ", component }, "}" ;
+component   = id, ": ", literal ;
+calc        = "calc", id, " = ", expr ;
+check       = "check", expr, compare, expr ;
+compare     = " == " | " != " | " < " | " <= " | " > " | " >= " ;
+expr        = product, { ( "+" | "-" ), product } ;
+product     = factor, { ( "*" | "/" ), factor } ;
+factor      = "-", factor | atom, [ "^", atom ] ;
+atom        = natural | id | "(", expr, ")" |
+              ( "min" | "max" ), "(", expr, ",", expr, ")" ;
+literal     = [ "+" | "-" ], natural, [ "/", positiveInteger ] ;
+natural     = "0" | positiveInteger ;
+positiveInteger = nonzeroDigit, { digit } ;
+id          = asciiLetter, { asciiLetter | digit } ;
+string      = nonEmptyJsonString ;
+(* The initial axiom may omit prerequisites. Native studies bind only @facts.
+   Powers use exact exponents in 0..64, excluding 0^0. Reduced numerator
+   and denominator must each fit 1024 bits at every operation. Named vectors
+   use the same component names for addition, subtraction and equality.
+   Scalar multiplication and division by a nonzero scalar are defined.
+   The carrier parses nativeAoLines. Nothing interpolates a read into them. *)

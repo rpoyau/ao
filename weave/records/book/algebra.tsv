@@ -1,0 +1,361 @@
+unit	study	basis	anchor	requires	inputValues	output	expression	value	allChecksPass
+1	hingeAndDwell	native	eq:hinge-grammar	hinge,steps	"{""legs"":""2"",""extra"":""1""}"	fibre	1 + extra	2	True
+1	hingeAndDwell	native	eq:hinge-grammar	hinge,steps	"{""legs"":""2"",""extra"":""1""}"	wordLength	legs + fibre	4	True
+1	reflectBranch	identity	eq:hinge-reflection-involution	reflection	"{""side"":""-1""}"	opposite	-side	1	True
+1	reflectBranch	identity	eq:hinge-reflection-involution	reflection	"{""side"":""-1""}"	restored	-opposite	-1	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	nextBit	1 - first	1	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	otherBit	1 - second	0	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	stepOne	(nextBit - first) ^ 2	1	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	stepTwo	(otherBit - second) ^ 2	1	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	sameAxis	(1 - nextBit - first) ^ 2	0	True
+1	atomicCut	identity	eq:atomic-h1	atomicStep	"{""first"":""0"",""second"":""1""}"	crossAxis	stepOne + stepTwo	2	True
+1	traversalSupport	native	eq:atomic-probability-one	atomicStep,fibreSplit	"{""total"":""396"",""hinges"":""100"",""dwells"":""68"",""hOne"":""228""}"	atomic	total - hinges - dwells	228	True
+1	traversalSupport	native	eq:atomic-probability-one	atomicStep,fibreSplit	"{""total"":""396"",""hinges"":""100"",""dwells"":""68"",""hOne"":""228""}"	fraction	hOne / total	19/33	True
+1	traversalSupport	native	eq:atomic-probability-one	atomicStep,fibreSplit	"{""total"":""396"",""hinges"":""100"",""dwells"":""68"",""hOne"":""228""}"	onAtomic	hOne / atomic	1	True
+1	ternaryProduct	identity	eq:ternary-capacity	capacity	"{""left"":""2"",""right"":""3""}"	trits	left + right	5	True
+1	ternaryProduct	identity	eq:ternary-capacity	capacity	"{""left"":""2"",""right"":""3""}"	joint	3 ^ trits	243	True
+1	ternaryProduct	identity	eq:ternary-capacity	capacity	"{""left"":""2"",""right"":""3""}"	paired	(3 ^ left) * (3 ^ right)	243	True
+2	certifiedTips	native	eq:closure-certificate	closure,bip	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""oddDwell"":""129""}"	origins	tips - beats	143	True
+2	certifiedTips	native	eq:closure-certificate	closure,bip	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""oddDwell"":""129""}"	noFresh	prefixes - tips	2357	True
+2	certifiedTips	native	eq:closure-certificate	closure,bip	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""oddDwell"":""129""}"	evenDwell	tips - oddDwell	244	True
+2	partitionPhase	native	eq:closure-phase	windowPhase,wave	"{""cycles"":""3"",""beats"":""2"",""tailCycles"":""2"",""tailBeats"":""2"",""tailOrigin"":""0""}"	headCycles	cycles - tailCycles	1	True
+2	partitionPhase	native	eq:closure-phase	windowPhase,wave	"{""cycles"":""3"",""beats"":""2"",""tailCycles"":""2"",""tailBeats"":""2"",""tailOrigin"":""0""}"	headBeats	beats - tailBeats	0	True
+2	partitionPhase	native	eq:closure-phase	windowPhase,wave	"{""cycles"":""3"",""beats"":""2"",""tailCycles"":""2"",""tailBeats"":""2"",""tailOrigin"":""0""}"	headOrigin	headCycles - headBeats	1	True
+2	cadence	native	eq:beat-reclosure	bip,segment	"{""first"":""3"",""early"":""4"",""late"":""5"",""count"":""2"",""last"":""12""}"	middle	first + early	7	True
+2	cadence	native	eq:beat-reclosure	bip,segment	"{""first"":""3"",""early"":""4"",""late"":""5"",""count"":""2"",""last"":""12""}"	finalCut	middle + late	12	True
+2	cadence	native	eq:beat-reclosure	bip,segment	"{""first"":""3"",""early"":""4"",""late"":""5"",""count"":""2"",""last"":""12""}"	mean	(last - first) / count	9/2	True
+2	cadence	native	eq:beat-reclosure	bip,segment	"{""first"":""3"",""early"":""4"",""late"":""5"",""count"":""2"",""last"":""12""}"	variance	(early - late) ^ 2 / 4	1/4	True
+2	originAndBeats	native	eq:cumulative-closure-counts	phase,bip	"{""cycles"":""3"",""beats"":""2""}"	fromPhase	max(cycles - 1, 0)	2	True
+2	originAndBeats	native	eq:cumulative-closure-counts	phase,bip	"{""cycles"":""3"",""beats"":""2""}"	originCount	cycles - beats	1	True
+2	windowOrigin	native	eq:closure-phase-window	windowPhase	"{""increment"":""2"",""localBeats"":""2"",""containsOrigin"":""0""}"	recoveredBeats	increment - containsOrigin	2	True
+2	reflectedSupport	conditional	eq:reflected-leg-bound	legModel,steps	"{""traversals"":""2"",""quantum"":""3/2""}"	support	traversals * quantum	3	True
+2	reflectedSupport	conditional	eq:reflected-leg-bound	legModel,steps	"{""traversals"":""2"",""quantum"":""3/2""}"	reference	2 * quantum	3	True
+2	legSymmetry	conditional	eq:equal-leg-factorization	legModel	"{""left"":""1"",""right"":""3"",""quantum"":""1/2""}"	outbound	left * quantum	1/2	True
+2	legSymmetry	conditional	eq:equal-leg-factorization	legModel	"{""left"":""1"",""right"":""3"",""quantum"":""1/2""}"	returning	right * quantum	3/2	True
+2	legSymmetry	conditional	eq:equal-leg-factorization	legModel	"{""left"":""1"",""right"":""3"",""quantum"":""1/2""}"	total	outbound + returning	2	True
+2	legSymmetry	conditional	eq:equal-leg-factorization	legModel	"{""left"":""1"",""right"":""3"",""quantum"":""1/2""}"	errorLeft	total - 2 * outbound	1	True
+2	legSymmetry	conditional	eq:equal-leg-factorization	legModel	"{""left"":""1"",""right"":""3"",""quantum"":""1/2""}"	errorRight	total - 2 * returning	-1	True
+3	dionPair	conditional	eq:duon-current	duon,order	"{""first"":""1"",""second"":""-1"",""pivot"":""0"",""slots"":""{a: 1, b: -1, c: 0, d: 0, e: 0}"",""hinge"":""{a: 0, b: 0, c: 1, d: 0, e: 0}"",""reflected"":""{a: 0, b: 0, c: 0, d: 1, e: -1}""}"	pair	first * slots + second * reflected	{a: 1, b: -1, c: 0, d: -1, e: 1}	True
+3	dionPair	conditional	eq:duon-current	duon,order	"{""first"":""1"",""second"":""-1"",""pivot"":""0"",""slots"":""{a: 1, b: -1, c: 0, d: 0, e: 0}"",""hinge"":""{a: 0, b: 0, c: 1, d: 0, e: 0}"",""reflected"":""{a: 0, b: 0, c: 0, d: 1, e: -1}""}"	resolved	pair + pivot * hinge	{a: 1, b: -1, c: 0, d: -1, e: 1}	True
+3	dionPair	conditional	eq:duon-current	duon,order	"{""first"":""1"",""second"":""-1"",""pivot"":""0"",""slots"":""{a: 1, b: -1, c: 0, d: 0, e: 0}"",""hinge"":""{a: 0, b: 0, c: 1, d: 0, e: 0}"",""reflected"":""{a: 0, b: 0, c: 0, d: 1, e: -1}""}"	opposite	-pair + pivot * hinge	{a: -1, b: 1, c: 0, d: 1, e: -1}	True
+3	duonChoices	model	subsec:duon-current-cell	duon,dion	"{""dionChoices"":""2"",""pivotValues"":""3"",""markerValues"":""2"",""activePositions"":""4""}"	orientedPairs	dionChoices * dionChoices	4	True
+3	duonChoices	model	subsec:duon-current-cell	duon,dion	"{""dionChoices"":""2"",""pivotValues"":""3"",""markerValues"":""2"",""activePositions"":""4""}"	duonVariants	orientedPairs * pivotValues	12	True
+3	duonChoices	model	subsec:duon-current-cell	duon,dion	"{""dionChoices"":""2"",""pivotValues"":""3"",""markerValues"":""2"",""activePositions"":""4""}"	markerStates	markerValues ^ activePositions	16	True
+3	wordDuration	conditional	eq:branch-hinge-rd	rd,steps,bip	"{""edges"":""2"",""dwell"":""1"",""gap"":""5""}"	hingeSpan	1 + dwell	2	True
+3	wordDuration	conditional	eq:branch-hinge-rd	rd,steps,bip	"{""edges"":""2"",""dwell"":""1"",""gap"":""5""}"	wordSpan	edges + hingeSpan	4	True
+3	wordDuration	conditional	eq:branch-hinge-rd	rd,steps,bip	"{""edges"":""2"",""dwell"":""1"",""gap"":""5""}"	outside	gap - wordSpan	1	True
+3	hingeReduction	identity	eq:branch-hinge-rd-symmetric	rd	"{""branch"":""4"",""hinge"":""2""}"	full	branch + hinge + branch	10	True
+3	hingeReduction	identity	eq:branch-hinge-rd-symmetric	rd	"{""branch"":""4"",""hinge"":""2""}"	reduced	2 * branch + 1	9	True
+3	hingeReduction	identity	eq:branch-hinge-rd-symmetric	rd	"{""branch"":""4"",""hinge"":""2""}"	difference	full - reduced	1	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	firstRatio	firstOrder / firstDirections	1/2	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	secondRatio	secondOrder / secondDirections	1/2	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	firstSupport	firstDirections ^ firstOrder + firstDirections	4	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	secondSupport	secondDirections ^ secondOrder + secondDirections	20	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	firstDuration	2 * firstSupport + singleHinge	9	True
+3	supportOrder	model	eq:curling-support-model	rd,supportLaw	"{""firstOrder"":""1"",""firstDirections"":""2"",""secondOrder"":""2"",""secondDirections"":""4"",""singleHinge"":""1""}"	secondDuration	2 * secondSupport + singleHinge	41	True
+3	outerProposal	native	eq:fold-outer-closure	fold	"{""attempts"":""330"",""certified"":""166"",""upperAttempts"":""21354"",""upperCertified"":""10822""}"	openAttempts	attempts - certified	164	True
+3	outerProposal	native	eq:fold-outer-closure	fold	"{""attempts"":""330"",""certified"":""166"",""upperAttempts"":""21354"",""upperCertified"":""10822""}"	upperOpen	upperAttempts - upperCertified	10532	True
+3	handedSupport	conditional	eq:omega-alpha-hinge-kernel	order,rd	"{""alpha"":""4"",""omega"":""6"",""span"":""1"",""left"":""{a: 1, b: 0, c: 0}"",""pivot"":""{a: 0, b: 1, c: 0}"",""right"":""{a: 0, b: 0, c: 1}""}"	ao	alpha * left + span * pivot + omega * right	{a: 4, b: 1, c: 6}	True
+3	handedSupport	conditional	eq:omega-alpha-hinge-kernel	order,rd	"{""alpha"":""4"",""omega"":""6"",""span"":""1"",""left"":""{a: 1, b: 0, c: 0}"",""pivot"":""{a: 0, b: 1, c: 0}"",""right"":""{a: 0, b: 0, c: 1}""}"	oa	omega * left + span * pivot + alpha * right	{a: 6, b: 1, c: 4}	True
+3	handedSupport	conditional	eq:omega-alpha-hinge-kernel	order,rd	"{""alpha"":""4"",""omega"":""6"",""span"":""1"",""left"":""{a: 1, b: 0, c: 0}"",""pivot"":""{a: 0, b: 1, c: 0}"",""right"":""{a: 0, b: 0, c: 1}""}"	aoRD	alpha + span + omega	11	True
+3	handedSupport	conditional	eq:omega-alpha-hinge-kernel	order,rd	"{""alpha"":""4"",""omega"":""6"",""span"":""1"",""left"":""{a: 1, b: 0, c: 0}"",""pivot"":""{a: 0, b: 1, c: 0}"",""right"":""{a: 0, b: 0, c: 1}""}"	oaRD	omega + span + alpha	11	True
+3	orderedReturns	native	eq:hinge-chirality-flip	flip,bip	"{""prior"":""1"",""first"":""1"",""second"":""-1"",""nativeFirst"":""0"",""nativeSecond"":""1"",""firstBip"":""1"",""secondBip"":""1""}"	changeFirst	(1 - prior * first) / 2	0	True
+3	orderedReturns	native	eq:hinge-chirality-flip	flip,bip	"{""prior"":""1"",""first"":""1"",""second"":""-1"",""nativeFirst"":""0"",""nativeSecond"":""1"",""firstBip"":""1"",""secondBip"":""1""}"	changeSecond	(1 - prior * second) / 2	1	True
+4	historyTip	native	eq:wave-update-trace	update,closure,bip	"{""tipA"":""1"",""tipB"":""0"",""beatA"":""0"",""beatB"":""0""}"	tipGap	(tipA - tipB) ^ 2	1	True
+4	historyTip	native	eq:wave-update-trace	update,closure,bip	"{""tipA"":""1"",""tipB"":""0"",""beatA"":""0"",""beatB"":""0""}"	beatGap	(beatA - beatB) ^ 2	0	True
+4	historyTip	native	eq:wave-update-trace	update,closure,bip	"{""tipA"":""1"",""tipB"":""0"",""beatA"":""0"",""beatB"":""0""}"	origins	tipA + tipB - beatA - beatB	1	True
+4	sharedReturns	native	eq:wavelet-overlap-dedup	overlap,segment	"{""left"":""1"",""right"":""2"",""shared"":""1"",""combined"":""2""}"	newOnRight	right - shared	1	True
+4	sharedReturns	native	eq:wavelet-overlap-dedup	overlap,segment	"{""left"":""1"",""right"":""2"",""shared"":""1"",""combined"":""2""}"	unique	left + newOnRight	2	True
+4	cancelledPackets	conditional	eq:packet-standing-propagating-split	packet,standing	"{""channel"":""{back: -1, out: 1}"",""scale"":""3/2"",""pressure"":""2""}"	first	pressure * scale * channel	{back: -3, out: 3}	True
+4	cancelledPackets	conditional	eq:packet-standing-propagating-split	packet,standing	"{""channel"":""{back: -1, out: 1}"",""scale"":""3/2"",""pressure"":""2""}"	second	-first	{back: 3, out: -3}	True
+4	cancelledPackets	conditional	eq:packet-standing-propagating-split	packet,standing	"{""channel"":""{back: -1, out: 1}"",""scale"":""3/2"",""pressure"":""2""}"	net	first + second	{back: 0, out: 0}	True
+4	cancelledPackets	conditional	eq:packet-standing-propagating-split	packet,standing	"{""channel"":""{back: -1, out: 1}"",""scale"":""3/2"",""pressure"":""2""}"	standing	pressure + pressure	4	True
+4	directionalDuration	model	eq:rcd-additive-realization	duration	"{""base"":""9"",""fOne"":""0"",""fTwo"":""0"",""rOne"":""1"",""rTwo"":""2""}"	forward	base + fOne + fTwo	9	True
+4	directionalDuration	model	eq:rcd-additive-realization	duration	"{""base"":""9"",""fOne"":""0"",""fTwo"":""0"",""rOne"":""1"",""rTwo"":""2""}"	reverse	base + rOne + rTwo	12	True
+4	directionalDuration	model	eq:rcd-additive-realization	duration	"{""base"":""9"",""fOne"":""0"",""fTwo"":""0"",""rOne"":""1"",""rTwo"":""2""}"	excess	reverse - forward	3	True
+4	windowClip	conditional	eq:window-clipped-rho	clip	"{""full"":""3"",""width"":""10"",""short"":""2""}"	narrow	min(full, short)	2	True
+4	windowClip	conditional	eq:window-clipped-rho	clip	"{""full"":""3"",""width"":""10"",""short"":""2""}"	wide	min(full, width)	3	True
+4	windowClip	conditional	eq:window-clipped-rho	clip	"{""full"":""3"",""width"":""10"",""short"":""2""}"	gained	wide - narrow	1	True
+4	windowClip	conditional	eq:window-clipped-rho	clip	"{""full"":""3"",""width"":""10"",""short"":""2""}"	unobserved	full - wide	0	True
+4	contactCadence	native	eq:count-comparator-realization	countLag,biz	"{""contacts"":""2"",""leftBeats"":""1"",""rightBeats"":""2"",""observedLag"":""-1""}"	rateRatio	leftBeats / rightBeats	1/2	True
+4	contactCadence	native	eq:count-comparator-realization	countLag,biz	"{""contacts"":""2"",""leftBeats"":""1"",""rightBeats"":""2"",""observedLag"":""-1""}"	reverseRatio	rightBeats / leftBeats	2	True
+4	contactCadence	native	eq:count-comparator-realization	countLag,biz	"{""contacts"":""2"",""leftBeats"":""1"",""rightBeats"":""2"",""observedLag"":""-1""}"	countLag	leftBeats - rightBeats	-1	True
+4	contactCadence	native	eq:count-comparator-realization	countLag,biz	"{""contacts"":""2"",""leftBeats"":""1"",""rightBeats"":""2"",""observedLag"":""-1""}"	reverseLag	rightBeats - leftBeats	1	True
+4	orientedOffsets	conditional	eq:relational-time	relationalTime,countLag	"{""contacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""offsetI"":""0"",""offsetJ"":""0""}"	bias	offsetI - offsetJ	0	True
+4	orientedOffsets	conditional	eq:relational-time	relationalTime,countLag	"{""contacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""offsetI"":""0"",""offsetJ"":""0""}"	countDifference	beatsI - beatsJ	-1	True
+4	orientedOffsets	conditional	eq:relational-time	relationalTime,countLag	"{""contacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""offsetI"":""0"",""offsetJ"":""0""}"	unwrapped	countDifference + bias	-1	True
+4	orientedOffsets	conditional	eq:relational-time	relationalTime,countLag	"{""contacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""offsetI"":""0"",""offsetJ"":""0""}"	reverseBias	offsetJ - offsetI	0	True
+4	orientedOffsets	conditional	eq:relational-time	relationalTime,countLag	"{""contacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""offsetI"":""0"",""offsetJ"":""0""}"	reverseLag	beatsJ - beatsI + reverseBias	1	True
+4	referenceWindow	conditional	eq:wavelet-reference-timing	biz,wavelet	"{""measured"":""0"",""reference"":""2""}"	ratio	measured / reference	0	True
+4	referenceWindow	conditional	eq:wavelet-reference-timing	biz,wavelet	"{""measured"":""0"",""reference"":""2""}"	recovered	ratio * reference	0	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	usedGap	(usedA - usedB) ^ 2	1	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	reuse	usedA * beatA + usedB * beatB	0	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	phaseA	phase + tipA	2	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	phaseB	phase + tipB	1	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	beatGap	(beatA - beatB) ^ 2	1	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	originGap	(phaseA - phaseB) - (beatA - beatB)	0	True
+4	matchedReclosure	native	subsec:duon-continuity	continuity,closure,bip	"{""phase"":""1"",""events"":""1"",""tipA"":""1"",""tipB"":""0"",""beatA"":""1"",""beatB"":""0"",""flipA"":""0"",""flipB"":""0"",""usedA"":""0"",""usedB"":""1""}"	changes	flipA + flipB	0	True
+4	historyLaws	native	subsec:duon-continuity	continuity,kernel	"{""massA"":""99"",""massB"":""86"",""hitsA"":""56"",""hitsB"":""0""}"	first	hitsA / massA	56/99	True
+4	historyLaws	native	subsec:duon-continuity	continuity,kernel	"{""massA"":""99"",""massB"":""86"",""hitsA"":""56"",""hitsB"":""0""}"	second	hitsB / massB	0	True
+4	historyLaws	native	subsec:duon-continuity	continuity,kernel	"{""massA"":""99"",""massB"":""86"",""hitsA"":""56"",""hitsB"":""0""}"	difference	first - second	56/99	True
+4	historyLaws	native	subsec:duon-continuity	continuity,kernel	"{""massA"":""99"",""massB"":""86"",""hitsA"":""56"",""hitsB"":""0""}"	residual	hitsA * massB - hitsB * massA	4816	True
+4	conditionHOne	native	eq:continuation-domain-split	fibreSplit,continuity	"{""forward"":""40"",""departures"":""40"",""rowCount"":""96"",""stayed"":""56"",""hinges"":""100"",""dwells"":""68"",""traversals"":""228"",""total"":""396""}"	baseFraction	departures / rowCount	5/12	True
+4	conditionHOne	native	eq:continuation-domain-split	fibreSplit,continuity	"{""forward"":""40"",""departures"":""40"",""rowCount"":""96"",""stayed"":""56"",""hinges"":""100"",""dwells"":""68"",""traversals"":""228"",""total"":""396""}"	observed	forward / rowCount	5/12	True
+4	conditionHOne	native	eq:continuation-domain-split	fibreSplit,continuity	"{""forward"":""40"",""departures"":""40"",""rowCount"":""96"",""stayed"":""56"",""hinges"":""100"",""dwells"":""68"",""traversals"":""228"",""total"":""396""}"	givenTraversal	forward / departures	1	True
+4	conditionHOne	native	eq:continuation-domain-split	fibreSplit,continuity	"{""forward"":""40"",""departures"":""40"",""rowCount"":""96"",""stayed"":""56"",""hinges"":""100"",""dwells"":""68"",""traversals"":""228"",""total"":""396""}"	fibreTotal	hinges + dwells	168	True
+4	atomicKernel	model	eq:admitted-kernel	kernel	"{""rowA"":""3"",""rowB"":""3"",""rowC"":""1""}"	mass	rowA + rowB + rowC	7	True
+4	atomicKernel	model	eq:admitted-kernel	kernel	"{""rowA"":""3"",""rowB"":""3"",""rowC"":""1""}"	pA	rowA / mass	3/7	True
+4	atomicKernel	model	eq:admitted-kernel	kernel	"{""rowA"":""3"",""rowB"":""3"",""rowC"":""1""}"	pB	rowB / mass	3/7	True
+4	atomicKernel	model	eq:admitted-kernel	kernel	"{""rowA"":""3"",""rowB"":""3"",""rowC"":""1""}"	pC	rowC / mass	1/7	True
+4	weightedHinge	model	eq:hinge-saturation-weighted	saturation,fibreSplit	"{""count"":""1"",""weight"":""0""}"	available	min(count, 1)	1	True
+4	weightedHinge	model	eq:hinge-saturation-weighted	saturation,fibreSplit	"{""count"":""1"",""weight"":""0""}"	mass	count * weight	0	True
+4	weightedHinge	model	eq:hinge-saturation-weighted	saturation,fibreSplit	"{""count"":""1"",""weight"":""0""}"	surplusRows	count - available	0	True
+4	branchRoles	model	eq:hinge-saturation-branch-continuation	saturation,kernel	"{""first"":""3"",""other"":""3"",""crossing"":""1""}"	total	first + crossing + other	7	True
+4	branchRoles	model	eq:hinge-saturation-branch-continuation	saturation,kernel	"{""first"":""3"",""other"":""3"",""crossing"":""1""}"	negative	(first + other) / total	6/7	True
+4	branchRoles	model	eq:hinge-saturation-branch-continuation	saturation,kernel	"{""first"":""3"",""other"":""3"",""crossing"":""1""}"	positive	crossing / total	1/7	True
+4	branchRoles	model	eq:hinge-saturation-branch-continuation	saturation,kernel	"{""first"":""3"",""other"":""3"",""crossing"":""1""}"	outShare	crossing / total	1/7	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	sourceMemory	sourceRow / total	8/33	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	conditional	forward / sourceRow	5/12	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	directedMass	sourceMemory * conditional	10/99	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	opposedMass	reverse / total	19/99	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	afcFlux	directedMass - opposedMass	-1/11	True
+5	memoryIncidence	conditional	eq:flux-types	afcFlux,boundary	"{""forward"":""40"",""reverse"":""76"",""sourceRow"":""96"",""total"":""396""}"	flippedFlux	(reverse - forward) / total	1/11	True
+5	clipEachHistory	conditional	eq:path-history-pressure	historyPressure,clip	"{""shortSpan"":""4"",""longSpan"":""9"",""width"":""7"",""weight"":""3""}"	firstVisible	min(shortSpan,width)	4	True
+5	clipEachHistory	conditional	eq:path-history-pressure	historyPressure,clip	"{""shortSpan"":""4"",""longSpan"":""9"",""width"":""7"",""weight"":""3""}"	secondVisible	min(longSpan,width)	7	True
+5	clipEachHistory	conditional	eq:path-history-pressure	historyPressure,clip	"{""shortSpan"":""4"",""longSpan"":""9"",""width"":""7"",""weight"":""3""}"	pressure	weight * (firstVisible + secondVisible)	33	True
+5	clipEachHistory	conditional	eq:path-history-pressure	historyPressure,clip	"{""shortSpan"":""4"",""longSpan"":""9"",""width"":""7"",""weight"":""3""}"	overhang	weight * (max(0,shortSpan - width) + max(0,longSpan - width))	6	True
+5	clipEachHistory	conditional	eq:path-history-pressure	historyPressure,clip	"{""shortSpan"":""4"",""longSpan"":""9"",""width"":""7"",""weight"":""3""}"	singleClip	weight * min(shortSpan + longSpan,width)	21	True
+5	pressureMotion	native	eq:b-scoped-flux-expanded	motion,pairValue	"{""k"":""9"",""next"":""10"",""contacts"":""2"",""a"":""1"",""b"":""2"",""pressure"":""9"",""signed"":""-9"",""before"":""0"",""after"":""-1""}"	lagFactor	signed / pressure	-1	True
+5	pressureMotion	native	eq:b-scoped-flux-expanded	motion,pairValue	"{""k"":""9"",""next"":""10"",""contacts"":""2"",""a"":""1"",""b"":""2"",""pressure"":""9"",""signed"":""-9"",""before"":""0"",""after"":""-1""}"	increment	after - before	-1	True
+5	pressureMotion	native	eq:b-scoped-flux-expanded	motion,pairValue	"{""k"":""9"",""next"":""10"",""contacts"":""2"",""a"":""1"",""b"":""2"",""pressure"":""9"",""signed"":""-9"",""before"":""0"",""after"":""-1""}"	difference	a - b	-1	True
+5	pressureMotion	native	eq:b-scoped-flux-expanded	motion,pairValue	"{""k"":""9"",""next"":""10"",""contacts"":""2"",""a"":""1"",""b"":""2"",""pressure"":""9"",""signed"":""-9"",""before"":""0"",""after"":""-1""}"	residual	pressure * increment - signed	0	True
+5	rawWindow	identity	eq:window-current	current,slice	"{""frameOneOut"":""3"",""frameOneIn"":""3"",""frameTwoOut"":""6""}"	sliceOne	frameOneOut - frameOneIn	0	True
+5	rawWindow	identity	eq:window-current	current,slice	"{""frameOneOut"":""3"",""frameOneIn"":""3"",""frameTwoOut"":""6""}"	sliceTwo	frameTwoOut	6	True
+5	rawWindow	identity	eq:window-current	current,slice	"{""frameOneOut"":""3"",""frameOneIn"":""3"",""frameTwoOut"":""6""}"	signedWindow	sliceOne + sliceTwo	6	True
+5	rawWindow	identity	eq:window-current	current,slice	"{""frameOneOut"":""3"",""frameOneIn"":""3"",""frameTwoOut"":""6""}"	grossCapacity	frameOneOut + frameOneIn + frameTwoOut	12	True
+5	statuses	conditional	eq:current-magnitude-split	current,pressure	"{""capacity"":""3"",""incoming"":""2"",""outgoing"":""2"",""pending"":""1""}"	magnitude	capacity * (incoming + outgoing + pending)	15	True
+5	statuses	conditional	eq:current-magnitude-split	current,pressure	"{""capacity"":""3"",""incoming"":""2"",""outgoing"":""2"",""pending"":""1""}"	inBurden	capacity * incoming	6	True
+5	statuses	conditional	eq:current-magnitude-split	current,pressure	"{""capacity"":""3"",""incoming"":""2"",""outgoing"":""2"",""pending"":""1""}"	outBurden	capacity * outgoing	6	True
+5	statuses	conditional	eq:current-magnitude-split	current,pressure	"{""capacity"":""3"",""incoming"":""2"",""outgoing"":""2"",""pending"":""1""}"	waiting	capacity * pending	3	True
+5	statuses	conditional	eq:current-magnitude-split	current,pressure	"{""capacity"":""3"",""incoming"":""2"",""outgoing"":""2"",""pending"":""1""}"	net	outBurden - inBurden	0	True
+5	movingAccount	native	eq:moving-boundary	moving	"{""crossing"":""6"",""sweep"":""-1"",""netRecorded"":""7"",""exterior"":""-7"",""prefixCount"":""21""}"	relativeOut	crossing - sweep	7	True
+5	movingAccount	native	eq:moving-boundary	moving	"{""crossing"":""6"",""sweep"":""-1"",""netRecorded"":""7"",""exterior"":""-7"",""prefixCount"":""21""}"	boundaryResidual	relativeOut + exterior	0	True
+5	movingAccount	native	eq:moving-boundary	moving	"{""crossing"":""6"",""sweep"":""-1"",""netRecorded"":""7"",""exterior"":""-7"",""prefixCount"":""21""}"	meanOut	relativeOut / prefixCount	1/3	True
+5	orientationResponse	model	subsec:inertial-burden	pressure,direction	"{""fieldPressure"":""9"",""perturbation"":""{channelIJ: 3, channelJK: -2}"",""pressureScale"":""2""}"	increment	(1 / fieldPressure) * perturbation	{channelIJ: 1/3, channelJK: -2/9}	True
+5	orientationResponse	model	subsec:inertial-burden	pressure,direction	"{""fieldPressure"":""9"",""perturbation"":""{channelIJ: 3, channelJK: -2}"",""pressureScale"":""2""}"	scaledIncrement	(1 / (pressureScale * fieldPressure)) * perturbation	{channelIJ: 1/6, channelJK: -1/9}	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	imbalance	beatsI - beatsJ	-1	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	clippedSpan	min(sourceSpan,contactWidth)	3	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	channelPressure	channelWeight * clippedSpan	9	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	coefficient	channelPressure * imbalance	-9	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	attention	coefficient * incidence	{recipient: 9, sender: -9}	True
+5	resolvedAttention	conditional	eq:sadar-attention-vector-expanded	pairValue,attention	"{""pairContacts"":""2"",""beatsI"":""1"",""beatsJ"":""2"",""sourceSpan"":""3"",""contactWidth"":""10"",""channelWeight"":""3"",""incidence"":""{recipient: -1, sender: 1}"",""measuredPressure"":""9"",""measuredAttention"":""-9""}"	oppositeView	(-coefficient) * incidence	{recipient: -9, sender: 9}	True
+5	successor	native	eq:causal-update	motion,countLag	"{""source"":""9"",""target"":""10"",""left"":""1"",""right"":""2"",""before"":""0"",""after"":""-1""}"	separation	target - source	1	True
+5	successor	native	eq:causal-update	motion,countLag	"{""source"":""9"",""target"":""10"",""left"":""1"",""right"":""2"",""before"":""0"",""after"":""-1""}"	countDifference	left - right	-1	True
+5	successor	native	eq:causal-update	motion,countLag	"{""source"":""9"",""target"":""10"",""left"":""1"",""right"":""2"",""before"":""0"",""after"":""-1""}"	realized	after - before	-1	True
+5	standingPair	conditional	eq:matched-return-cancellation	attention,standing	"{""weight"":""9"",""signed"":""-9"",""axis"":""{left: 1, right: -1}""}"	first	signed * axis	{left: -9, right: 9}	True
+5	standingPair	conditional	eq:matched-return-cancellation	attention,standing	"{""weight"":""9"",""signed"":""-9"",""axis"":""{left: 1, right: -1}""}"	mate	(-signed) * axis	{left: 9, right: -9}	True
+5	standingPair	conditional	eq:matched-return-cancellation	attention,standing	"{""weight"":""9"",""signed"":""-9"",""axis"":""{left: 1, right: -1}""}"	combined	first + mate	{left: 0, right: 0}	True
+5	standingPair	conditional	eq:matched-return-cancellation	attention,standing	"{""weight"":""9"",""signed"":""-9"",""axis"":""{left: 1, right: -1}""}"	addedBurden	weight + weight	18	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	support	directions ^ order + directions	4	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	duration	2 * support + 1	9	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	pressure	capacity * min(duration,width)	21	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	pending	capacity * max(0,duration - width)	6	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	lowSurplus	max(0,pressure - low)	3	True
+5	shortWindow	model	eq:burden-overhang	supportLaw,overhang,surplus	"{""order"":""1"",""directions"":""2"",""width"":""7"",""capacity"":""3"",""low"":""18"",""high"":""24""}"	highSurplus	max(0,pressure - high)	0	True
+5	cluster	conditional	eq:cluster-sadar-balance	attention,contact	"{""selfA"":""{a: 2, b: 0}"",""selfB"":""{a: 0, b: -2}"",""fromB"":""{a: -3, b: 3}"",""fromA"":""{a: 1, b: -1}"",""shell"":""{a: 2, b: 1}""}"	selfSum	selfA + selfB	{a: 2, b: -2}	True
+5	cluster	conditional	eq:cluster-sadar-balance	attention,contact	"{""selfA"":""{a: 2, b: 0}"",""selfB"":""{a: 0, b: -2}"",""fromB"":""{a: -3, b: 3}"",""fromA"":""{a: 1, b: -1}"",""shell"":""{a: 2, b: 1}""}"	cross	fromB + fromA	{a: -2, b: 2}	True
+5	cluster	conditional	eq:cluster-sadar-balance	attention,contact	"{""selfA"":""{a: 2, b: 0}"",""selfB"":""{a: 0, b: -2}"",""fromB"":""{a: -3, b: 3}"",""fromA"":""{a: 1, b: -1}"",""shell"":""{a: 2, b: 1}""}"	enclosed	selfSum + cross + shell	{a: 2, b: 1}	True
+5	cluster	conditional	eq:cluster-sadar-balance	attention,contact	"{""selfA"":""{a: 2, b: 0}"",""selfB"":""{a: 0, b: -2}"",""fromB"":""{a: -3, b: 3}"",""fromA"":""{a: 1, b: -1}"",""shell"":""{a: 2, b: 1}""}"	omitted	selfSum + shell	{a: 4, b: -1}	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	countDifference	beatsA - beatsB	-1	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	spread	max(countDifference,-countDifference)	1	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	temporalBurden	observedPressure * spread	9	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	closureResidual	temporalBurden - closureCost	3	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	capacityResidual	observedPressure - capacityLimit	-3	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	surplus	max(0,closureResidual)	3	True
+5	temporalExcess	conditional	eq:temporal-sadar-burden	temporalBurden,surplus	"{""priorContacts"":""2"",""beatsA"":""1"",""beatsB"":""2"",""observedPressure"":""9"",""closureCost"":""6"",""capacityLimit"":""12""}"	deficit	max(0,-closureResidual)	0	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	excess	max(0,carriedBurden - compatibleBurden)	6	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	endo	internalShare * excess	2	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	outward	excess - endo	4	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	exo	externalShare * outward	2	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	redirected	redirectShare * outward	1	True
+5	partitionSurplus	conditional	eq:shedding-route-partition	surplus,sheddicPath	"{""carriedBurden"":""12"",""compatibleBurden"":""6"",""internalShare"":""1/3"",""externalShare"":""1/2"",""redirectShare"":""1/4""}"	openLoss	(1 - externalShare - redirectShare) * outward	1	True
+5	packet	conditional	eq:packet-shedding-conservation	emission,packet	"{""carried"":""15"",""compatible"":""6"",""before"":""24"",""after"":""15"",""duad"":""6"",""duon"":""3""}"	surplus	max(0,carried - compatible)	9	True
+5	packet	conditional	eq:packet-shedding-conservation	emission,packet	"{""carried"":""15"",""compatible"":""6"",""before"":""24"",""after"":""15"",""duad"":""6"",""duon"":""3""}"	packets	duad + duon	9	True
+5	packet	conditional	eq:packet-shedding-conservation	emission,packet	"{""carried"":""15"",""compatible"":""6"",""before"":""24"",""after"":""15"",""duad"":""6"",""duon"":""3""}"	released	before - after	9	True
+5	packet	conditional	eq:packet-shedding-conservation	emission,packet	"{""carried"":""15"",""compatible"":""6"",""before"":""24"",""after"":""15"",""duad"":""6"",""duon"":""3""}"	budgetError	packets - surplus	0	True
+5	packet	conditional	eq:packet-shedding-conservation	emission,packet	"{""carried"":""15"",""compatible"":""6"",""before"":""24"",""after"":""15"",""duad"":""6"",""duon"":""3""}"	parentError	released - packets	0	True
+5	chiralBeat	model	eq:cluster-core-shell-chiral-beat	rd,flip	"{""coreRD"":""61"",""shellRD"":""9"",""orientation"":""1""}"	difference	coreRD / (coreRD - shellRD)	61/52	True
+5	chiralBeat	model	eq:cluster-core-shell-chiral-beat	rd,flip	"{""coreRD"":""61"",""shellRD"":""9"",""orientation"":""1""}"	sumBeat	coreRD / (coreRD + shellRD)	61/70	True
+5	chiralBeat	model	eq:cluster-core-shell-chiral-beat	rd,flip	"{""coreRD"":""61"",""shellRD"":""9"",""orientation"":""1""}"	beat	orientation * (difference - sumBeat)	549/1820	True
+5	chiralBeat	model	eq:cluster-core-shell-chiral-beat	rd,flip	"{""coreRD"":""61"",""shellRD"":""9"",""orientation"":""1""}"	reverse	(-orientation) * (difference - sumBeat)	-549/1820	True
+5	ladder	model	eq:scale-invariant-cadence-shell-law	rd,pressure	"{""core"":""61"",""shell"":""9"",""inner"":""1"",""outer"":""2""}"	factor	core / (core + shell)	61/70	True
+5	ladder	model	eq:scale-invariant-cadence-shell-law	rd,pressure	"{""core"":""61"",""shell"":""9"",""inner"":""1"",""outer"":""2""}"	initial	-factor / inner ^ 2	-61/70	True
+5	ladder	model	eq:scale-invariant-cadence-shell-law	rd,pressure	"{""core"":""61"",""shell"":""9"",""inner"":""1"",""outer"":""2""}"	final	-factor / outer ^ 2	-61/280	True
+5	ladder	model	eq:scale-invariant-cadence-shell-law	rd,pressure	"{""core"":""61"",""shell"":""9"",""inner"":""1"",""outer"":""2""}"	absorbed	factor * (1 / inner ^ 2 - 1 / outer ^ 2)	183/280	True
+5	ladder	model	eq:scale-invariant-cadence-shell-law	rd,pressure	"{""core"":""61"",""shell"":""9"",""inner"":""1"",""outer"":""2""}"	reversed	initial - final	-183/280	True
+5	fusionRung	conditional	eq:fusion-branch-hinge-duration	fusion,rd	"{""leftSupport"":""4"",""rightSupport"":""6"",""rungHinge"":""1"",""rungWidth"":""8"",""rungWeight"":""3"",""rungCost"":""24""}"	fusionDuration	leftSupport + rungHinge + rightSupport	11	True
+5	fusionRung	conditional	eq:fusion-branch-hinge-duration	fusion,rd	"{""leftSupport"":""4"",""rightSupport"":""6"",""rungHinge"":""1"",""rungWidth"":""8"",""rungWeight"":""3"",""rungCost"":""24""}"	rungPressure	rungWeight * min(fusionDuration,rungWidth)	24	True
+5	fusionRung	conditional	eq:fusion-branch-hinge-duration	fusion,rd	"{""leftSupport"":""4"",""rightSupport"":""6"",""rungHinge"":""1"",""rungWidth"":""8"",""rungWeight"":""3"",""rungCost"":""24""}"	rungBalance	rungPressure - rungCost	0	True
+5	fusionRung	conditional	eq:fusion-branch-hinge-duration	fusion,rd	"{""leftSupport"":""4"",""rightSupport"":""6"",""rungHinge"":""1"",""rungWidth"":""8"",""rungWeight"":""3"",""rungCost"":""24""}"	rungSurplus	max(0,rungBalance)	0	True
+5	fusionRung	conditional	eq:fusion-branch-hinge-duration	fusion,rd	"{""leftSupport"":""4"",""rightSupport"":""6"",""rungHinge"":""1"",""rungWidth"":""8"",""rungWeight"":""3"",""rungCost"":""24""}"	rungDeficit	max(0,-rungBalance)	0	True
+5	link	conditional	eq:link-closure-residual	chain,surplus	"{""pressureA"":""21"",""costA"":""18"",""pressureB"":""21"",""costB"":""24""}"	left	pressureA - costA	3	True
+5	link	conditional	eq:link-closure-residual	chain,surplus	"{""pressureA"":""21"",""costA"":""18"",""pressureB"":""21"",""costB"":""24""}"	right	pressureB - costB	-3	True
+5	link	conditional	eq:link-closure-residual	chain,surplus	"{""pressureA"":""21"",""costA"":""18"",""pressureB"":""21"",""costB"":""24""}"	local	max(0,left) + max(0,right)	3	True
+5	link	conditional	eq:link-closure-residual	chain,surplus	"{""pressureA"":""21"",""costA"":""18"",""pressureB"":""21"",""costB"":""24""}"	pooled	max(0,left + right)	0	True
+5	ringBin	conditional	eq:frg-identity-two-gate	ringValue	"{""gateA"":""4"",""gateB"":""3"",""crossPath"":""-2"",""binWeight"":""1/2""}"	independent	binWeight * gateA + binWeight * gateB	7/2	True
+5	ringBin	conditional	eq:frg-identity-two-gate	ringValue	"{""gateA"":""4"",""gateB"":""3"",""crossPath"":""-2"",""binWeight"":""1/2""}"	crossTerm	binWeight * crossPath	-1	True
+5	ringBin	conditional	eq:frg-identity-two-gate	ringValue	"{""gateA"":""4"",""gateB"":""3"",""crossPath"":""-2"",""binWeight"":""1/2""}"	recurrent	binWeight * (gateA + gateB + crossPath)	5/2	True
+5	ringBin	conditional	eq:frg-identity-two-gate	ringValue	"{""gateA"":""4"",""gateB"":""3"",""crossPath"":""-2"",""binWeight"":""1/2""}"	difference	recurrent - independent	-1	True
+5	movingTerms	conditional	subsec:finite-sadar-moving-boundary-dictionary	moving,emission	"{""crossing"":""8"",""sweep"":""3"",""emitted"":""2""}"	withoutShed	crossing - sweep	5	True
+5	movingTerms	conditional	subsec:finite-sadar-moving-boundary-dictionary	moving,emission	"{""crossing"":""8"",""sweep"":""3"",""emitted"":""2""}"	withoutSweep	crossing + emitted	10	True
+5	movingTerms	conditional	subsec:finite-sadar-moving-boundary-dictionary	moving,emission	"{""crossing"":""8"",""sweep"":""3"",""emitted"":""2""}"	outward	crossing - sweep + emitted	7	True
+5	movingTerms	conditional	subsec:finite-sadar-moving-boundary-dictionary	moving,emission	"{""crossing"":""8"",""sweep"":""3"",""emitted"":""2""}"	recovered	outward - crossing + sweep	2	True
+5	gapSpectrum	conditional	eq:fourier-parseval	harmonics,bip	"{""first"":""4"",""second"":""5"",""beats"":""2""}"	mean	(first + second) / 2	9/2	True
+5	gapSpectrum	conditional	eq:fourier-parseval	harmonics,bip	"{""first"":""4"",""second"":""5"",""beats"":""2""}"	alternating	(first - second) / 2	-1/2	True
+5	gapSpectrum	conditional	eq:fourier-parseval	harmonics,bip	"{""first"":""4"",""second"":""5"",""beats"":""2""}"	samplePower	(first ^ 2 + second ^ 2) / 2	41/2	True
+5	gapSpectrum	conditional	eq:fourier-parseval	harmonics,bip	"{""first"":""4"",""second"":""5"",""beats"":""2""}"	spectralPower	mean ^ 2 + alternating ^ 2	41/2	True
+6	retainedZero	conditional	eq:retained-rebalancing	retainedRelation	"{""independent"":""11"",""recurrent"":""11"",""first"":""3/2"",""second"":""-3/2""}"	retained	recurrent - independent	0	True
+6	retainedZero	conditional	eq:retained-rebalancing	retainedRelation	"{""independent"":""11"",""recurrent"":""11"",""first"":""3/2"",""second"":""-3/2""}"	signed	first + second	0	True
+6	retainedZero	conditional	eq:retained-rebalancing	retainedRelation	"{""independent"":""11"",""recurrent"":""11"",""first"":""3/2"",""second"":""-3/2""}"	unsigned	max(first, -first) + max(second, -second)	3	True
+6	delayedEffect	conditional	eq:awareness-active	operative	"{""keptOne"":""2"",""removedOne"":""2"",""restoredOne"":""2"",""keptTwo"":""5/2"",""removedTwo"":""1"",""restoredTwo"":""5/2""}"	firstGap	keptOne - removedOne	0	True
+6	delayedEffect	conditional	eq:awareness-active	operative	"{""keptOne"":""2"",""removedOne"":""2"",""restoredOne"":""2"",""keptTwo"":""5/2"",""removedTwo"":""1"",""restoredTwo"":""5/2""}"	laterGap	keptTwo - removedTwo	3/2	True
+6	delayedEffect	conditional	eq:awareness-active	operative	"{""keptOne"":""2"",""removedOne"":""2"",""restoredOne"":""2"",""keptTwo"":""5/2"",""removedTwo"":""1"",""restoredTwo"":""5/2""}"	mismatch	(keptOne - restoredOne) ^ 2 + (keptTwo - restoredTwo) ^ 2	0	True
+6	sourceRemoval	conditional	eq:operative-self	operativeSelf	"{""both"":""4"",""withoutA"":""5/2"",""withoutB"":""11/2"",""neither"":""4""}"	effectA	both - withoutA	3/2	True
+6	sourceRemoval	conditional	eq:operative-self	operativeSelf	"{""both"":""4"",""withoutA"":""5/2"",""withoutB"":""11/2"",""neither"":""4""}"	effectB	both - withoutB	-3/2	True
+6	sourceRemoval	conditional	eq:operative-self	operativeSelf	"{""both"":""4"",""withoutA"":""5/2"",""withoutB"":""11/2"",""neither"":""4""}"	joint	both - neither	0	True
+6	octaveAscent	conditional	eq:awareness-iterated-carriage	carriage	"{""firstScale"":""1"",""secondScale"":""3""}"	topInner	max(firstScale, secondScale)	3	True
+6	octaveAscent	conditional	eq:awareness-iterated-carriage	carriage	"{""firstScale"":""1"",""secondScale"":""3""}"	leastOuter	topInner + 1	4	True
+6	beatDensity	native	eq:awareness-cell-density	bip,event	"{""beats"":""2"",""width"":""12""}"	density	beats / width	1/6	True
+6	calibrationSlope	conditional	eq:awareness-reos-response	measure,operative	"{""firstControl"":""1/2"",""secondControl"":""3/2"",""firstCount"":""5"",""secondCount"":""3"",""capacity"":""8""}"	first	firstCount / capacity	5/8	True
+6	calibrationSlope	conditional	eq:awareness-reos-response	measure,operative	"{""firstControl"":""1/2"",""secondControl"":""3/2"",""firstCount"":""5"",""secondCount"":""3"",""capacity"":""8""}"	second	secondCount / capacity	3/8	True
+6	calibrationSlope	conditional	eq:awareness-reos-response	measure,operative	"{""firstControl"":""1/2"",""secondControl"":""3/2"",""firstCount"":""5"",""secondCount"":""3"",""capacity"":""8""}"	change	secondControl - firstControl	1	True
+6	calibrationSlope	conditional	eq:awareness-reos-response	measure,operative	"{""firstControl"":""1/2"",""secondControl"":""3/2"",""firstCount"":""5"",""secondCount"":""3"",""capacity"":""8""}"	response	-(second - first) / change	1/4	True
+7	weightedSupport	identity	eq:m3-support-measure	measure	"{""onlyA"":""1/2"",""sharedCell"":""3/2"",""onlyB"":""0""}"	weightA	onlyA + sharedCell	2	True
+7	weightedSupport	identity	eq:m3-support-measure	measure	"{""onlyA"":""1/2"",""sharedCell"":""3/2"",""onlyB"":""0""}"	weightB	sharedCell + onlyB	3/2	True
+7	weightedSupport	identity	eq:m3-support-measure	measure	"{""onlyA"":""1/2"",""sharedCell"":""3/2"",""onlyB"":""0""}"	occurrences	weightA + weightB	7/2	True
+7	weightedSupport	identity	eq:m3-support-measure	measure	"{""onlyA"":""1/2"",""sharedCell"":""3/2"",""onlyB"":""0""}"	support	onlyA + sharedCell + onlyB	2	True
+7	squareBoundary	identity	eq:m3-cubical-boundary	measure,chainMap	"{""a"":""{a: 1, b: 0, c: 0, d: 0}"",""b"":""{a: 0, b: 1, c: 0, d: 0}"",""c"":""{a: 0, b: 0, c: 1, d: 0}"",""d"":""{a: 0, b: 0, c: 0, d: 1}""}"	bottom	b - a	{a: -1, b: 1, c: 0, d: 0}	True
+7	squareBoundary	identity	eq:m3-cubical-boundary	measure,chainMap	"{""a"":""{a: 1, b: 0, c: 0, d: 0}"",""b"":""{a: 0, b: 1, c: 0, d: 0}"",""c"":""{a: 0, b: 0, c: 1, d: 0}"",""d"":""{a: 0, b: 0, c: 0, d: 1}""}"	right	c - b	{a: 0, b: -1, c: 1, d: 0}	True
+7	squareBoundary	identity	eq:m3-cubical-boundary	measure,chainMap	"{""a"":""{a: 1, b: 0, c: 0, d: 0}"",""b"":""{a: 0, b: 1, c: 0, d: 0}"",""c"":""{a: 0, b: 0, c: 1, d: 0}"",""d"":""{a: 0, b: 0, c: 0, d: 1}""}"	top	d - c	{a: 0, b: 0, c: -1, d: 1}	True
+7	squareBoundary	identity	eq:m3-cubical-boundary	measure,chainMap	"{""a"":""{a: 1, b: 0, c: 0, d: 0}"",""b"":""{a: 0, b: 1, c: 0, d: 0}"",""c"":""{a: 0, b: 0, c: 1, d: 0}"",""d"":""{a: 0, b: 0, c: 0, d: 1}""}"	left	a - d	{a: 1, b: 0, c: 0, d: -1}	True
+7	squareBoundary	identity	eq:m3-cubical-boundary	measure,chainMap	"{""a"":""{a: 1, b: 0, c: 0, d: 0}"",""b"":""{a: 0, b: 1, c: 0, d: 0}"",""c"":""{a: 0, b: 0, c: 1, d: 0}"",""d"":""{a: 0, b: 0, c: 0, d: 1}""}"	twice	bottom + right + top + left	{a: 0, b: 0, c: 0, d: 0}	True
+7	chainProjection	model	eq:m3-chain-map	chainMap	"{""u"":""{u: 1, v: 0}"",""v"":""{u: 0, v: 1}""}"	first	v - u	{u: -1, v: 1}	True
+7	chainProjection	model	eq:m3-chain-map	chainMap	"{""u"":""{u: 1, v: 0}"",""v"":""{u: 0, v: 1}""}"	second	u - v	{u: 1, v: -1}	True
+7	chainProjection	model	eq:m3-chain-map	chainMap	"{""u"":""{u: 1, v: 0}"",""v"":""{u: 0, v: 1}""}"	mappedEnds	u - u	{u: 0, v: 0}	True
+7	chainProjection	model	eq:m3-chain-map	chainMap	"{""u"":""{u: 1, v: 0}"",""v"":""{u: 0, v: 1}""}"	projected	first + second	{u: 0, v: 0}	True
+7	chainProjection	model	eq:m3-chain-map	chainMap	"{""u"":""{u: 1, v: 0}"",""v"":""{u: 0, v: 1}""}"	wrongSign	first + first	{u: -2, v: 2}	True
+7	composedBound	model	eq:m3-composed-bound	measure	"{""middle"":""2"",""perturb"":""1/8"",""bound"":""1/8"",""gain"":""3"",""offset"":""-1/4""}"	shifted	middle + perturb	17/8	True
+7	composedBound	model	eq:m3-composed-bound	measure	"{""middle"":""2"",""perturb"":""1/8"",""bound"":""1/8"",""gain"":""3"",""offset"":""-1/4""}"	exact	gain * middle	6	True
+7	composedBound	model	eq:m3-composed-bound	measure	"{""middle"":""2"",""perturb"":""1/8"",""bound"":""1/8"",""gain"":""3"",""offset"":""-1/4""}"	observed	gain * shifted + offset	49/8	True
+7	composedBound	model	eq:m3-composed-bound	measure	"{""middle"":""2"",""perturb"":""1/8"",""bound"":""1/8"",""gain"":""3"",""offset"":""-1/4""}"	error	max(observed - exact, exact - observed)	1/8	True
+7	composedBound	model	eq:m3-composed-bound	measure	"{""middle"":""2"",""perturb"":""1/8"",""bound"":""1/8"",""gain"":""3"",""offset"":""-1/4""}"	budget	max(offset, -offset) + gain * bound	5/8	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	side	active / 2	1/4	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	center	1 - active	1/2	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	meanX	side * amplitude - side * amplitude	0	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	varianceX	active * amplitude ^ 2 - meanX ^ 2	2	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	meanY	active * amplitude ^ 2	2	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	exact	active * (amplitude ^ 2 - meanY) ^ 2 + center * meanY ^ 2	4	True
+7	linearVariance	model	eq:m3-linear-covariance	measure	"{""amplitude"":""2"",""active"":""1/2""}"	linear	(2 * meanX) ^ 2 * varianceX	0	True
+7	gainSensitivity	conditional	prop:m3-atomic-gain	measure,bip	"{""count"":""2"",""gainA"":""2/3"",""gainB"":""5/4""}"	readA	count * gainA	4/3	True
+7	gainSensitivity	conditional	prop:m3-atomic-gain	measure,bip	"{""count"":""2"",""gainA"":""2/3"",""gainB"":""5/4""}"	readB	count * gainB	5/2	True
+7	gainSensitivity	conditional	prop:m3-atomic-gain	measure,bip	"{""count"":""2"",""gainA"":""2/3"",""gainB"":""5/4""}"	ratio	readB / readA	15/8	True
+7	siRatio	conditional	eq:m3-conditional-si-anchor	si	"{""reference"":""6"",""rate"":""2"",""target"":""9""}"	seconds	reference / rate	3	True
+7	siRatio	conditional	eq:m3-conditional-si-anchor	si	"{""reference"":""6"",""rate"":""2"",""target"":""9""}"	targetRate	target / reference * rate	3	True
+A	boundCadence	native	app:fractal-address:statements	addressRead	"{""origin"":""3"",""firstGap"":""4"",""lastGap"":""5"",""through"":""12""}"	firstBeat	origin + firstGap	7	True
+A	boundCadence	native	app:fractal-address:statements	addressRead	"{""origin"":""3"",""firstGap"":""4"",""lastGap"":""5"",""through"":""12""}"	gapChange	lastGap - firstGap	1	True
+A	referenceOrigin	native	app:fractal-address:statements	addressRead,biz,phase	"{""contacts"":""2"",""target"":""1"",""reference"":""2""}"	cadence	target / reference	1/2	True
+A	referenceOrigin	native	app:fractal-address:statements	addressRead,biz,phase	"{""contacts"":""2"",""target"":""1"",""reference"":""2""}"	withOrigins	(target + 1) / (reference + 1)	2/3	True
+A	referenceOrigin	native	app:fractal-address:statements	addressRead,biz,phase	"{""contacts"":""2"",""target"":""1"",""reference"":""2""}"	bias	withOrigins - cadence	1/6	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	third	a	7	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	firstEnd	3 * (3 + 1) - 6	6	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	nextEnd	4 * (4 + 1) - 6	14	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	pastFirst	min(1,max(0,a - firstEnd))	1	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	pastNext	min(1,max(0,a - nextEnd))	0	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	group	3 + pastFirst + pastNext	4	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	enclosure	2 * group	8	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	seat	a - ((group - 1) * group - 6)	1	True
+B	defaultEnclosure	conditional	app:cc-compact-shorthand	shorthand	"{""a"":""7"",""b"":""1""}"	members	a + b + third	15	True
+B	sharedEnclosure	model	app:cc-filled-shared-enclosures	shorthand	"{""copies"":""4"",""tritrio"":""{aTritrio: 1, bTetratrio: 0, cDimon: 0}"",""tetratrio"":""{aTritrio: 0, bTetratrio: 1, cDimon: 0}""}"	enclosure	2 * copies	8	True
+B	sharedEnclosure	model	app:cc-filled-shared-enclosures	shorthand	"{""copies"":""4"",""tritrio"":""{aTritrio: 1, bTetratrio: 0, cDimon: 0}"",""tetratrio"":""{aTritrio: 0, bTetratrio: 1, cDimon: 0}""}"	counts	copies * tritrio + copies * tetratrio	{aTritrio: 4, bTetratrio: 4, cDimon: 0}	True
+B	sharedEnclosure	model	app:cc-filled-shared-enclosures	shorthand	"{""copies"":""4"",""tritrio"":""{aTritrio: 1, bTetratrio: 0, cDimon: 0}"",""tetratrio"":""{aTritrio: 0, bTetratrio: 1, cDimon: 0}""}"	halfEnclosure	enclosure / 2	4	True
+C	crowningCounts	model	app:stochastic:eq:alpha-advantage	crowning	"{""crowned"":""5"",""returned"":""3"",""unresolved"":""2""}"	total	crowned + returned + unresolved	10	True
+C	crowningCounts	model	app:stochastic:eq:alpha-advantage	crowning	"{""crowned"":""5"",""returned"":""3"",""unresolved"":""2""}"	advantage	(crowned - returned) / total	1/5	True
+C	retainedCrown	model	app:stochastic:eq:ret-alpha-advantage	crowning,retention	"{""width"":""4"",""lifeA"":""4"",""lifeB"":""3""}"	keepA	min(1,max(0,1 + lifeA - width))	1	True
+C	retainedCrown	model	app:stochastic:eq:ret-alpha-advantage	crowning,retention	"{""width"":""4"",""lifeA"":""4"",""lifeB"":""3""}"	keepB	min(1,max(0,1 + lifeB - width))	0	True
+C	retainedCrown	model	app:stochastic:eq:ret-alpha-advantage	crowning,retention	"{""width"":""4"",""lifeA"":""4"",""lifeB"":""3""}"	keepBoth	keepA * keepB	0	True
+C	retainedCrown	model	app:stochastic:eq:ret-alpha-advantage	crowning,retention	"{""width"":""4"",""lifeA"":""4"",""lifeB"":""3""}"	retained	keepA + keepB + keepBoth	1	True
+C	retainedCrown	model	app:stochastic:eq:ret-alpha-advantage	crowning,retention	"{""width"":""4"",""lifeA"":""4"",""lifeB"":""3""}"	advantage	(keepA - keepB) / retained	1	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	forward	left - right	-1	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	reverse	right - left	1	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	meanSigned	(forward + reverse) / 2	0	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	burdenA	pressure * max(forward,-forward)	9	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	burdenB	pressure * max(reverse,-reverse)	9	True
+C	meanBurden	conditional	app:stoch-derivation	crowning,temporalBurden	"{""pressure"":""9"",""left"":""1"",""right"":""2""}"	meanBurden	(burdenA + burdenB) / 2	9	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	span	max(countsI - countsJ,countsJ - countsI)	1	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	provisional	retention * previousBurden + spanGain * span	9	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	packetSurplus	max(0,provisional - compatibility)	3	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	retained	provisional - packetSurplus	6	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	localShare	recloseShare * packetSurplus	1	True
+D	cycleRemainder	model	app:cycle-shedding-demo-statements	recloseModel	"{""contactTotal"":""2"",""countsI"":""1"",""countsJ"":""2"",""previousBurden"":""8"",""retention"":""3/4"",""spanGain"":""3"",""compatibility"":""6"",""recloseShare"":""1/3""}"	outwardRemainder	(1 - recloseShare) * packetSurplus	2	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	span	max(left - right,right - left)	1	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	first	retention * prior + gain * span	9	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	excess	max(0,first - cost)	3	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	retained	first - excess	6	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	second	retention * retained	9/2	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	secondExcess	max(0,second - cost)	0	True
+D	burdenCarry	model	app:cycle-shedding-demo-falsification	recloseModel	"{""left"":""1"",""right"":""2"",""prior"":""8"",""retention"":""3/4"",""gain"":""3"",""cost"":""6""}"	duplicate	retention * first - second	9/4	True
+E	statusPartition	native	app:closure-role-separation	closureRoles,bip,hinge	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""odd"":""129""}"	noTip	prefixes - tips	2357	True
+E	statusPartition	native	app:closure-role-separation	closureRoles,bip,hinge	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""odd"":""129""}"	origins	tips - beats	143	True
+E	statusPartition	native	app:closure-role-separation	closureRoles,bip,hinge	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""odd"":""129""}"	even	tips - odd	244	True
+E	statusPartition	native	app:closure-role-separation	closureRoles,bip,hinge	"{""prefixes"":""2730"",""tips"":""373"",""beats"":""230"",""odd"":""129""}"	parityError	even - tips	-129	True
+E	oddSupport	model	eq:odd-support-index	support,closureRoles	"{""index"":""3""}"	size	2 * index + 1	7	True
+E	oddSupport	model	eq:odd-support-index	support,closureRoles	"{""index"":""3""}"	nextSize	2 * (index + 1) + 1	9	True
+F	presentedWave	native	app:wave:cycle-wave-identity	waveAudit,bip	"{""phase"":""3"",""beats"":""2"",""changed"":""0""}"	unchanged	beats - changed	2	True
+F	presentedWave	native	app:wave:cycle-wave-identity	waveAudit,bip	"{""phase"":""3"",""beats"":""2"",""changed"":""0""}"	presented	1 + changed + unchanged	3	True
+F	unboundInversion	identity	app:wave:falsification	waveAudit,harmonics	"{""first"":""7/3"",""second"":""-1/3""}"	constant	(first + second) / 2	1	True
+F	unboundInversion	identity	app:wave:falsification	waveAudit,harmonics	"{""first"":""7/3"",""second"":""-1/3""}"	alternating	(first - second) / 2	4/3	True
+F	unboundInversion	identity	app:wave:falsification	waveAudit,harmonics	"{""first"":""7/3"",""second"":""-1/3""}"	recoveredA	constant + alternating	7/3	True
+F	unboundInversion	identity	app:wave:falsification	waveAudit,harmonics	"{""first"":""7/3"",""second"":""-1/3""}"	recoveredB	constant - alternating	-1/3	True
+F	unboundInversion	identity	app:wave:falsification	waveAudit,harmonics	"{""first"":""7/3"",""second"":""-1/3""}"	energy	(first ^ 2 + second ^ 2) / 2	25/9	True
+G	signAudit	conditional	app:scoped-flux:eq:afc-pairing	residualAudit,flux,direction	"{""pressure"":""9"",""lag"":""-1"",""recorded"":""-9"",""basis"":""{source: 1, target: -1}""}"	outbound	(pressure * lag) * basis	{source: -9, target: 9}	True
+G	signAudit	conditional	app:scoped-flux:eq:afc-pairing	residualAudit,flux,direction	"{""pressure"":""9"",""lag"":""-1"",""recorded"":""-9"",""basis"":""{source: 1, target: -1}""}"	inbound	-recorded * basis	{source: 9, target: -9}	True
+G	signAudit	conditional	app:scoped-flux:eq:afc-pairing	residualAudit,flux,direction	"{""pressure"":""9"",""lag"":""-1"",""recorded"":""-9"",""basis"":""{source: 1, target: -1}""}"	residual	outbound + inbound	{source: 0, target: 0}	True
+G	signAudit	conditional	app:scoped-flux:eq:afc-pairing	residualAudit,flux,direction	"{""pressure"":""9"",""lag"":""-1"",""recorded"":""-9"",""basis"":""{source: 1, target: -1}""}"	wrongSign	outbound - inbound	{source: -18, target: 18}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	divergenceI	internal + outletI	{first: 5, second: 3}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	divergenceJ	(-internal) + outletJ	{first: -5, second: 3}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	regionSum	divergenceI + divergenceJ	{first: 0, second: 6}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	boundarySum	outletI + outletJ	{first: 0, second: 6}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	residual	regionSum - boundarySum	{first: 0, second: 0}	True
+G	stokesVector	identity	app:scoped-flux:eq:residual	residualAudit	"{""internal"":""{first: 2, second: -1}"",""outletI"":""{first: 3, second: 4}"",""outletJ"":""{first: -3, second: 2}""}"	missingOutlet	regionSum - outletI	{first: -3, second: 2}	True
+H	traversalMass	native	app:rd-tests:markov-kernel	kernel,fibreSplit	"{""traversals"":""228"",""hinges"":""100"",""dwell"":""68"",""total"":""396""}"	baseShare	traversals / total	19/33	True
+H	traversalMass	native	app:rd-tests:markov-kernel	kernel,fibreSplit	"{""traversals"":""228"",""hinges"":""100"",""dwell"":""68"",""total"":""396""}"	fibreShare	(hinges + dwell) / total	14/33	True
+H	traversalMass	native	app:rd-tests:markov-kernel	kernel,fibreSplit	"{""traversals"":""228"",""hinges"":""100"",""dwell"":""68"",""total"":""396""}"	hingeGivenStay	hinges / (hinges + dwell)	25/42	True
+H	traversalMass	native	app:rd-tests:markov-kernel	kernel,fibreSplit	"{""traversals"":""228"",""hinges"":""100"",""dwell"":""68"",""total"":""396""}"	dwellGivenStay	dwell / (hinges + dwell)	17/42	True
+H	traceParticipation	conditional	app:rd:eq:branch-hinge-rd	walkAudit,rd,clip	"{""outgoingSupport"":""4"",""hingeRecurrence"":""2"",""returnSupport"":""6"",""visibleWidth"":""7""}"	fullDuration	outgoingSupport + hingeRecurrence + returnSupport	12	True
+H	traceParticipation	conditional	app:rd:eq:branch-hinge-rd	walkAudit,rd,clip	"{""outgoingSupport"":""4"",""hingeRecurrence"":""2"",""returnSupport"":""6"",""visibleWidth"":""7""}"	visible	min(fullDuration,visibleWidth)	7	True
+H	traceParticipation	conditional	app:rd:eq:branch-hinge-rd	walkAudit,rd,clip	"{""outgoingSupport"":""4"",""hingeRecurrence"":""2"",""returnSupport"":""6"",""visibleWidth"":""7""}"	outside	max(0,fullDuration - visibleWidth)	5	True
+H	traceParticipation	conditional	app:rd:eq:branch-hinge-rd	walkAudit,rd,clip	"{""outgoingSupport"":""4"",""hingeRecurrence"":""2"",""returnSupport"":""6"",""visibleWidth"":""7""}"	shortcut	2 * outgoingSupport + 1	9	True
+H	walkShell	conditional	app:rd:eq:reflected-return	walkAudit	"{""order"":""3"",""directions"":""3"",""hinge"":""2""}"	words	directions ^ order	27	True
+H	walkShell	conditional	app:rd:eq:reflected-return	walkAudit	"{""order"":""3"",""directions"":""3"",""hinge"":""2""}"	branch	words + directions	30	True
+H	walkShell	conditional	app:rd:eq:reflected-return	walkAudit	"{""order"":""3"",""directions"":""3"",""hinge"":""2""}"	duration	2 * branch + hinge	62	True
+H	walkShell	conditional	app:rd:eq:reflected-return	walkAudit	"{""order"":""3"",""directions"":""3"",""hinge"":""2""}"	wordsOnly	2 * words + hinge	56	True
+H	walkShell	conditional	app:rd:eq:reflected-return	walkAudit	"{""order"":""3"",""directions"":""3"",""hinge"":""2""}"	unitHinge	2 * branch + 1	61	True
+I	fourStepLoad	model	app:proto:eq:four-step-load	fourStep	"{""blocksA"":""2"",""tailA"":""1"",""blocksB"":""1"",""tailB"":""3"",""weightA"":""3"",""weightB"":""2""}"	lengthA	4 * blocksA + tailA	9	True
+I	fourStepLoad	model	app:proto:eq:four-step-load	fourStep	"{""blocksA"":""2"",""tailA"":""1"",""blocksB"":""1"",""tailB"":""3"",""weightA"":""3"",""weightB"":""2""}"	lengthB	4 * blocksB + tailB	7	True
+I	fourStepLoad	model	app:proto:eq:four-step-load	fourStep	"{""blocksA"":""2"",""tailA"":""1"",""blocksB"":""1"",""tailB"":""3"",""weightA"":""3"",""weightB"":""2""}"	load	weightA * blocksA + weightB * blocksB	8	True
+I	fourStepLoad	model	app:proto:eq:four-step-load	fourStep	"{""blocksA"":""2"",""tailA"":""1"",""blocksB"":""1"",""tailB"":""3"",""weightA"":""3"",""weightB"":""2""}"	tails	weightA * tailA + weightB * tailB	9	True
+I	rawAssignments	conditional	app:proto:path-growth	fourStep,capacity	"{""length"":""12"",""split"":""3""}"	prefixWords	3 ^ split	27	True
+I	rawAssignments	conditional	app:proto:path-growth	fourStep,capacity	"{""length"":""12"",""split"":""3""}"	suffixWords	3 ^ (length - split)	19683	True
+I	rawAssignments	conditional	app:proto:path-growth	fourStep,capacity	"{""length"":""12"",""split"":""3""}"	allWords	3 ^ length	531441	True
+I	rawAssignments	conditional	app:proto:path-growth	fourStep,capacity	"{""length"":""12"",""split"":""3""}"	oneMore	3 ^ (length + 1)	1594323	True
+J	neutralWindow	conditional	app:ao-field-fractal-properties:accessor	neutral,clip	"{""copies"":""2"",""width"":""7"",""capacity"":""3""}"	branch	copies ^ 1 + copies	4	True
+J	neutralWindow	conditional	app:ao-field-fractal-properties:accessor	neutral,clip	"{""copies"":""2"",""width"":""7"",""capacity"":""3""}"	duration	2 * branch + 1	9	True
+J	neutralWindow	conditional	app:ao-field-fractal-properties:accessor	neutral,clip	"{""copies"":""2"",""width"":""7"",""capacity"":""3""}"	participation	min(duration, width)	7	True
+J	neutralWindow	conditional	app:ao-field-fractal-properties:accessor	neutral,clip	"{""copies"":""2"",""width"":""7"",""capacity"":""3""}"	pressure	capacity * participation	21	True
+J	neutralWindow	conditional	app:ao-field-fractal-properties:accessor	neutral,clip	"{""copies"":""2"",""width"":""7"",""capacity"":""3""}"	pending	capacity * max(duration - width, 0)	6	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	duration	2 * branch + 1	9	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	before	weight * min(duration,width)	21	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	after	weight * min(duration,width + extension)	27	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	pending	weight * max(0,duration - width)	6	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	left	weight * max(0,duration - width - extension)	0	True
+J	extendClip	conditional	app:ao-field-fractal-properties:accessor	neutral,pressure,overhang	"{""branch"":""4"",""width"":""7"",""extension"":""4"",""weight"":""3""}"	gain	after - before	6	True

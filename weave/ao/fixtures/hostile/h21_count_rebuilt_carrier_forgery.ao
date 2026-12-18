@@ -1,0 +1,9 @@
+"""
+Hostile h21 (Task 06 / Gate 19, Code 324): Reconstructing an ordered carrier from counts MUST be rejected.
+"""
+
+scope S_h21_counts: a21 ⊢ (
+    role = BETWEEN;
+
+    carrier_from_counts { counts = ledger_counts_only; };
+)

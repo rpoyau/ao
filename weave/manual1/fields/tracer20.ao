@@ -1,0 +1,8 @@
+realize open
+0|- tracer = 3:4:6
+0|- initial tracer +1
+0 ⊢ (prefix, ∂_T prefix, (0,6])
+view prefix E1 E2 E3 mod 5
+0 ⊢ (track, ∂_T track, (0,20])
+view track E1 E2 E3 mod 5
+read support

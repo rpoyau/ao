@@ -1,0 +1,67 @@
+"""
+Fixture 04 (R01): Multi-Owner FRG B_iso -> BETWEEN -> B_ring -> B_iso -> B_ring (Gate 4).
+Executes two distinct SELF owners across a move-only BETWEEN channel with explicit
+cross-owner write denial, real structural return ancestry M_k^C, trace-extracted
+single-origin delta_bip, and parsed-carrier three-way zero separation.
+"""
+
+scope S_frg_between: a3 ⊢ (
+    role = BETWEEN;
+
+    owner O_a { scope = 31; anchor = 310; };
+    owner O_b { scope = 32; anchor = 320; };
+
+    boundary B_iso: {
+        adm(e1; B_iso) = 1;
+        adm(e2; B_iso) = 1;
+        adm(0_H; B_iso) = 1;
+        adm(0_D; B_iso) = 1;
+    };
+
+    boundary B_ring: {
+        adm(e1; B_ring) = 1;
+        adm(e2; B_ring) = 1;
+        adm(0_H; B_ring) = 1;
+        adm(0_D; B_ring) = 1;
+        adm(g_a ↔ g_b; B_ring) = 1;
+    };
+
+    carrier c_cancelled = [ +eps | 0_H | -eps ];
+    carrier c_bound_zero = [ 0_H ];
+
+    walk node_a owner O_a on B_iso lineage 31 from 0: +eps@e1 ~> 0_H ~> -eps@e1;
+    walk node_b owner O_b on B_iso lineage 32 from 0: +eps@e2 ~> 0_H ~> -eps@e2;
+
+    # Multi-cycle walk on lineage 31: C_{31,0} (cut 3), C_{31,1} (cut 6), C_{31,2} (m=2, cut 11)
+    walk w_lineage owner O_a on B_iso lineage 31 from 0:
+        +eps@e1 ~> 0_H ~> -eps@e1 ~>
+        +eps@e2 ~> 0_H ~> -eps@e2 ~>
+        +eps@e1 ~> 0_H ~> 0_D ~> 0_D ~> -eps@e1;
+
+    contact c_frg = [1, 12];
+    returns r_frg = (0, 14];
+    causal { k_contact = 1; k_retain = 2; k_response = 3; };
+    admit_prefix pref_ab @ 1;
+
+    between link_iso: O_a ↔ O_b adm = 0 w = 3;
+    between link_ring: O_a ↔ O_b adm = 1 w = 3;
+
+    observe passive_frg_tap <= J_D;
+
+    ? frg_audit {
+        owner_a = O_a;
+        owner_b = O_b;
+        walk_a = node_a;
+        walk_b = node_b;
+        boundary_a = B_iso;
+        boundary_b = B_iso;
+        iso_link = link_iso;
+        ring_link = link_ring;
+    };
+    ! cancel_zero {
+        cancelled = c_cancelled;
+        bound = c_bound_zero;
+        absent = NOT-SELF;
+    };
+    ! delta_bip { walk = w_lineage; window = (0, 14]; split = 7; };
+)

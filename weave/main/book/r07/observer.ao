@@ -1,0 +1,251 @@
+scope observer
+
+derive <eq:awareness-state-factorization> as conditional
+  name "Project the same present from two retained states"
+  premise "Take the last certified recurrence as a cut address and immutable memory. Attach the two opposed paths of the retainedZero example as a separate, declared rebalancing record."
+  limit "The factorization specifies observation roles. Attaching this record does not claim that the selected recurrence actually caused a response."
+  relation currentTip = history first -k
+  relation located = currentTip link occurrences on id take after
+  pick vertex = located.after
+  pick seal = located.seal
+  pick origin = located.previous
+  fact cut = located.k
+  record now = Present(cut, vertex)
+  record memory = Closure(origin, seal)
+  given positive = @retainedZero.first
+  given negative = @retainedZero.second
+  given baseline = @retainedZero.independent
+  given recurrence = @retainedZero.recurrent
+  symbol retainedId source target portA portB boundary traceKey
+  calc net = positive + negative
+  check net == recurrence - baseline
+  record leftPath = Path(portA, positive)
+  record rightPath = Path(portB, negative)
+  require leftPath != rightPath
+  record provenance = Contributors(traceKey, leftPath, rightPath)
+  record zeroEntry = Retained(retainedId, source, target, boundary, cut, provenance, net)
+  record kept = Family(zeroEntry)
+  without removed = kept except zeroEntry
+  record withMemory = State(now, memory, kept)
+  record withoutEntry = State(now, memory, removed)
+  part presentA = withMemory.1
+  part presentB = withoutEntry.1
+  part traceA = withMemory.2
+  part traceB = withoutEntry.2
+  require presentA == presentB
+  require traceA == traceB
+  require withMemory != withoutEntry
+  arity retained = kept
+  arity absent = removed
+  check retained - absent == 1
+  check net == 0
+end
+
+derive <eq:awareness-operative-set> as conditional
+  name "Compare the same retained entry at two horizons"
+  premise "Use the delayedEffect matched trials. Assume this single entry valid, the same law and future inputs, and read the two supplied future observations for keeping, removing and restoring it."
+  limit "The outcomes are declared comparison data. An effect in this fixture supplies no causal certificate for the recurrence or the live gate."
+  given keptOne = @delayedEffect.keptOne
+  given keptTwo = @delayedEffect.keptTwo
+  given removedOne = @delayedEffect.removedOne
+  given removedTwo = @delayedEffect.removedTwo
+  given restoredOne = @delayedEffect.restoredOne
+  given restoredTwo = @delayedEffect.restoredTwo
+  record restoredFamily = Family(zeroEntry)
+  record restored = State(now, memory, restoredFamily)
+  require restored == withMemory
+  calc error = (restoredOne - keptOne)^2 + (restoredTwo - keptTwo)^2
+  calc atOne = 1 - eq(keptOne, removedOne)
+  calc atTwo = 1 - eq(keptTwo, removedTwo)
+  calc shortCount = retained * atOne
+  calc longCount = retained * max(atOne, atTwo)
+  calc byTwo = max(atOne, atTwo)
+  select shortFamily = kept by atOne
+  select longFamily = kept by byTwo
+  record shortSet = Operative(cut, shortCount, shortFamily)
+  record longSet = Operative(cut, longCount, longFamily)
+  require shortFamily == removed
+  require longFamily == restoredFamily
+  check error == 0
+  check shortCount == absent
+  check longCount == retained
+  require shortSet != longSet
+end
+
+derive <eq:operative-source-removal> as conditional
+  name "Remove one source at a time while preserving the target"
+  premise "Use the two single-source entries and four next-cut outcomes in sourceRemoval. Each source owns one entry. Both share a target."
+  limit "A zero joint difference can conceal both single-source effects. No numeric cancellation deletes an entry."
+  given both = @sourceRemoval.both
+  given withoutA = @sourceRemoval.withoutA
+  given withoutB = @sourceRemoval.withoutB
+  given neither = @sourceRemoval.neither
+  symbol fromA fromB idA idB proofA proofB
+  require fromA != fromB
+  require idA != idB
+  symbol loadA loadB
+  record linkA = Retained(idA, fromA, target, boundary, cut, proofA, loadA)
+  record linkB = Retained(idB, fromB, target, boundary, cut, proofB, loadB)
+  record family = Family(linkA, linkB)
+  without onlyB = family except linkA
+  without onlyA = family except linkB
+  without emptyA = onlyA except linkA
+  without emptyB = onlyB except linkB
+  require emptyA == emptyB
+  require onlyA != onlyB
+  part survivor = onlyB.1
+  require survivor == linkB
+  record before = State(now, memory, family)
+  record afterA = State(now, memory, onlyB)
+  part priorTrace = before.2
+  part sameTrace = afterA.2
+  require priorTrace == sameTrace
+  calc aEffect = both - withoutA
+  calc bEffect = both - withoutB
+  calc activeA = 1 - eq(aEffect,0)
+  calc activeB = 1 - eq(bEffect,0)
+  select bothActive = family by activeA activeB
+  arity active = bothActive
+  arity candidates = family
+  check active == candidates
+  check aEffect == -bEffect
+  check both - neither == 0
+end
+
+derive <eq:awareness-carriage> as conditional
+  name "Keep both inner operands beside the outer witness"
+  premise "Join the two input words to each fold by map and occurrence. Select a uniquely identified returned pair by word order and read the certificate at the receiving end cut."
+  limit "The fold certifies an outer return. Its ledger leaves the inner retained relation and the outer contact unbound. The carriage signature requires both. A further operative effect would require matched removal and restoration."
+  relation allPairs = proposals link operands on map id take leftWord rightWord leftAxis rightAxis
+  relation certified = allPairs where returned == 1
+  relation open = allPairs where returned == 0
+  verify certified vertex == 0
+  verify open vertex != 0
+  relation chosen = certified first k leftWord rightWord
+  pick leftId = chosen.leftId
+  pick rightId = chosen.rightId
+  pick owner = chosen.map
+  pick outerId = chosen.id
+  pick aWord = chosen.leftWord
+  pick bWord = chosen.rightWord
+  fact joined = chosen.k
+  fact endCut = chosen.endCut
+  record innerA = Inner(leftId, aWord)
+  record innerB = Inner(rightId, bWord)
+  record pair = Fold(innerA, innerB, joined)
+  record result = Outer(owner, outerId, endCut)
+  symbol innerRelation outerContact
+  record pendingInner = Unbound(innerRelation)
+  record pendingContact = Unbound(outerContact)
+  record lifted = Carriage(pendingInner, pair, result, pendingContact)
+  part needed = lifted.4
+  require needed == pendingContact
+  require needed != result
+  part fold = lifted.2
+  part second = fold.2
+  require second == innerB
+  check endCut > joined
+  relation phases = certified calc phase = returned
+  verify phases phase == 1
+  relation increment = phases fold by map sum phase as earned
+  fact earnedPhase = increment.earned
+  fact accepted = count certified
+  fact unsettled = count open
+  given folded = @foldClosed
+  given tried = @foldAttempts
+  check earnedPhase == accepted
+  check accepted == folded
+  check accepted + unsettled == tried
+  check unsettled > 0
+  observe chosen map id k leftId rightId endCut vertex returned
+end
+
+derive <eq:m3-finite-law> as conditional
+  name "Take the joint moments of crossing and sweep"
+  premise "Give every committed alternative in the moving window equal weight. Observe the two components crossing and sweep. Compute their full covariance twice, keeping repeated arrivals distinct."
+  limit "This measure weights the terminal prefix alternatives of this window. Other laws and apparatus maps may give different means and covariances."
+  relation sample = passages where region == moving.region
+  fact mass = count sample
+  check mass > 0
+  relation xx = sample calc a = crossing^2
+  relation xy = xx calc b = crossing*sweep
+  relation yy = xy calc c = sweep^2
+  relation raw = yy fold by k count as n sum crossing as xsum sum sweep as ysum sum a as aa sum b as ab sum c as bb sum outward as out
+  fact xSum = raw.xsum
+  fact ySum = raw.ysum
+  fact xxSum = raw.aa
+  fact xySum = raw.ab
+  fact yySum = raw.bb
+  fact outward = raw.out
+  calc mx = xSum / mass
+  calc my = ySum / mass
+  calc vx = xxSum / mass - mx^2
+  calc cov = xySum / mass - mx*my
+  calc vy = yySum / mass - my^2
+  record mean = Pair(mx, my)
+  record matrix = Covariance(vx, cov, cov, vy)
+  relation dx = sample calc x = crossing - mx
+  relation dy = dx calc y = sweep - my
+  relation sx = dy calc ax = x*x
+  relation sy = sx calc ay = y*y
+  relation products = sy calc axy = x*y
+  relation diffs = products calc square = (outward - (mx-my))^2
+  relation centered = diffs fold by k sum ax as varianceX sum ay as varianceY sum axy as covariance sum square as contrast
+  verify centered varianceX / mass == vx
+  verify centered varianceY / mass == vy
+  verify centered covariance / mass == cov
+  verify centered contrast / mass == vx + vy - 2*cov
+  check vx >= 0
+  check vy >= 0
+  check vx*vy >= cov^2
+  check mx - my == outward / mass
+  observe centered k varianceX covariance varianceY contrast
+end
+
+derive <eq:m3-observation-map> as model
+  name "Carry a gain and both endpoint phases into the count"
+  premise "Use the native recurrence count, two trial gains from gainSensitivity, and a declared quarter-to-half-turn endpoint reading. The contact interface and apparatus are named arguments of the map."
+  limit "The affine specialization requires independently calibrated equipment. These trial gains and endpoint values are illustrative. They do not turn every bip into a physical cycle."
+  given count = @bips
+  given gainA = @gainSensitivity.gainA
+  given gainB = @gainSensitivity.gainB
+  given start as share = 1/4
+  given finish as share = 1/2
+  symbol contactLog preparation meter
+  record apparatus = Map(memory, contactLog, cut, preparation, meter)
+  check gainA > 0
+  check gainB > 0
+  check start < 1
+  check finish < 1
+  calc offset = finish - start
+  calc turnsA = gainA * count + offset
+  calc turnsB = gainB * count + offset
+  calc restoredCount = (turnsA - offset) / gainA
+  check restoredCount == count
+  check turnsB - turnsA == (gainB - gainA) * count
+  check turnsA / gainA != count
+  record calibrated = Count(apparatus, gainA, offset, turnsA)
+end
+
+derive <eq:m3-cs133-tau-interface> as conditional
+  name "Recover duration, signed frequency and phase in full turns"
+  premise "Assume the positive reference count in siRatio has already been calibrated to Cs-equivalent turns on this same interval. Apply the Cs defining frequency printed in §7. Carry the exact full-turn factor τ symbolically."
+  limit "The reference count is a conditional input. The mapping supplies neither a clock realization nor an empirical validation. A signed phase rate can be negative."
+  given reference = @siRatio.reference
+  given cesium as pos = 9192631770
+  symbol tau
+  check reference > 0
+  calc duration = reference / cesium
+  calc rate = cesium * turnsA / reference
+  calc theta = tau * turnsA
+  calc angular = tau * rate
+  calc reverse = cesium * (-turnsA) / reference
+  check duration > 0
+  check cesium * duration == reference
+  check rate * duration == turnsA
+  check angular * duration == theta
+  check reverse == -rate
+  check reverse < 0
+  record estimate = Anchored(calibrated, duration, rate, theta, angular)
+end
+end

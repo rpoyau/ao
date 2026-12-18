@@ -1,0 +1,12 @@
+0 ⊢ (B, ∂_T B, (0,6])
+calc B coreSupport = walks + shell
+calc B coreDuration = copies * coreSupport + hinges
+calc B carrierDuration = 2 * (externalWalks + externalShell) + 1
+calc B corePressure = standingPressure
+calc B corePending = standingPending
+calc B counter = coreDuration / (coreDuration - carrierDuration)
+calc B co = coreDuration / (coreDuration + carrierDuration)
+calc B contrast = counter - co
+calc B dressed = release * co
+calc B dressedBase = base * co
+calc B relative = dressed / dressedBase

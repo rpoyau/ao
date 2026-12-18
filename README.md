@@ -1,5 +1,13 @@
 # a|Ω 2.0
 
+## AΩD Main in a|Ω · R08
+
+[Main.ao](weave/Main.ao) · [Manual I](weave/manual1/r08/README.md) · [Reading guide and tests](weave/main/book/r08/README.md)
+
+The paper, its native reader and all local build inputs live in [weave](weave/). Run its commands from that directory. The root workspace keeps its original build and fixtures.
+
+## Runtime
+
 This Rust workspace runs the a|Ω fixtures, checks the language and runtime
 boundaries, and measures the x86-64 implementation on Linux. All six crates
 build offline with the checked-in lockfile and no third-party crates.

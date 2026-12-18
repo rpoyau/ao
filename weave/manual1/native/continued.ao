@@ -1,0 +1,9 @@
+realize shell E1 E2 E3 E4
+0|- first = 1:2:6
+0|- second = 1:2:6
+1|- pair = first ++ second
+0|- initial first +1
+0|- initial second -1
+0 ⊢ (B, ∂_T B, (0,10])
+first ⋈_B second
+first --(RCD)--> second

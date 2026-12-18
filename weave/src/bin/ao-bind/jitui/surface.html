@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>§4 · Relational tesseract — a|Ω</title>
+<style>
+:root{--bg:#0b1119;--ink:#f1f5f4;--dim:#a1b1c4;--faint:#8296ac;--wire:#263544;--paper:#101925;--mint:#76f2cd;--gold:#ffbd78;--blue:#98b9ff;--pink:#ecabec;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--math:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Segoe UI',Arial,sans-serif;letter-spacing:.005em}
+button,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border:0;min-height:34px;padding:5px 11px;border-radius:6px}
+select{color-scheme:dark;border:1px solid var(--wire);background:#121e2b;max-width:100%}
+button:hover:not(:disabled),select:hover{background:#203243;color:white}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0}h1{font-size:19px;font-weight:550;letter-spacing:-.02em}
+.mono,code,.qty{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mini,.kicker{font:11px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.mini{letter-spacing:.025em;text-transform:none;font-size:12px}
+.mint{color:var(--mint)}.gold{color:var(--gold)}.dim{color:var(--dim)}.small{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}
+header{border-bottom:1px solid var(--wire);background:#0d141e}
+.shell{width:min(1440px,96%);margin:auto}
+header .shell{min-height:68px;gap:18px}
+.brand{font:26px var(--math);color:var(--mint);letter-spacing:.015em;white-space:nowrap}
+.divider{height:23px;width:1px;background:var(--wire)}
+#status{color:var(--dim);display:inline-flex;align-items:center;gap:8px;font-size:12px}
+#status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #76f2cd80}
+#status.stale:before{background:var(--gold)}
+#guide,.outline{border:1px solid var(--wire);font-size:13px}
+main{padding:22px 0 28px}
+.toolbar{gap:12px;margin-bottom:16px}
+.tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid #2a3848;border-radius:9px;background:#0c131e}
+.tabs button{min-height:30px;color:var(--dim);font-size:13px;padding:5px 13px;border-radius:5px}
+.tabs [aria-pressed="true"]{color:var(--ink);background:#233447;box-shadow:0 1px 4px #0003}
+#history{font-family:var(--mono);font-size:12px}
+#compare{font-size:12px;color:var(--mint);padding:5px 8px}
+.grid{border-radius:14px;overflow:hidden;border:1px solid #2b3c4c;display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,32%,455px);background:var(--paper)}
+.left{display:grid;grid-template-rows:1fr auto;min-width:0}
+.stage{position:relative;isolation:isolate;min-width:0;background:radial-gradient(ellipse at 54% 50%,#18374675,transparent 68%),#0d1723;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:460px}
+.stage:before{position:absolute;content:"";inset:0;z-index:-1;background-image:radial-gradient(#59708948 .7px,transparent .85px);background-size:21px 21px;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+#map{display:block;width:100%;height:clamp(455px,55vh,690px);font-family:var(--mono);touch-action:manipulation}
+.corner{position:absolute;top:21px;left:24px;pointer-events:none}
+#cutNo{font-size:28px;line-height:1.15;color:white;letter-spacing:-.06em}
+#cutTotal{font-size:14px;color:var(--dim)}
+#count{margin-top:5px;color:#b4c6d9;font-size:12px}
+#chartTools{position:absolute;right:16px;top:16px}
+#chartTools button{font-size:12px;background:#0f1a26d9;border:1px solid var(--wire);color:#bfd2de;padding:3px 10px}
+#chartTools button[aria-pressed="true"]{color:var(--mint);border-color:#426568}
+#map g[role=button]{cursor:pointer}
+#map g[role=button]:hover .dot,#map g:focus-visible .dot{stroke:white;stroke-width:4px}
+#map .tag{paint-order:stroke;stroke:#101c29;stroke-width:5px;stroke-linejoin:round}
+#map .scan{stroke-dasharray:2 19;animation:run 3.8s linear infinite}
+@keyframes run{to{stroke-dashoffset:-105}}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:16px;position:absolute;bottom:17px;left:24px;color:var(--dim);font:11px var(--mono);pointer-events:none}
+.legend span{display:flex;align-items:center;gap:6px}
+.key{width:13px;border-top:2px solid}
+.crumbs{padding:14px 22px 16px;border-top:1px solid var(--wire);background:#0e1823}
+#path{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:9px}
+#path button{font:13px var(--mono);background:#172434;border:1px solid #26394d;color:#cdd9e6;letter-spacing:.04em;min-height:31px;padding:4px 9px}
+#path button:last-of-type{color:var(--mint);background:#163336;border-color:#305854}
+#path button:hover{background:#264057}
+#path i{font-size:12px;font-style:normal;color:var(--faint)}
+#panel{border-left:1px solid var(--wire);padding:21px 24px;min-width:0}
+#panel h2{font-size:16px;letter-spacing:-.02em;font-weight:600}
+#panel section+section{border-top:1px solid var(--wire);padding-top:17px;margin-top:17px}
+#panel .tabs{width:100%;margin:12px 0 0}
+#panel .tabs button{flex:1;font-size:12px;white-space:nowrap}
+.formula{font:clamp(27px,2.45vw,39px)/1.2 var(--math);margin:15px 0 4px;letter-spacing:.005em;overflow-wrap:anywhere}
+.formula i{padding-left:1px}
+.normal{font:20px/1.4 var(--math);color:var(--dim);overflow-wrap:anywhere}
+#panel .law{width:100%;display:grid;grid-template-columns:minmax(82px,auto) 1fr 61px;align-items:center;gap:13px;padding:7px 0;text-align:left}
+#panel .law:hover{background:transparent;color:white}
+#panel .law:hover .bar{outline:1px solid #91b8cb}
+.law i{font:italic 18px var(--math);display:inline-block;min-width:18px}
+.law .qty{text-align:right;font-size:14px}
+.bar{height:6px;background:#263748;overflow:hidden;border-radius:3px}
+.bar div{height:100%;border-radius:3px}
+.headers,.event{display:grid;grid-template-columns:1.25fr .95fr .77fr .86fr .88fr;align-items:center;text-align:left;width:100%;gap:4px;padding:6px 5px;line-height:1.2}
+.headers{font:11px var(--mono);color:var(--dim);padding-top:13px}
+.event{font:12px var(--mono);border-top:1px solid #213040;border-radius:0;color:#dce6f0}
+.event[aria-pressed=true]{background:#203240}
+.event span:last-child,.headers span:last-child{text-align:right}
+.list{max-height:160px;overflow-y:auto;scrollbar-width:thin}
+.details{margin-top:12px;line-height:1.5;font-size:12px;color:var(--dim)}
+#panel .hint{color:var(--dim);font-size:13px;line-height:1.6;margin:9px 0}
+#trace{margin-top:11px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+#trace button{font:12px var(--mono);min-height:25px;padding:5px 6px;background:#213345}
+#trace button:last-child{color:var(--mint)}
+.line{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:13px}
+.playback{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding:17px 0 12px}
+#play{background:var(--mint);color:#082623;width:43px;height:43px;border-radius:50%;display:grid;place-content:center}
+#play:hover{background:#b1ffe9}
+.transport{gap:4px}.transport button{display:grid;place-content:center}
+#timeline{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:5px}
+#timeline button{font:12px var(--mono);color:var(--dim);position:relative;background:var(--paper);padding:10px 1px;border:1px solid #25384b}
+#timeline button[aria-current=true]{background:#153433;border:1px solid #4d9d88;color:var(--mint)}
+#timeline button:hover{background:#233747}
+.note{border-top:1px solid #22303d;padding-top:12px;color:var(--dim);font-size:12px;line-height:1.6}
+dialog{width:min(520px,90%);border:1px solid #385063;border-radius:15px;background:#111e2c;color:var(--ink);padding:25px}
+dialog::backdrop{background:#050b15aa;backdrop-filter:blur(5px)}
+dialog p{color:#c1d2e0;margin:15px 0}
+dialog b{color:var(--mint)}dialog h2{font-size:21px}
+#routeBox label{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:12px}
+#routeBox select{font:13px var(--mono);color:var(--ink)}
+#resetRoute{font-size:12px;color:var(--mint)}
+#path.route{gap:4px;display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr))}
+#path.route button{color:var(--dim);background:#172434;border:1px solid #26394d;padding:5px 0;letter-spacing:0}
+#path.route button:hover{background:#264057}
+#path.route button.prior{color:var(--pink);background:#402945;border-color:#754476}
+#path.route button.next{color:var(--mint);background:#163336;border-color:#305854}
+.blue{color:var(--blue)}.pink{color:var(--pink)}
+.amounts{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:end;margin:14px 0 9px}
+.amounts b{font:28px/1.25 var(--mono);display:block}
+.amounts .symbol{font:22px/1.5 var(--math);color:var(--dim);padding:0 3px}
+.amounts span{font:12px/1.6 var(--mono)}
+.amounts .blue b:before{content:'('}.amounts .blue b:after{content:')'}
+#panel .movement .event,#panel .movement .headers{grid-template-columns:1.15fr 1.85fr .55fr .55fr .55fr;text-align:right}
+#panel .movement span:nth-child(-n+2){text-align:left}
+#panel .movement .event{font-size:11px}
+#panel .movement .headers{padding-top:8px}
+#panel .movement .event span:nth-child(2){white-space:nowrap}
+#panel .movement .event:hover{background:#223449}
+#panel .movement .list{height:138px}
+#channel{min-height:30px;font-size:12px;margin-left:auto;padding:3px 5px;max-width:50%}
+#fixed{font-size:12px;color:var(--gold);min-height:26px;padding:3px 0}
+.disclosure{width:100%;padding:0;min-height:30px;text-align:left;gap:5px}
+.disclosure strong{font-weight:550}
+.receipts{max-height:250px;overflow-y:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.receipts p{font-size:12px;line-height:1.6}
+.receipts .mono{white-space:normal}
+.records{margin-top:9px;padding:10px 0;border-top:1px solid var(--wire)}
+.records .row{font-size:12px;gap:6px;margin-bottom:6px}
+.records .mono{white-space:nowrap}
+.sourceRow{color:var(--dim);font:12px var(--mono)}
+.motionKey .key{border-width:3px}
+#map .arriving{animation:pulse 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{from{transform:scale(.8);opacity:.92}to{transform:scale(1.55);opacity:0}}
+[hidden]{display:none!important}
+@media(max-width:990px){#panel{padding:18px 16px}.grid{grid-template-columns:minmax(0,1fr) 330px}.stage{min-height:430px}#map{height:440px}.legend{gap:12px}.crumbs{padding:14px} .corner{top:14px;left:16px}#chartTools{top:12px;right:12px}}
+@media(max-width:790px){
+.shell{width:94%}header .shell{min-height:58px;gap:8px}h1{font-size:16px}.brand{font-size:21px}.desktop{display:none}main{padding:13px 0}
+.grid{display:block}.stage{min-height:0;aspect-ratio:1.19}#map{height:100%;padding:16px 0 8px}.legend{font-size:10px;bottom:10px;left:14px}#cutNo{font-size:21px}#count{font-size:10px}
+#panel{border-left:0;border-top:1px solid var(--wire);padding:17px 18px}
+.toolbar{gap:8px;margin-bottom:10px}.toolbar .tabs{width:100%}.toolbar .tabs button{flex:1}
+#historyBox{width:100%}#history{flex:1}.playback{grid-template-columns:auto 1fr;gap:10px}.controls{grid-column:1/-1;justify-content:space-between}
+#timeline{gap:3px}.transport{gap:1px}.transport button{padding:3px 6px}#play{width:34px;height:34px}
+#path button{font-size:11px;padding:5px 6px;min-height:28px}#path{gap:2px}
+#status{font-size:0;gap:0}.tabs button{font-size:12px}.formula{font-size:30px}.note{font-size:11px}
+#chartTools button{font-size:10px;min-height:28px}#panel .list{max-height:140px}
+.toolbar>.row:first-child,#routeBox{width:100%}
+#routeBox{justify-content:space-between;gap:4px}
+#routeBox label{font-size:11px;gap:4px}
+#routeBox select{padding:4px 6px}
+#resetRoute{padding:4px}
+#tabs button{white-space:nowrap;padding:5px 6px;font-size:clamp(10px,3.1vw,13px)}
+#path.route{gap:2px}
+#path.route button{font-size:clamp(10px,2.8vw,13px);min-height:34px}
+.motionKey{gap:8px;font-size:clamp(9px,2.5vw,11px);left:0;width:100%;justify-content:center}
+.motionKey span{gap:3px}
+.motionKey .key{width:9px}
+#map[data-motion=true] .tag{font-size:19px}
+}
+@media(max-width:365px){.motionKey{gap:5px;font-size:8px}.motionKey .key{width:5px}.amounts b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#map .scan,#map .arriving{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="shell row spread">
+<div class="row"><span class="brand">a|Ω</span><div class="divider"></div><h1>Relational tesseract</h1><span class="mini desktop">§4</span></div>
+<div class="row"><span id="status" role="status">Loading</span><button id="guide">Guide</button></div>
+</div></header>
+<main class="shell">
+<div class="row spread toolbar wrap">
+<div class="row"><div class="tabs" id="tabs"><button data-view="motion" id="moving" aria-pressed="false" hidden>Moving boundary</button><button data-view="law" aria-pressed="true">History &amp; law</button><button data-view="boundary" aria-pressed="false">Finite Stokes</button></div><span class="mini desktop" id="name"></span></div>
+<div class="row" id="historyBox"><select id="history" aria-label="Visible history"></select><button id="compare"></button></div>
+<div class="row" id="routeBox" hidden><label>Prior centre <select id="prior"></select></label><span class="dim">→</span><label>New centre <select id="nextCentre"></select></label><button id="resetRoute">Reset route</button></div>
+</div>
+<div class="grid">
+<div class="left">
+<div class="stage">
+<svg id="map" viewBox="-410 -285 840 580" role="group" aria-label="Projected tesseract. Select a destination to unfold the next chart."></svg>
+<div class="corner"><div class="kicker">Cut</div><span class="mono" id="cutNo"></span> <span id="cutTotal" class="mono"></span><div id="count"></div></div>
+<div id="chartTools" class="row"><button id="coordinates" aria-pressed="true">Labels</button><button id="nest" aria-pressed="true">Insets</button></div>
+<div class="legend" id="legend"></div>
+</div>
+<div class="crumbs"><div class="row spread"><div class="kicker" id="pathHeading">Prior history</div><span id="thread" class="mini"></span></div><div id="path"></div></div>
+</div>
+<aside id="panel" aria-label="Selected relation"></aside>
+</div>
+<div class="playback">
+<div class="row transport">
+<button id="prev" aria-label="Previous cut" title="Previous cut"><svg width="18" height="18" viewBox="0 0 20 20"><path fill="currentColor" d="M4 4h2v12H4zm12 0v12L7 10Z"/></svg></button>
+<button id="play" aria-label="Play cuts" title="Play or pause"></button>
+<button id="next" aria-label="Next cut" title="Next cut"><svg width="18" height="18" viewBox="0 0 20 20"><path fill="currentColor" d="M16 4h-2v12h2zM4 4v12l9-6Z"/></svg></button>
+</div>
+<nav id="timeline" aria-label="Select a cut"></nav>
+<div class="row controls"><select id="rate" aria-label="Playback speed"><option value="2400">0.5×</option><option value="1200" selected>1×</option><option value="600">2×</option><option value="300">4×</option></select>
+<div class="tabs" id="mode"><button data-mode="causal" aria-pressed="false">At cut</button><button data-mode="full" aria-pressed="true">Retrospective</button></div></div>
+</div>
+<div class="row spread wrap note"><span id="summary"></span><span id="rev" class="mono"></span></div>
+</main>
+<dialog id="help"><div class="row spread"><h2>Reading the cuts</h2><button class="outline" autofocus>Close</button></div>
+<p><b>Follow a history.</b> Each four-bit address is a vertex. Thin edges change one bit. A ring at a vertex keeps the base address fixed. Small wireframes show the next chart nested at a destination. Select one to descend, or choose an earlier address below the chart.</p>
+<p><b>Change the measure.</b> Immediate gives one unit to each eligible child. Terminal counts the paths that reach the horizon. Select an occurrence to see parent IDs, token and return flags. A tip marks a return. The two signs need not agree on it.</p>
+<p><b>Compare histories.</b> The comparison button switches between different histories at the same vertex and cut. An absent destination in a supported law has zero mass. The source preparation at cut one has no fitted law.</p>
+<p><b>Finite Stokes.</b> Choose any centre. Each occurrence contributes +1 at its source and −1 at its target, independent of token polarity. The view checks all events in the cut, including stationary legs. The region is fixed for each comparison.</p>
+<div id="movingHelp" hidden>
+<p><b>Move the boundary.</b> Choose a vertex to change the new centre at this cut. It becomes the prior centre at the next cut. Pink and mint show vertices leaving and entering. Dashed and solid rings mark the prior and new centres. A plus or minus marks a target with witnessed sweep. Gold edges carry crossings in either direction. The route starts before the first cut.</p>
+<p><b>Read one occurrence.</b> Let a and b be membership before and after the cut. For an event from u to v, crossing is a(u) − a(v). Sweep is b(v) − a(v). Subtracting sweep leaves a(u) − b(v). A stationary event can have sweep. Select a row to open its history.</p>
+<p><b>Shedding.</b> The event stream records no emission witness. The separate RC-032 example uses supplied weighted records for all three channels. Only that example adds the emitted amount.</p>
+</div>
+<p><b>Timing.</b> Arrow keys step, space plays. At cut suppresses retrospective evidence until the horizon. Playback is a view of a verified revision. In the live server, a valid source change replaces the entire revision.</p>
+</dialog>
+<script type="application/json" id="embedded">__AO_STATE__</script>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const split=s=>s.trimEnd().split('\n').map(r=>r.split('\t'));
+const palette=['#76f2cd','#ffbd78','#9dbdff','#f1ade7','#cedd87'];
+function need(test){if(!test)throw Error('Unverified chart')}
+// The observer supplies both the unit terms and their folded values.
+// Only index them here. A cut never changes the event or its parent ID.
+function movement(rows,points,regions,levels,counts,H){
+    const route=[],motion=new Map(),transport=new Map(),reference=new Map();
+    const supply=new Map(['cross','sweep','shed'].map(s=>[s,new Map()]));
+    const whole=v=>/^-?\d+$/.test(v);
+    let control,bench;
+    const receipts=[],emissions=[];
+    const support=levels.map(level=>new Set([...level.values()].flatMap(g=>g.events.map(e=>e.before+'/'+e.after))));
+    for(const [tag,...a] of rows){
+        if(tag==='bench'){
+            need(!bench&&a.length===4&&(a[0]==='unbound'||whole(a[0]))&&a.slice(1).every(whole));bench=a;
+        }else if(tag==='receipt'){
+            need(a.length===17);receipts.push(a);
+        }else if(tag==='emission'){
+            need(a.length===5);emissions.push(a);
+        }else if(tag==='control'){
+            need(!control&&a.length===4&&a.every(whole));control=a;
+        }else if(tag==='controlRegion'){
+            const [v,was,now]=a;
+            need(a.length===3&&points.has(v)&&!reference.has(v)&&/^[01]{2}$/.test(was+now));
+            reference.set(v,[was,now]);
+        }else if(tag==='supply'){
+            const [kind,index,amount]=a;
+            const set=supply.get(kind);
+            need(a.length===3&&set&&/^[1-9]\d*$/.test(index)&&!set.has(index)&&whole(amount));
+            set.set(index,amount);
+        }else{
+            const [cut,prior,next,...values]=a,key=a.slice(0,3).join('/');
+            need(/^\d+$/.test(cut)&&+cut>=1&&+cut<=H&&regions.has(prior)&&regions.has(next));
+            if(tag==='route'){
+                need(!values.length&&!route[+cut]);route[+cut]=[prior,next];
+            }else if(tag==='motion'){
+                need(!motion.has(key)&&values.length===5&&values.every(whole)&&+values[0]===counts[+cut]);
+                motion.set(key,values);
+            }else{
+                const [from,to,...amounts]=values,edge=from+'/'+to;
+                need(support[+cut].has(edge)&&amounts.length===7&&amounts.every(whole));
+                if(!transport.has(key))transport.set(key,new Map());
+                const links=transport.get(key);
+                need(!links.has(edge));links.set(edge,amounts);
+            }
+        }
+    }
+    need(control&&reference.size===points.size&&[...supply.values()].every(s=>s.size));
+    for(let i=1;i<=H;i++){
+        need(route[i]&&(i===1||route[i][0]===route[i-1][1]));
+        for(const a of points.keys())for(const b of points.keys()){
+            const key=i+'/'+a+'/'+b;
+            need(motion.has(key)&&transport.get(key)?.size===support[i].size);
+        }
+    }
+    need(bench?+bench[3]===receipts.length:!receipts.length&&!emissions.length);
+    return {route:[route[1][0],...route.slice(1).map(r=>r[1])],motion,transport,reference,supply,control,bench,receipts,emissions};
+}
+function read(raw){
+    const rows=split(raw.feed),start=rows.shift(),end=rows.pop(),H=Number(start[6]);
+    need(start[0]==='begin'&&start[1]==='1'&&end[0]==='commit'&&end.slice(1,7).join()===start.slice(1).join()&&H>0&&H<=8);
+    const levels=Array.from({length:H+1},()=>new Map()),id=new Map(),results=[],counts=[0];
+    let cut=0,sealed=true,settled=false,bindings=0;
+    for(const [tag,...f] of rows){
+        if(tag==='binding'){need(!cut);bindings++;continue}
+        if(tag==='cut'){need(!settled&&sealed&&+f[0]===cut+1);cut++;counts.push(0);sealed=false;continue}
+        if(tag==='seal'){need(!sealed&&+f[0]===cut&&counts[cut]===+f[1]);sealed=true;continue}
+        if(tag==='horizon'){need(sealed&&!settled&&cut===H&&+f[0]===H);settled=true;continue}
+        if(tag==='result'){need(settled);results.push(f);continue}
+        const [k,no,parent,token,before,after,tip,bip,flip,path]=f,p=id.get(parent);
+        need(tag==='event'&&!sealed&&+k===cut&&!id.has(no)&&/^\d+$/.test(no)&&/^[01]{4}$/.test(after));
+        need(cut===1?parent==='0'&&path===before:p&&p.k===cut-1&&p.after===before&&path===p.path+','+before);
+        const e={k:cut,no,parent,token,before,after,tip,bip,flip,path};
+        if(!levels[cut].has(path))levels[cut].set(path,{path,before,events:[],laws:new Map()});
+        levels[cut].get(path).events.push(e);id.set(no,e);counts[cut]++;
+    }
+    need(settled&&id.size===+end[7]&&bindings===+end[8]&&results.length===+end[9]);
+    const points=new Map(),edges=[],regions=new Map(),inside=new Map(),balance=new Map(),marks=new Map();
+    let radix;
+    const motionRows=[];
+    for(const [tag,...a] of split(raw.atlas)){
+        if(['route','motion','transport','control','controlRegion','supply','bench','receipt','emission'].includes(tag))motionRows.push([tag,...a]);
+        const [k,path,v,x,y]=a;
+        if(tag==='radix')radix=BigInt(k);
+        if(tag==='points')points.set(k,[+path,+v]);
+        if(tag==='scaffold')edges.push(a);
+        if(tag==='regions'){
+            if(!regions.has(k))regions.set(k,new Set());
+            regions.get(k).add(path)
+        }
+        if(tag==='inside'){
+            const key=k+'/'+path;
+            if(!inside.has(key))inside.set(key,[]);
+            const e=id.get(v);need(e&&e.k===+k);
+            inside.get(key).push({event:e,side:x,cross:y==='1'});
+        }
+        if(tag==='balance')balance.set(k+'/'+path,a.slice(2));
+        if(tag==='trail'){
+            const e=id.get(k);
+            need(e&&!e.trail&&a.length===6&&a.slice(1).every(n=>/^-?\d+$/.test(n)));
+            e.trail=a.slice(1)
+        }
+        if(tag==='marks'){
+            const e=id.get(k);need(e&&!marks.has(k));
+            const [cx,cy,scale,tx,ty]=a.slice(1,6).map(BigInt);
+            need(scale===radix**BigInt(e.k));
+            // Undo only the camera transform. All addresses came from nest.
+            const local=[Number(tx-cx*radix),Number(ty-cy*radix)];
+            need(String(points.get(e.after))===String(local));
+            const m={cx,cy,scale,tx,ty,local,paths:a[6]};marks.set(k,m);e.mark=m;
+        }
+        if(tag==='origins'){
+            const g=levels[+k].get(path);need(g&&g.before===v);
+            g.origin=[+x,+y];g.form=a.slice(5);
+        }
+        if(tag==='labels'){
+            const g=levels[+k].get(path);
+            g.laws.set(v,{at:[+x,+y],letter:a[5],prob:[a[7],a[6]]});
+        }
+    }
+    need(points.size===16&&edges.length===32&&balance.size===16*H&&marks.size===id.size);
+    let pair=null;
+    for(const [tag,k,path,...f] of results){
+        if(tag==='witness'&&k==='visible')pair=[f[1],f[4]];
+        if(!['equivalence','laws','orientedForms','forms'].includes(tag))continue;
+        const g=levels[+k].get(path);need(g);
+        if(tag==='equivalence')g.norm=f.slice(0,2);
+        if(tag==='orientedForms')g.net=f[0];
+        if(tag==='forms'){need(g.form[0]===f[0]&&g.form[1]===f[1]);g.mass=[f[3],f[2]]}
+        if(tag==='laws'){
+            const term=g.laws.get(f[0]);need(term&&term.prob[0]===f[6]&&term.prob[1]===f[3]);
+            term.weights=[f[4],f[1]];
+        }
+    }
+    for(const e of id.values()){
+        if(e.k===1)continue;
+        const p=id.get(e.parent).mark;
+        need(e.mark.cx===p.tx&&e.mark.cy===p.ty);
+    }
+    const colors=new Map();
+    const letters=[...new Set(levels.flatMap(l=>[...l.values()].flatMap(g=>[...g.laws.values()].map(t=>t.letter))))].sort((a,b)=>a.length-b.length||a.localeCompare(b));
+    letters.forEach((l,i)=>colors.set(l,palette[i%palette.length]));
+    const moving=motionRows.length?movement(motionRows,points,regions,levels,counts,H):null;
+    for(const e of id.values())need(Boolean(moving)===Boolean(e.trail));
+    return {H,points,edges,id,levels,counts,pair,colors,regions,inside,balance,radix,moving,scene:start[5],owner:start[2],scope:start[3],rev:raw.rev};
+}
+
+let rendered,legsView='cross',d,k,path,centre,eventId=null,view='law',measure=0,mode='full',timer=0,labels=true,insets=true;
+let route=[],channel='all',referenceOpen=false,benchOpen=false;
+const group=()=>d.levels[k].get(path);
+const hindsight=()=>mode==='full'||k===d.H;
+const peers=()=>[...d.levels[k].values()].filter(g=>g.before===group().before&&g.path!==path);
+function select(p,n,keep=false){
+    path=p; k=p.split(',').length;
+    if(!keep||!centre)centre=group().before;
+    eventId=n||null;
+}
+function accept(data){
+    const fresh=read(data);
+    const old=path;rendered=null;
+    if(fresh.moving){
+        if(!d?.moving)view='motion';
+        if(!d?.moving||String(d.moving.route)!==String(fresh.moving.route))route=fresh.moving.route.slice();
+    }else if(view==='motion')view='law';
+    d=fresh;
+    select((old&&d.levels[k]?.has(old))?old:d.pair?.[0]||[...d.levels[1].keys()][0],null,!!old);
+    if(!old&&d.moving&&d.H>=4&&k!==4)select([...d.levels[4].keys()][0]);
+    draw();
+}
+function move(where){
+    const n=Math.max(1,Math.min(d.H,where));
+    const past=path.split(',');
+    if(n===k)return;
+    if(n<k)select(past.slice(0,n).join(','),null,view==='boundary');
+    else while(k<n){
+        const next=d.levels[k+1],picked=d.id.get(eventId);
+        let p=path+','+picked?.after;
+        if(!next.has(p))p=[...next.keys()].find(x=>x.startsWith(path+','))||[...next.keys()][0];
+        select(p,null,view==='boundary');
+    }
+    draw()
+}
+const setPressed=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+function show(tab,key,v){
+    for(const b of $(tab).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[key]===v))
+}
+function option(val,label,active){
+    return `<option value="${esc(val)}"${active?' selected':''}>${esc(label)}</option>`
+}
+function playback(){
+    $('play').innerHTML=`<svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor">${timer?'<path d="M5 4h3v12H5zm7 0h3v12h-3z"/>':'<path d="M6 3v14l11-7Z"/>'}</svg>`;
+    $('play').setAttribute('aria-label',timer?'Pause':'Play cuts');
+}
+function stop(){clearInterval(timer);timer=0;playback()}
+function play(){
+    if(timer){stop();return}
+    if(k===d.H)move(1);
+    timer=setInterval(()=>{move(k+1);if(k===d.H)stop()},+$('rate').value);
+    playback();
+}
+function switchView(to){view=to;if(view==='boundary')centre=group().before;draw()}
+function choose(v){
+    if(view==='motion'){route[k]=v;draw();return}
+    if(view==='boundary'){centre=v;draw();return}
+    const p=path+','+v;
+    if(hindsight()&&d.levels[k+1]?.has(p)){select(p);draw();return}
+    const ids=group().events.filter(e=>e.after===v).map(e=>e.no);
+    if(ids.length)eventId=ids[(ids.indexOf(eventId)+1)%ids.length];
+    draw();
+}
+function formula(s){
+    return esc(s).replace(/([a-zA-Z][a-zA-Z0-9]*)/g,l=>`<i style="color:${d.colors.get(l)||'inherit'}">${l}</i>`).replaceAll('*','').replaceAll(' - ',' − ')
+}
+function line(label,value){return `<div class="line"><span class="dim">${label}</span><span class="mono">${value}</span></div>`}
+function historyPanel(g){
+    const active=hindsight(),terms=active?[...g.laws]:[],e=d.id.get(eventId);
+    let text=`<section><div class="row spread"><h2>${active&&g.form?'Expression':k===1?'Preparation':'Committed cut'}</h2><span class="mini">${esc(g.before)} · k = ${k}</span></div>`;
+    if(active&&g.form){
+        text+=`<div class="tabs" id="measure"><button data-weight="0" aria-pressed="${measure===0}">Terminal paths</button><button data-weight="1" aria-pressed="${measure===1}">Immediate</button></div>
+        <div class="formula" id="formula">${formula(g.form[measure])}</div>
+        <div class="normal" id="normalized">${g.norm?formula(g.norm[measure]):'No terminal support'}</div>
+        </section><section><div class="row spread"><h2>Conditional law</h2><span class="mini">${esc(g.mass[measure])} ${measure?'children':'paths'}</span></div>`;
+        for(const [v,l] of terms){
+            const c=d.colors.get(l.letter);
+            const [n,b=1]=l.prob[measure].split('/');
+            text+=`<button class="law" data-site="${v}" title="${d.levels[k+1]?.has(path+','+v)?'Unfold':'Inspect'} ${v}"><span><i style="color:${c}">${esc(l.letter)}</i> <span class="mini">${v}</span></span><span class="bar"><div style="background:${c};width:${100*n/b}%"></div></span><span class="qty">${esc(l.prob[measure])}</span></button>`
+        }
+        if(!terms.length)text+='<p class="hint">No outgoing law on this support.</p>';
+    }else text+=`<p class="hint">${k===1?'The first edge is the declared preparation. Conditionals start at the next cut.':'Only committed events through this cut are visible. The terminal weights and formal sums will appear at the horizon.'}</p>`;
+    text+=`</section><section><div class="row spread"><h2>Occurrences</h2><span class="mini">${g.events.length} in this history</span></div>
+        <div class="headers"><span>ID</span><span>Token</span><span>To</span><span>Tip</span><span>${active?'Paths':'Parent'}</span></div><div class="list" id="events">`;
+    for(const row of g.events){
+        const c=active&&g.laws.has(row.after)?d.colors.get(g.laws.get(row.after).letter):'#c5d1e2';
+        text+=`<button class="event" data-event="${row.no}" aria-pressed="${row.no===eventId}"><span>${row.no}</span><span style="color:${c}">${esc(row.token)}</span><span>${row.after}</span><span style="color:${row.tip==='1'?'var(--mint)':'var(--dim)'}">${row.tip==='1'?'Yes':'–'}</span><span>${active?esc(row.mark.paths):row.parent}</span></button>`;
+    }
+    text+='</div>';
+    if(e){
+        const ancestors=[];
+        for(let n=e;n;n=d.id.get(n.parent))ancestors.unshift(n);
+        text+=`<div class="details">Parent ${e.parent} &nbsp;·&nbsp; tip ${e.tip} &nbsp;·&nbsp; bip ${e.bip} &nbsp;·&nbsp; flip ${e.flip}</div>
+        <div id="trace">${ancestors.map(a=>`<button data-ancestor="${a.no}">${a.no}</button>`).join(' › ')}</div>`;
+        if(e.trail){
+            const declared=route.slice(0,k+1).every((c,i)=>c===d.moving.route[i]);
+            text+='<div class="details"><strong>Boundary along this lineage</strong></div>';
+            text+=ancestors.map(h=>{
+                const a=route[h.k-1],b=route[h.k];
+                const [,,,,x,y,z]=d.moving.transport.get(h.k+'/'+a+'/'+b).get(h.before+'/'+h.after);
+                return line('Cut '+h.k+' · '+a+' → '+b,signed(x)+' − ('+signed(y)+') = '+signed(z));
+            }).join('');
+            if(declared){
+                const [start,end,x,y,z]=e.trail;
+                text+='<div class="details" id="trail">Window (0, '+k+'] · initial '+start+' → final '+end+'</div>'+amounts(x,y,z);
+            }else text+='<p class="hint">Edited route. Reset the route for the verified window total.</p>';
+        }
+    }else{
+        text+=`<div class="details">${active&&g.net!==undefined?'Signed terminal sum &nbsp; <span class="mono">'+esc(g.net)+'</span><br>':''}Select an occurrence to trace its parents.</div>`;
+    }
+    return text+'</section>';
+}
+function boundaryPanel(){
+    const [ends,div,cross,flux,legs,local]=d.balance.get(k+'/'+centre);
+    return `<section><div class="row spread"><h2>Finite Stokes</h2><span class="mini">All of cut ${k}</span></div>
+    <div class="formula"><span class="mint">${div}</span> = <span class="gold">${flux}</span></div>
+    <p class="hint">Summed divergence equals outward flux for this fixed region. Move the centre to examine another cut through the same events.</p></section>
+    <section><div class="row spread"><h2>Region</h2><span class="mono mint">${centre}</span></div>
+    ${line('Vertices inside',d.regions.get(centre).size)}${line('Incidences inside',ends)}${line('Interior legs',legs)}${line('Interior sum',local)}${line('Crossing events',cross)}
+    </section><section><div class="row spread"><div class="tabs"><button data-filter="cross" aria-pressed="${legsView==='cross'}">Crossings</button><button data-filter="pairs" aria-pressed="${legsView==='pairs'}">Interior pairs</button></div></div><div class="list" style="margin-top:10px">${crossingRows()}</div>
+    <p class="hint">Select a row to open its history. Interior +1 and −1 belong to the same event. They cancel in the sum.</p></section>`
+}
+function crossingRows(){
+    let html='';
+    for(const {event:e,side,cross} of d.inside.get(k+'/'+centre)||[]){
+        if(legsView==='cross'?!cross:cross||side!=='1')continue;
+        html+=`<button class="event" data-ancestor="${e.no}" style="grid-template-columns:1fr 1.8fr 1.1fr"><span>${e.no}</span><span>${e.before} → ${e.after}</span><span class="${cross?'gold':'mint'}">${!cross?'+1 −1':side==='1'?'+1':'−1'}</span></button>`;
+    }
+    return html||'<p class="mini">No matching events in this cut.</p>';
+}
+
+const signed=s=>s==='0'?s:s.startsWith('-')?'−'+s.slice(1):'+'+s;
+const amounts=(x,y,z)=>`<div class="amounts">
+    <span class="gold">Crossing<b>${signed(x)}</b></span><i class="symbol">−</i>
+    <span class="blue">Sweep<b>${signed(y)}</b></span><i class="symbol">=</i>
+    <span class="mint">Relative<b>${signed(z)}</b></span></div>`;
+function controlPanel(){
+    const {supply,reference,control:[cross,sweep,shed,out]}=d.moving;
+    const members=i=>[...reference].filter(([,r])=>r[i]==='1').map(([v])=>v).join(' · ');
+    const rows=[['cross','Crossing',cross],['sweep','Sweep',sweep],['shed','Shedding',shed]];
+    return `<section><button id="ref" aria-expanded="${referenceOpen}" class="disclosure row spread">
+    <strong>RC-032 · supplied weights</strong><span class="mini">${signed(out)} ${referenceOpen?'−':'＋'}</span></button>
+    ${referenceOpen?`<div class="records">
+        <div class="row spread"><span class="pink">Prior</span><span class="mono">${members(0)}</span></div>
+        <div class="row spread"><span class="mint">New</span><span class="mono">${members(1)}</span></div>
+        ${rows.map(([kind,label,value])=>`<div class="row spread"><span>${label}</span><span class="sourceRow">${[...supply.get(kind)].map(([i,n])=>`<span data-supply="${kind}-${i}">#${i} · ${n}</span>`).join('　 ')}</span><strong class="mono">${value}</strong></div>`).join('')}
+        <div class="normal">${cross} − ${sweep.startsWith('-')?'('+sweep+')':sweep} + ${shed} = <span class="mint">${out}</span></div>
+        <p class="hint">The manual supplies each contribution independently. This example has its own boundary and scale.</p>
+    </div>`:''}</section>`;
+}
+function benchPanel(){
+    const {bench,receipts,emissions}=d.moving;
+    if(!bench)return '';
+    const [cost,depth,total,delivered]=bench;
+    const rows=receipts.map(r=>{
+        const [branch,first,end,issued,received,route,recipient,pressure,exo,postCut,postVertex,recipientVertex,boundary,sender,hinge,tokens,digest]=r.map(esc);
+        return `<article class="records"><p class="mint">Branch ${branch} · ${route} · amount ${exo}</p>
+        <p>Parent ${first}–${end} · pressure ${pressure} · hinge ${hinge}<br>
+        Issued ${issued} by ${sender} → received ${received} by ${recipient} at ${recipientVertex}<br>
+        After emission · cut ${postCut} at ${postVertex} · boundary ${boundary}</p>
+        <p class="mono dim">${tokens}<br>${digest}</p></article>`;
+    });
+    return `<section><button id="bench" aria-expanded="${benchOpen}" class="disclosure row spread">
+    <strong>E2 · conditional bench</strong><span class="mini">${cost==='unbound'?'Unbound':delivered+' / '+total} ${benchOpen?'−':'＋'}</span></button>
+    ${benchOpen?`<p class="hint">Separate run · depth ${depth} · ${cost==='unbound'?'no allocation bound':'cost '+cost}. Its delivery cuts are independent of &#167;4.</p>
+        <div class="receipts">${emissions.map(r=>{
+            const [issued,received,recipient,branches,amount]=r.map(esc);
+            return `<p class="blue">Cuts ${issued} → ${received} · recipient ${recipient} · ${branches} branches · amount ${amount}</p>`
+        }).join('')}${rows.join('')||'<p class="dim">No delivery receipt in this run.</p>'}</div>`:''}</section>`;
+}
+function motionPanel(total,links){
+    const [population,cross,sweep,relative,exterior]=total;
+    const filters=[['all','All events'],['cross','Crossing'],['sweep','Sweep'],['both','Both terms'],['still','Stationary'],['pairs','Internal pairs']];
+    const rows=[];
+    for(const g of d.levels[k].values())for(const e of g.events){
+        const [,a,b,c,x,y,z]=links.get(e.before+'/'+e.after);
+        if(channel==='cross'&&x==='0'||channel==='sweep'&&y==='0'||
+           channel==='both'&&(x==='0'||y==='0')||channel==='still'&&e.before!==e.after||
+           channel==='pairs'&&(a!=='1'||b!=='1'))continue;
+        rows.push(`<button class="event" data-ancestor="${e.no}" title="${esc(e.token)} · prior source ${a}, prior target ${b}, new target ${c} · open history">
+            <span>${e.no}</span><span>${e.before} → ${e.after}</span>
+            <span class="${x==='0'?'dim':'gold'}">${signed(x)}</span><span class="${y==='0'?'dim':'blue'}">${signed(y)}</span><span class="${z==='0'?'dim':'mint'}">${signed(z)}</span></button>`);
+    }
+    return `<section><div class="row spread"><h2>Moving boundary</h2><span class="mini">(${k-1}, ${k}]</span></div>
+        ${amounts(cross,sweep,relative)}
+        <div class="row spread"><span class="small dim">Exterior <b class="mono">${signed(exterior)}</b></span>
+        <button id="fixed">Inspect prior Stokes ↗</button></div>
+        ${line('Shedding','Unwitnessed')}
+        <p class="small dim">Unit occupancy only. An emission needs a separate receipt.</p>
+    </section><section class="movement"><div class="row spread">
+        <h2>Events</h2><span class="mini">${rows.length} / ${population}</span><select id="channel" aria-label="Filter events">${filters.map(([v,t])=>option(v,t,v===channel)).join('')}</select></div>
+        <div class="headers"><span>ID</span><span>From → to</span><span>Cross</span><span>Sweep</span><span>Rel</span></div>
+        <div class="list">${rows.join('')||'<p class="hint">No matching events in this cut.</p>'}</div>
+        <p class="details">Select an event to trace its history.</p>
+    </section>${benchPanel()}${controlPanel()}`;
+}
+
+function movingChart(links,prior,next){
+    const old=d.regions.get(prior),fresh=d.regions.get(next);
+    const swept=new Map();
+    for(const [edge,record] of links){
+        if(record[5]!=='0')swept.set(edge.split('/')[1],record[5]);
+    }
+    const [retained,cross,entered,left]=[palette[2],palette[1],palette[0],palette[3]];
+    const lane=(a,b,c,w,attr='')=>{
+        const [x,y]=d.points.get(a),[u,v]=d.points.get(b);
+        return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${attr}/>`;
+    };
+    const ring=(r,c,w,attrs='')=>`<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}" ${attrs}/>`;
+    let html='',accent='',tags='';
+    for(const [a,b,axis] of d.edges){
+        const before=old.has(a)&&old.has(b),after=fresh.has(a)&&fresh.has(b);
+        const c=before&&after?retained:after?entered:before?left:'#48617a';
+        if(before||after)html+=lane(a,b,c,15,'opacity=".09"');
+        html+=lane(a,b,c,before||after?3.5:1.5,before&&!after||axis==='4'&&!after?'stroke-dasharray="5 6"':'');
+        const traverses=(u,v)=>{const values=links.get(u+'/'+v);return values&&values[4]!=='0'};
+        if(traverses(a,b)||traverses(b,a)){
+            // The scaffold is unoriented. Do not imply an arrow from its stored order.
+            accent+=lane(a,b,cross,12,'opacity=".12"')+lane(a,b,cross,4);
+        }
+    }
+    html+=accent;
+    for(const [v,[x,y]] of d.points){
+        const was=old.has(v),is=fresh.has(v),a=prior===v,b=next===v;
+        const c=was&&is?retained:was?left:is?entered:'#89a4bf';
+        const role=was&&is?'Retained':was?'Leaving':is?'Entering':'Outside';
+        const side=x>0?1:-1;
+        html+=`<g data-vertex="${v}" data-site="${v}" data-membership="${role}" tabindex="0" role="button" aria-label="Set new centre to ${v}, ${role}" transform="translate(${x} ${y})">
+        <title>${v} · ${role}${swept.has(v)?' · Unit sweep '+signed(swept.get(v)):''} · Set new centre</title>
+        ${a?ring(20,left,2.5,'stroke-dasharray="4 4"'):''}${b?ring(15,entered,3):''}
+        ${was!==is?ring(13,c,1.5,'class="arriving"'):''}
+        <circle class="dot" r="${swept.has(v)?11:was||is?8:4}" fill="${c}" stroke="#152a3d" stroke-width="2"/>
+        ${swept.has(v)?'<path d="M-5 0H5'+(swept.get(v)==='1'?' M0 -5V5':'')+'" stroke="#06141f" stroke-width="3" stroke-linecap="round"/>':''}
+        <circle r="22" fill="transparent"/></g>`;
+        if(labels||a||b){
+            const near=[...d.points.values()].some(([u,w])=>(u-x)*side>0&&(u-x)*side<85&&Math.abs(w-y)<18);
+            tags+=`<text class="tag" x="${x+side*(near?10:a||b?26:14)}" y="${y+(near?29:4)}" font-size="${a||b?17:15}" text-anchor="${side>0?'start':'end'}" fill="${c}">${v}</text>`;
+        }
+    }
+    $('map').innerHTML=html+'<g pointer-events="none">'+tags+'</g>';
+    $('legend').innerHTML=[[retained,'Retained'],[left,'Leaving'],[entered,'Entering'],[cross,'Crossing']].map(([c,t])=>`<span><b class="key" style="color:${c}"></b>${t}</span>`).join('')+'<span>± Sweep</span>';
+}
+function drawMotion(){
+    const prior=route[k-1],next=route[k],key=k+'/'+prior+'/'+next;
+    const links=d.moving.transport.get(key);
+    const codes=v=>[...d.points.keys()].map(x=>option(x,x,x===v)).join('');
+    $('prior').innerHTML=codes(prior);$('nextCentre').innerHTML=codes(next);
+    $('summary').textContent='Choose a vertex to change the new centre. The next cut inherits it.';
+    $('pathHeading').textContent='Boundary centres';
+    $('thread').innerHTML=`<span class="pink">${prior}</span> → <span class="mint">${next}</span>`;
+    const stops=mode==='causal'?route.slice(0,k+1):route;
+    $('path').className='route';
+    $('path').setAttribute('style','--stops:'+stops.length);
+    $('path').innerHTML=stops.map((v,i)=>`<button class="${i===k?'next':i===k-1?'prior':''}" data-cut="${i||1}" title="Centre ${v} at cut ${i}">${v}</button>`).join('');
+    $('panel').innerHTML=motionPanel(d.moving.motion.get(key),links);
+    $('channel').onchange=ev=>{stop();channel=ev.target.value;draw();$('channel').focus?.()};
+    movingChart(links,prior,next);
+}
+
+function chart(){
+    const g=group(),isB=view==='boundary',region=d.regions.get(centre);
+    const trail=path.split(','),active=new Set(trail),dest=new Map(),lanes=new Map();
+    const wire=(a,b,c,w,other='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${other}/>`;
+    const point=(x,y,r,c,s='none',w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`;
+    for(const e of g.events){
+        const list=dest.get(e.after)||[];
+        list.push(e);dest.set(e.after,list);
+    }
+    const color=v=>hindsight()&&g.laws.has(v)?d.colors.get(g.laws.get(v).letter):palette[0];
+    if(isB)for(const {event:e,cross} of d.inside.get(k+'/'+centre)||[]){
+        if(cross)lanes.set([e.before,e.after].sort().join(),true)
+    }
+    let html=`<defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="subchart">${d.edges.map(([a,b])=>wire(d.points.get(a),d.points.get(b),'#a0ddd9',12)).join('')}</g></defs>`;
+    for(const [a,b,axis] of d.edges){
+        const A=d.points.get(a),B=d.points.get(b),inside=isB&&region.has(a)&&region.has(b);
+        if(inside)html+=wire(A,B,'#285450',14,'opacity=".4"');
+        html+=wire(A,B,inside?palette[0]:axis==='4'?'#517085':'#48617a',inside?2.7:1.5,axis==='4'?'stroke-dasharray="5 6"':'');
+        if(isB&&lanes.has([a,b].join())){
+            html+=wire(A,B,palette[1],3.5);
+            html+=point((A[0]+B[0])/2,(A[1]+B[1])/2,6,palette[1],'#131c26',2)
+        }
+    }
+    if(!isB){
+        for(let i=1;i<trail.length;i++){
+            const a=d.points.get(trail[i-1]),b=d.points.get(trail[i]);
+            if(trail[i-1]===trail[i])html+=point(...a,24,'none','#9cbaf1',2);
+            else html+=wire(a,b,'#9bbcff',3,'opacity=".82"')
+        }
+        const [x,y]=g.origin||d.points.get(g.before);
+        for(const [v,rows] of dest){
+            const [tx,ty]=rows[0].mark.local,c=color(v);
+            const branches=[...new Set(rows.map(e=>e.token))];
+            branches.forEach((token,i)=>{
+                const len=Math.hypot(tx-x,ty-y);
+                const offset=branches.length===1?0:(i-(branches.length-1)/2)*85;
+                const midX=(x+tx)/2-offset*(ty-y)/(len||1),midY=(y+ty)/2+offset*(tx-x)/(len||1);
+                const sign=y<0?-1:1,s=x>0?-1:1;
+                const curve=len?`M${x} ${y} Q${midX} ${midY} ${tx} ${ty}`:
+                    `M${x} ${y} c${s*(95+24*i)} ${sign*10} ${s*12} ${sign*(95+24*i)} 0 0`;
+                const picked=rows.some(e=>e.no===eventId&&e.token===token);
+                html+=`<path d="${curve}" fill="none" stroke="${c}" stroke-width="13" opacity=".33" filter="url(#glow)"/>
+                <path d="${curve}" fill="none" stroke="${c}" stroke-width="${picked?6:3.2}"/>
+                <path class="scan" d="${curve}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+                if(len>130||!len){
+                    const px=len?(2*midX+x+tx)/4-Math.sign(offset)*(ty-y)/len*8:x+s*(39+24*i),py=len?(2*midY+y+ty)/4+Math.sign(offset)*(tx-x)/len*8:y+sign*(36+22*i);
+                    html+=`<g transform="translate(${px},${py})"><rect x="-18" y="-12" width="36" height="24" rx="5" fill="#0b1822" stroke="${c}"/>
+                    <text y="5" text-anchor="middle" font-size="14" fill="${c}">${esc(token)}</text></g>`
+                }
+            })
+        }
+    }
+    const tag=(x,y,c,text,side=1,size=14)=>`<text class="tag" x="${x}" y="${y}" font-size="${size}" text-anchor="${side>0?'start':'end'}" fill="${c}">${esc(text)}</text>`;
+    let titles='';
+    for(const [v,p] of d.points){
+        const target=!isB&&dest.has(v),hot=isB?v===centre:v===g.before,visited=isB?region.has(v):active.has(v);
+        const term=target&&hindsight()?g.laws.get(v):null;
+        const [x,y]=term?term.at:p;
+        const c=target?color(v):isB&&visited?palette[0]:visited?palette[2]:'#89a4bf';
+        const interactive=isB||target;
+        const side=x>0?1:-1,unfold=hindsight()&&target&&d.levels[k+1]?.has(path+','+v);
+        html+=`<g data-vertex="${v}" ${interactive?`data-site="${v}" tabindex="0" role="button" aria-label="${isB?'Centre region on':unfold?'Unfold':'Inspect'} ${v}"`:''}><title>${v}${interactive?isB?' · Centre region':unfold?' · Unfold':' · Inspect occurrence':''}</title>`;
+        if(hot||target)html+=point(x,y,30,c,'none').replace('circle','circle opacity=".20" filter="url(#glow)"')+point(x,y,18,'#132733',c,1.5);
+        if(target&&insets){
+            html+=`<use href="#subchart" transform="translate(${x} ${y}) scale(${1/Number(d.radix)})"/>`;
+        }else html+=`<circle class="dot" cx="${x}" cy="${y}" r="${hot?8:visited?6:3.8}" fill="${c}" stroke="#132434" stroke-width="1.5"/>`;
+        if(interactive)html+=point(x,y,22,'transparent');
+        if(hot||target){
+            html+=tag(x+side*25,y+4,c,v,side,17);
+            if(term)html+=tag(x+side*25,y+26,c,(term.weights[measure]==='1'?'':term.weights[measure])+term.letter+' · '+term.prob[measure],side,15)
+        }else if(labels||visited){
+            titles+=tag(x+side*9,y+([...d.points.values()].some(([u,w])=>(u-x)*side>0&&(u-x)*side<54&&Math.abs(w-y)<15)?20:-8),visited?c:'#9ab1c9',v,side,visited?16:13)
+        }
+        html+='</g>'
+    }
+    $('map').innerHTML=html+'<g pointer-events="none">'+titles+'</g>';
+    const keys=isB?[[palette[0],'Inside'],[palette[1],'Crossing']]:[[palette[2],'Prior path'],...([...dest.keys()].map(v=>[color(v),v===g.before?'Same vertex':v]))];
+    $('legend').innerHTML=keys.map(([c,t])=>`<span><b class="key" style="color:${c}"></b>${esc(t)}</span>`).join('');
+}
+
+function draw(){
+    const g=group(),paths=[...d.levels[k].keys()],isB=view==='boundary';
+    $('cutNo').textContent=pad(k);$('cutTotal').textContent='/ '+pad(d.H);
+    $('count').textContent=d.counts[k]+' '+(d.counts[k]===1?'event':'events');
+    $('name').textContent=d.scene+'  /  Q₄';
+    $('rev').textContent=(d.scope==='0'?'Source':d.owner+':'+d.scope)+'  ·  '+d.rev.slice(0,8)+' / '+d.rev.slice(-6);
+    $('summary').textContent=isB?'Unit incidence over every event in this cut. Choose any vertex to move the region.':
+        hindsight()?'Verified through cut '+d.H+'. Select a destination to unfold its history.':'Through cut '+k+' only. Horizon results are withheld.';
+    $('prev').disabled=k===1;$('next').disabled=k===d.H;
+    $('timeline').innerHTML=d.counts.slice(1).map((_,i)=>`<button data-cut="${i+1}" aria-label="Cut ${i+1}" aria-current="${i+1===k}">${pad(i+1)}</button>`).join('');
+    show('tabs','view',view);show('mode','mode',mode);
+    setPressed('coordinates',labels);setPressed('nest',insets);
+    const active=view==='motion';
+    $('moving').hidden=$('movingHelp').hidden=!d.moving;
+    $('historyBox').hidden=active;
+    $('routeBox').hidden=!active;
+    $('nest').hidden=isB||active;
+    $('map').dataset.motion=String(active);
+    $('map').setAttribute('aria-label',active?'Choose the new centre on the tesseract':isB?'Choose the fixed centre on the tesseract':'Choose a destination on the tesseract');
+    $('legend').classList.toggle('motionKey',active);
+    if(active){drawMotion();playback();rendered=null;return}
+    $('path').className='';
+    $('history').innerHTML=isB?[...d.points.keys()].map(v=>option(v,'Centre  '+v,v===centre)).join(''):
+        paths.map((p,i)=>option(p,'History '+pad(i+1)+' / '+pad(paths.length)+'  ·  '+p.split(',').join(' › '),p===path)).join('');
+    $('history').style.maxWidth='min(60vw, 365px)';
+    $('compare').hidden=isB||peers().length===0;
+    $('compare').textContent='Same vertex ↔';
+    $('pathHeading').textContent=isB?'Region membership':'Prior history';
+    const steps=isB?[...d.regions.get(centre)]:path.split(',');
+    $('thread').textContent=isB?steps.length+' of '+d.points.size+' vertices':paths.length+' '+(paths.length===1?'history':'histories')+' · depth '+k;
+    $('path').innerHTML=steps.map((v,i)=>`<button ${isB?'data-site="'+v+'"':'data-cut="'+(i+1)+'"'}>${v}</button>`).join(isB?' ':'<i>›</i>');
+    $('panel').innerHTML=isB?boundaryPanel():historyPanel(g);
+    chart();playback();
+    // A camera change uses the measured target centre in the parent frame.
+    if(!isB&&rendered&&path.startsWith(rendered+',')&&k===rendered.split(',').length+1&&
+       typeof matchMedia!=='undefined'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const parent=d.levels[k-1].get(rendered).events.find(e=>e.after===g.before);
+        const [x,y]=parent.mark.local;
+        const map=$('map'),box=map.getBoundingClientRect();
+        const s=Math.min(box.width/840,box.height/580);
+        map.animate([{transform:'translate('+s*(x-10)+'px,'+s*(y-5)+'px) scale('+(1/Number(d.radix))+')',opacity:.45},
+            {transform:'none',opacity:1}],{duration:230,easing:'cubic-bezier(.2,.7,.2,1)'});
+    }
+    rendered=isB?null:path;
+}
+document.querySelector('main').addEventListener('click',ev=>{
+    const b=ev.target.closest('button,[data-site]');if(!b)return;
+    if(b.id==='play')return play();
+    stop();
+    const a=b.dataset;
+    if(a.cut)return move(+a.cut);
+    if(a.view)return switchView(a.view);
+    if(b.id==='resetRoute'){route=d.moving.route.slice();draw();return}
+    if(b.id==='fixed'){view='boundary';centre=route[k-1];legsView='pairs';draw();return}
+    if(b.id==='ref'){referenceOpen=!referenceOpen;draw();$('ref').focus?.();return}
+    if(b.id==='bench'){benchOpen=!benchOpen;draw();$('bench').focus?.();return}
+    if(a.mode){mode=a.mode;draw();return}
+    if(a.filter){legsView=a.filter;draw();return}
+    if(a.site)return choose(a.site);
+    if(a.event){eventId=a.event===eventId?null:a.event;const pos=$('events').scrollTop;draw();$('events').scrollTop=pos;return}
+    if(a.ancestor){const e=d.id.get(a.ancestor);select(e.path,e.no);view='law';draw();return}
+    if(a.weight!==undefined){measure=+a.weight;draw();return}
+    if(b.id==='prev')return move(k-1);
+    if(b.id==='next')return move(k+1);
+    if(b.id==='coordinates')labels=!labels;
+    if(b.id==='nest')insets=!insets;
+    if(b.id==='compare'){
+        const list=[...d.levels[k].values()].filter(v=>v.before===group().before);
+        select(list[(list.indexOf(group())+1)%list.length].path)
+    }
+    draw()
+});
+$('history').onchange=ev=>{stop();if(view==='boundary')centre=ev.target.value;else select(ev.target.value);draw()};
+$('prior').onchange=ev=>{stop();route[k-1]=ev.target.value;draw()};
+$('nextCentre').onchange=ev=>{stop();choose(ev.target.value)};
+$('rate').onchange=()=>{if(timer){stop();play()}};
+$('guide').onclick=()=>{stop();$('help').showModal()};
+$('help').querySelector('button').onclick=()=>$('help').close();
+document.addEventListener('keydown',e=>{
+    if($('help').open||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+    if(e.key==='Enter'&&e.target.matches('g[data-site]')){stop();choose(e.target.dataset.site);return}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();move(k+(e.key==='ArrowRight'?1:-1))}
+    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+});
+function showStatus(text,stale=false){$('status').textContent=text;$('status').classList.toggle('stale',stale);$('status').title=text}
+async function poll(){
+    try{
+        const res=await fetch('/changes?since='+encodeURIComponent(d.rev),{cache:'no-store'});
+        if(res.status===200){const next=await res.json();stop();accept(next)}
+        else if(res.status!==204)throw Error();
+        showStatus('Live')
+    }catch{showStatus('Last verified view',true)}
+    setTimeout(poll,450);
+}
+const initial=JSON.parse($('embedded').textContent);
+accept(initial);showStatus(initial.live?'Live':'Local snapshot');
+if(initial.live)setTimeout(poll,450);
+</script>
+</body>
+</html>

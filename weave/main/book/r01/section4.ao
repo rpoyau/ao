@@ -1,0 +1,104 @@
+// The only input is the native scene of this name in the paper.
+scope transition
+  observe events k id parent token before after tip bip flip
+
+  // Select a reciprocal ordered pair once. Keep both signs on each edge.
+  relation moving = events where before != after
+  relation support = moving fold by k before after count as multiplicity
+  relation reciprocal = support matching support on k before=after after=before
+  relation pair = reciprocal first -k before after
+  observe pair k before after
+  relation selected = events where k == pair.k
+  relation row = selected where before == pair.before
+  relation forward = row where after == pair.after
+  relation reverse = selected where before == pair.after and after == pair.before
+  relation stays = row where before == after
+  relation departures = row where before != after
+  relation hinges = selected where token == 0_H
+  relation dwells = selected where token == 0_D
+  relation traversals = selected where before != after
+  observe forward id token tip
+  relation oriented = forward fold by token count as occurrences
+  observe oriented token occurrences
+  fact kernelCut = pair.k
+  fact kernelForward = count forward
+  fact kernelReverse = count reverse
+  fact kernelRow = count row
+  fact kernelStays = count stays
+  fact kernelDepartures = count departures
+  fact kernelHinges = count hinges
+  fact kernelDwells = count dwells
+  fact kernelTraversals = count traversals
+  fact kernelTotal = count selected
+  study conditionHOne
+  study memoryIncidence
+  study traversalSupport
+  study traversalMass
+
+  // One unit for each compatible terminal continuation of each occurrence.
+  relation ends = events where k == window.end
+  relation spans = ancestry matching ends on id
+  relation mass = spans fold by ancestor count as paths
+  relation weighted = events zeroLink mass on id=ancestor take paths
+  relation steps = weighted where k > 1
+  relation edges = steps link events on parent=id take prior=token
+  relation sample = edges where k == 4
+  observe sample path before after parent id token tip bip flip paths
+
+  // Collect formal terms only after recording the contributors.
+  // Unnamed destinations retain their own basis symbols.
+  relation marked = edges mark after as letter 0001=x 0011=y
+  relation terms = marked calc term = letter * paths
+  relation signed = terms calc contribution = sign * term
+  relation orientedForms = signed fold by k path sum contribution as net
+  observe orientedForms k path net
+  relation residual = orientedForms where net != 0
+  observe residual k path net
+  relation forms = terms fold by k path before sum term as expression sum letter as direct count as degree sum paths as total
+  observe forms k path expression direct degree total
+  relation cells = terms fold by k path before after letter count as children sum paths as suffixes
+  relation rows = cells link forms on k path take degree total
+  relation history = rows where k == 4
+  observe history path after children suffixes
+  relation complete = rows where total > 0
+  relation probabilities = complete calc terminal = suffixes / total
+  relation laws = probabilities calc direct = children / degree
+  observe laws k path after children degree direct suffixes total terminal
+
+  // Does collecting first preserve the operation? Compare all coefficients.
+  relation arrivals = laws calc weightedTerm = letter * terminal
+  relation localTerms = arrivals calc localTerm = letter * direct
+  relation normalized = localTerms fold by k path sum weightedTerm as terminalForm sum localTerm as immediateForm sum terminal as unit sum direct as one
+  relation equivalence = normalized link forms on k path take expression direct degree total
+  check equivalence unit == 1
+  check equivalence one == 1
+  check equivalence terminalForm * total == expression
+  check equivalence immediateForm * degree == direct
+  observe equivalence k path terminalForm immediateForm
+
+  // Same-cut visible-history conditionals, then the paper's own identity.
+  audit visible = complete by k before across path at after compare suffixes / total
+  audit immediate = rows by k before across path at after compare children / degree
+  fact historyMassA = visible.leftTotal
+  fact historyMassB = visible.rightTotal
+  fact historyHitsA = visible.leftCount
+  fact historyHitsB = visible.rightCount
+  study historyLaws
+
+  // Compare each parent separately. Then match the input and compare flags.
+  relation totals = edges fold by parent count as degree sum paths as total
+  relation vertex = edges fold by k before parent after count as children sum paths as suffixes
+  relation local = vertex link totals on parent take degree total
+  relation supported = local where total > 0
+  audit vertexDirect = local by k before across parent at after compare children / degree
+  audit vertexTerminal = supported by k before across parent at after compare suffixes / total
+  audit visibleFlags = edges by k path token across parent compare tip bip flip
+  audit vertexFlags = edges by k before token across parent compare tip bip flip
+
+  relation units = edges fold by k parent before prior after token count as children sum paths as suffixes
+  relation tagged = units link totals on parent take degree total
+  relation eligible = tagged where total > 0
+  audit taggedDirect = tagged by k before prior across parent at after token compare children / degree
+  audit taggedTerminal = eligible by k before prior across parent at after token compare suffixes / total
+  audit taggedFlags = edges by k before prior token across parent compare tip bip flip
+end

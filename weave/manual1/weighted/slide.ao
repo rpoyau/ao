@@ -1,0 +1,9 @@
+0 ⊢ (B, ∂_T B, (0,2])
+Q4 0000 incoming E4
+region 0000 0001 0010 0011
+duration 5 factor 3
+slot E1 -1 w 3
+slot E2 -1 w 3
+slot E3 0_D w 4
+slot E3 +1 w 1
+block 0_D

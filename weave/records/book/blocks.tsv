@@ -1,0 +1,990 @@
+unit	kind	id	first	last	labels	declarations	title
+Book	text	text:Book:01	5	38			Publication order
+Title	text	text:Title:01	42	61			Title and epitaph
+Title	equation	equation:Title:01	63	65			Title and epitaph
+Title	text	text:Title:02	67	71			Title and epitaph
+Title	equation	equation:Title:02	73	75			Title and epitaph
+Title	text	text:Title:03	77	85			Title and epitaph
+Abstract	text	text:Abstract:01	89	109			A$Omega$D continues from that AFC Stokes cut by uncovering its hidden relational tempora
+1	text	text:1:01	113	117			Text 01
+1	text	sec:specific-distinction	119	126	sec:specific-distinction,sec:introduction,sec:afc-basis		Specific distinction and retained support
+1	text	subsec:intro-aim-stance	128	140	subsec:intro-aim-stance,subsec:intro-scope,subsec:afc-null-potential,subsec:null-presentation	concepts:distinction	Premises and scope
+1	concept	concepts:distinction	142	147		concepts:distinction	Finite distinction
+1	equation	eq:null-axiom	149	151	eq:null-axiom	concepts:nullSameness	Null axiom
+1	concept	concepts:nullSameness	153	157		concepts:nullSameness	Null sameness
+1	text	text:1:04	159	164			Here $infD$ has no assigned finite coordinates, ordered events or probability
+1	equation	eq:null-presentation	166	168	eq:null-presentation		Null presentation
+1	text	subsec:intro-use	170	183	subsec:intro-use		presents one undistinguished identity, including schematic repetitions of
+1	text	subsec:afc-fractal-address	185	191	subsec:afc-fractal-address		First finite anchor
+1	equation	eq:first-anchor	193	195	eq:first-anchor	concepts:anchor	First anchor
+1	concept	concepts:anchor	197	202		concepts:anchor	First address
+1	text	text:1:07	204	214			Octal notation encodes retained address:
+1	text	sec:cut-running-fractal-tesseract	216	224	sec:cut-running-fractal-tesseract,subsec:null-symmetry,subsec:cut-running,subsec:local-cut-running-form		Branch, hinge and counterbranch
+1	equation	eq:cut-running-form	226	228	eq:cut-running-form	concepts:running	Cut running form
+1	concept	concepts:running	230	235		concepts:running	Running relation
+1	text	subsec:branch-hinge-branch	237	244	subsec:branch-hinge-branch		The equality records return to the retained start only when the trace
+1	equation	eq:hinge-grammar	246	248	eq:hinge-grammar	concepts:hinge,native:distinction,studies:hingeAndDwell	Hinge grammar
+1	concept	concepts:hinge	250	255		concepts:hinge	Branch, hinge and counterbranch
+1	native	native:distinction	257	263		native:distinction	distinction
+1	study	studies:hingeAndDwell	265	277		studies:hingeAndDwell	Count the hinge separately
+1	text	text:1:10	279	292			The hinge $0_H$ is structural; the star permits additional dwell $0_D$.
+1	equation	eq:hinge-reflection-involution	294	296	eq:hinge-reflection-involution	concepts:reflection,studies:reflectBranch	Hinge reflection involution
+1	concept	concepts:reflection	298	303		concepts:reflection	Reflection
+1	study	studies:reflectBranch	305	316		studies:reflectBranch	Reflect the two sides twice
+1	text	subsec:hinge-triad	318	327	subsec:hinge-triad		This is an involution of the sided construction, before assigning temporal
+1	equation	eq:hinge-triad	329	331	eq:hinge-triad	concepts:crown	Hinge triad
+1	concept	concepts:crown	333	338		concepts:crown	Crown roles
+1	text	text:1:12	340	348			These are predecessor, present crown and admitted successor horizon;
+1	text	subsec:fractal-tesseract	350	359	subsec:fractal-tesseract,subsec:fractal-recursive-support,subsec:four-edge-x-witness,subsec:q4-four-edge-implementation		Faithful atomic encoding
+1	equation	eq:atomic-h1	361	363	eq:atomic-h1	concepts:atomicStep,studies:atomicCut	Atomic h1
+1	concept	concepts:atomicStep	365	370		concepts:atomicStep	Atomic traversal
+1	study	studies:atomicCut	372	390		studies:atomicCut	Compose two one-bit moves
+1	text	subsec:four-edge-ancestor	392	408	subsec:four-edge-ancestor		For any admitted atomic event at any retained scale, all other encoded
+1	figure	fig:null-four-edge-x-witness	410	424	fig:null-four-edge-x-witness	concepts:distinction,concepts:nullSameness,concepts:anchor	The first retained occurrence
+1	figure	fig:v39-fractal-tesseract-q4-witness	426	438	fig:v39-fractal-tesseract-q4-witness	concepts:atomicStep,concepts:fibreSplit,concepts:trace	One step on the tesseract
+1	text	subsec:ternary-capacity	440	449	subsec:ternary-capacity		Every probability measure later declared on a nonempty admitted atomic
+1	equation	eq:atomic-probability-one	451	453	eq:atomic-probability-one	studies:traversalSupport	Atomic probability one
+1	study	studies:traversalSupport	455	471		studies:traversalSupport	Condition on an atomic event
+1	text	text:1:16	473	480			This conditional support statement supplies neither a prior probability on
+1	equation	eq:ternary-capacity	482	484	eq:ternary-capacity	concepts:capacity,studies:ternaryProduct	Ternary capacity
+1	concept	concepts:capacity	486	491		concepts:capacity	Ternary capacity
+1	study	studies:ternaryProduct	493	505		studies:ternaryProduct	Compose two sets of retained positions
+1	text	subsec:afc-boundary-accounting	507	522	subsec:afc-boundary-accounting	concepts:event	Common retained records
+1	concept	concepts:event	524	529		concepts:event	Committed event
+1	equation	eq:tesseract-admissible-boundary	531	533	eq:tesseract-admissible-boundary	concepts:boundary	Tesseract admissible boundary
+1	concept	concepts:boundary	535	540		concepts:boundary	Boundary and window
+1	text	subsec:radical-free-arithmetic-policy	542	554	subsec:radical-free-arithmetic-policy		The finite base and the ternary role fibre are different coordinates. A fibre
+1	table	tab:main-ontology-type-separation	556	587	tab:main-ontology-type-separation	concepts:anchor,concepts:hinge,concepts:boundary	What each zero means
+1	text	text:1:19	589	610			An advertised atomic H2 edge, missing retained ancestor, hinge bypass or
+2	text	text:2:01	614	618			Text 01
+2	text	sec:closure-phase-wave	620	625	sec:closure-phase-wave		Closure-phase cycle and recurring wave
+2	text	subsec:monon-beat	627	633	subsec:monon-beat,subsec:monon-cycle		Completed retained return
+2	equation	eq:closure-trace	635	637	eq:closure-trace	concepts:trace	Closure trace
+2	concept	concepts:trace	639	644		concepts:trace	Return trace
+2	text	text:2:04	646	652			Here $r$ is scale, $i$ is lineage, the events are strictly committed in
+2	equation	eq:closure-certificate	654	656	eq:closure-certificate	concepts:closure,studies:certifiedTips	Closure certificate
+2	concept	concepts:closure	658	663		concepts:closure	Certified closure
+2	study	studies:certifiedTips	665	680		studies:certifiedTips	Audit the return flags across all prefixes
+2	text	text:2:05	682	688			The witness preserves start and ancestry: closure is certified end at that
+2	equation	eq:monon-cycle	690	692	eq:monon-cycle	concepts:monon	Monon cycle
+2	concept	concepts:monon	694	699		concepts:monon	Monon
+2	text	text:2:06	701	706			Its phase-bearing step count is the number of committed atomic traversals,
+2	equation	eq:closure-phase-step-count	708	710	eq:closure-phase-step-count	concepts:steps	Closure phase step count
+2	concept	concepts:steps	712	717		concepts:steps	Traversal count
+2	text	text:2:07	719	725			At least one outbound and one return traversal are required; further traversals
+2	equation	eq:closure-phase	727	729	eq:closure-phase	concepts:phase,studies:partitionPhase	Closure phase
+2	concept	concepts:phase	731	736		concepts:phase	Closure phase
+2	study	studies:partitionPhase	738	755		studies:partitionPhase	Split one prefix at the left window edge
+2	text	text:2:08	757	767			The accessor $Phi$ counts this completion once, including both reflected
+2	equation	eq:closure-not-isotropy	769	771	eq:closure-not-isotropy		Closure not isotropy
+2	text	text:2:09	773	780			Isotropy refers to a named support, model and relabelling action. Cancellation
+2	text	subsec:crown	782	787	subsec:crown		Advance and closure memory
+2	equation	eq:crown-advance	789	791	eq:crown-advance	concepts:advance	Crown advance
+2	concept	concepts:advance	793	798		concepts:advance	Crown advance
+2	text	text:2:11	800	805			Advance carries the selected member into the next crown. A later
+2	equation	eq:closure-memory	807	809	eq:closure-memory		Closure memory
+2	text	text:2:12	811	818			Open advance is a continuation; the further return witness establishes closure.
+2	text	text:2:13	820	825			Return identity, beat and cadence
+2	equation	eq:return-identity	827	829	eq:return-identity	concepts:returnId	Return identity
+2	concept	concepts:returnId	831	836		concepts:returnId	Return identity
+2	text	text:2:14	838	844			Wrapping, observation and replay retain this identity. Each distinct compatible
+2	equation	eq:beat-reclosure	846	848	eq:beat-reclosure	concepts:bip,native:recurrence,studies:cadence	Beat reclosure
+2	concept	concepts:bip	850	855		concepts:bip	Bip and cadence
+2	native	native:recurrence	857	869		native:recurrence	recurrence
+2	study	studies:cadence	871	890		studies:cadence	Recover the two intervals of one wave
+2	text	text:2:15	892	897			The initial closure supplies the origin of this reclosure count. At an integer
+2	equation	eq:cumulative-closure-counts	899	901	eq:cumulative-closure-counts	studies:originAndBeats	Cumulative closure counts
+2	study	studies:originAndBeats	903	914		studies:originAndBeats	Find the origin in the phase count
+2	text	text:2:16	916	922			Thus $N gt.eq 1$ completed closures give $N$ complete closure-phase cycles and $N - 1$
+2	equation	eq:closure-phase-window	924	926	eq:closure-phase-window	concepts:windowPhase,studies:windowOrigin	Closure phase window
+2	concept	concepts:windowPhase	928	933		concepts:windowPhase	Phase in a window
+2	study	studies:windowOrigin	935	946		studies:windowOrigin	Move the read past the origin
+2	text	text:2:17	948	960			The origin contributes the indicator; later windows do not subtract another
+2	equation	eq:wave-identity	962	964	eq:wave-identity	concepts:wave	Wave identity
+2	concept	concepts:wave	966	971		concepts:wave	Recurring wave
+2	text	eq:native-running-standing	973	1015	eq:native-running-standing,subsec:localized-wavelet	concepts:standing,concepts:segment	Compatibility preserves the origin's ancestor at fixed scope and representation;
+2	concept	concepts:standing	1017	1022		concepts:standing	Running and standing waves
+2	concept	concepts:segment	1024	1029		concepts:segment	Localized recurrence
+2	text	subsec:reflected-leg-phase	1031	1047	subsec:reflected-leg-phase		Reflected-leg comparison
+2	equation	eq:directed-leg-operands	1049	1051	eq:directed-leg-operands		Directed leg operands
+2	text	text:2:20	1053	1059			The reference is a certified two-edge retained-start return with mandatory
+2	equation	eq:phase-unit-embedding	1061	1063	eq:phase-unit-embedding	concepts:legModel	Phase unit embedding
+2	concept	concepts:legModel	1065	1070		concepts:legModel	Reflected-leg comparison
+2	text	text:2:21	1072	1082			This embedding compares two distinct domains: closure count and declared
+2	equation	eq:reflected-leg-bound	1084	1086	eq:reflected-leg-bound	studies:reflectedSupport	Reflected leg bound
+2	study	studies:reflectedSupport	1088	1099		studies:reflectedSupport	Compare traversal support
+2	text	text:2:22	1101	1106			Thus, with the comparison embedding stated locally, the minimal native
+2	equation	eq:minimal-phase-quantum-bound	1108	1110	eq:minimal-phase-quantum-bound		Minimal phase quantum bound
+2	text	text:2:23	1112	1123			This is a necessary phase-support conjunct of the reflected closure
+2	equation	eq:equal-leg-factorization	1125	1127	eq:equal-leg-factorization	studies:legSymmetry	Equal leg factorization
+2	study	studies:legSymmetry	1129	1145		studies:legSymmetry	Test whether either leg can be doubled
+2	text	text:2:24	1147	1169			For unequal leg counts, the sum equals neither doubled leg. Each doubled
+3	text	text:3:01	1173	1177			Text 01
+3	text	sec:motif-field-folding	1179	1188	sec:motif-field-folding,sec:curl-closure-duon-current		Curl closure and duon current
+3	text	subsec:curl-closure	1190	1194	subsec:curl-closure		Curl forms
+3	text	subsec:curl	1196	1206	subsec:curl	concepts:curl	Curl
+3	concept	concepts:curl	1208	1213		concepts:curl	Curl
+3	text	subsec:nested-curl	1215	1225	subsec:nested-curl		Nested curl
+3	text	subsec:pin-curl	1227	1237	subsec:pin-curl		Pin-curl
+3	text	subsec:curling-curls	1239	1249	subsec:curling-curls		Curling curls
+3	text	subsec:dion	1251	1258	subsec:dion	concepts:dion	Dion
+3	concept	concepts:dion	1260	1265		concepts:dion	Dion
+3	equation	equation:3:01	1267	1269			Equation 01
+3	text	text:3:09	1271	1277			Text 09
+3	text	subsec:duon	1279	1286	subsec:duon		Duon
+3	equation	equation:3:02	1288	1290			Equation 02
+3	text	text:3:11	1292	1296			A resolved duon carries the monon hinge / pivot value:
+3	equation	eq:duon-current	1298	1300	eq:duon-current	concepts:duon,studies:dionPair	Duon current
+3	concept	concepts:duon	1302	1307		concepts:duon	Duon current
+3	study	studies:dionPair	1309	1328		studies:dionPair	Resolve each Dion around a shared pivot
+3	text	text:3:12	1330	1336			Text 12
+3	text	subsec:duon-current-cell	1338	1343	subsec:duon-current-cell	studies:duonChoices	Current cell
+3	study	studies:duonChoices	1345	1360		studies:duonChoices	Duon variants and marker states
+3	equation	equation:3:04	1362	1364			Equation 04
+3	text	subsec:finite-q4-witness	1366	1381	subsec:finite-q4-witness		"variants. Duon, duad, and temporal cycle presentation. #appref(""app:cc-duon-duad-cycle"")"
+3	text	subsec:branch-hinge-rd	1383	1388	subsec:branch-hinge-rd		Branch/hinge/branch reflection duration
+3	equation	eq:branch-hinge-rd	1390	1392	eq:branch-hinge-rd	concepts:rd,studies:wordDuration	Branch hinge rd
+3	concept	concepts:rd	1394	1399		concepts:rd	Reflection duration
+3	study	studies:wordDuration	1401	1416		studies:wordDuration	Compare support with the separation of returns
+3	text	text:3:16	1418	1422			Here $Pi^(-)_(gamma)$ is the first-branch support, $H_(mu , gamma)$ is the hinge recurre
+3	equation	eq:branch-hinge-rd-symmetric	1424	1426	eq:branch-hinge-rd-symmetric	studies:hingeReduction	Branch hinge rd symmetric
+3	study	studies:hingeReduction	1428	1441		studies:hingeReduction	Measure the effect of reducing the hinge
+3	text	text:3:17	1443	1450			The familiar $R D = 2 Pi + 1$ is the single-hinge reduction $H_(mu , gamma) = 1$, not a
+3	text	subsec:duad	1452	1462	subsec:duad		Duad
+3	equation	eq:duad-same-current	1464	1466	eq:duad-same-current	concepts:duad	Duad same current
+3	concept	concepts:duad	1468	1473		concepts:duad	Duad seating
+3	text	text:3:19	1475	1483			The complete admitted motif record is
+3	equation	eq:motif-admission	1485	1487	eq:motif-admission	concepts:motifAdmission	Motif admission
+3	concept	concepts:motifAdmission	1489	1494		concepts:motifAdmission	Motif admission
+3	text	text:3:20	1496	1506			Model and harmonic use require matching bindings for identity, scope,
+3	equation	eq:motif-grammar	1508	1510	eq:motif-grammar		Motif grammar
+3	text	text:3:21	1512	1522			The carried monon pivot $mu_M$ and its state are distinct from omission of
+3	figure	fig:curl-to-duon-current-support	1524	1538	fig:curl-to-duon-current-support	concepts:duon,concepts:curl,concepts:dion	From an oriented curl to Duon support
+3	figure	fig:closure-ladder	1540	1551	fig:closure-ladder	concepts:monon,concepts:duon,concepts:duad	What each closure adds
+3	text	subsec:curling-curl-support-forms	1553	1564	subsec:curling-curl-support-forms		Curling-curl support forms
+3	equation	eq:curling-support-model	1566	1568	eq:curling-support-model	concepts:supportLaw,studies:supportOrder	Curling support model
+3	concept	concepts:supportLaw	1570	1575		concepts:supportLaw	Finite support law
+3	study	studies:supportOrder	1577	1596		studies:supportOrder	Equal ratios, different supports
+3	text	text:3:23	1598	1608			"Its edge-shell derivation is in #appref(""app:rd-tests:corollaries"")."
+3	equation	eq:support-expression	1610	1612	eq:support-expression	concepts:support	Support expression
+3	concept	concepts:support	1614	1619		concepts:support	Support expression
+3	text	text:3:24	1621	1636			"where each $s_i = p_i "":""q_i$ and $L$ is an optional shared enclosure qualifier."
+3	equation	eq:key-proposed-admitted-trace	1638	1640	eq:key-proposed-admitted-trace	concepts:curlingCurls	Key proposed admitted trace
+3	concept	concepts:curlingCurls	1642	1647		concepts:curlingCurls	Curling curls
+3	text	text:3:25	1649	1662			Here $H T(K;B)$ is the construction trace. Closure, pressure, shedding and
+3	text	sec:field	1664	1671	sec:field,sec:field-disposition,subsec:declared-field-choice		Scoped field organization
+3	equation	eq:field-organization	1673	1675	eq:field-organization	concepts:field	Field organization
+3	concept	concepts:field	1677	1682		concepts:field	Scoped field
+3	text	text:3:27	1684	1692			Here $(B, lambda )$ is field identity and $I_B (k)$ is present membership.
+3	equation	eq:retained-lineage-field-separation	1694	1696	eq:retained-lineage-field-separation		Retained lineage field separation
+3	text	subsec:field-memorum	1698	1707	subsec:field-memorum		The organization exposes members' retained predecessor closures, present
+3	text	subsec:field-region	1709	1719	subsec:field-region		Region
+3	text	subsec:field-boundary	1721	1731	subsec:field-boundary		Boundary
+3	text	subsec:tesseract-admissible-boundary	1733	1740	subsec:tesseract-admissible-boundary		Tesseract-admissible field boundary
+3	text	subsec:polychiral-shell-dressing	1742	1755	subsec:polychiral-shell-dressing		Polychiral shell dressing
+3	figure	fig:curling-curl-shell-families	1757	1768	fig:curling-curl-shell-families	concepts:curlingCurls,concepts:support,concepts:motifAdmission	A core and its outer enclosure
+3	text	text:3:33	1770	1778			A tetron is $E_4$: the default inner enclosure with four seats. Hexon, octon, and decon
+3	text	subsec:field-as-monon-compression	1780	1793	subsec:field-as-monon-compression		Folded outer closure
+3	text	subsec:cycle-valued-field-compression	1795	1802	subsec:cycle-valued-field-compression		Cycle-valued field compression
+3	equation	eq:cycle-valued-field-compression	1804	1806	eq:cycle-valued-field-compression		Cycle valued field compression
+3	text	text:3:36	1808	1818			The enclosing closure binds one next-scope closure-phase cycle; the boundary alone suppl
+3	equation	eq:fold-outer-closure	1820	1822	eq:fold-outer-closure	concepts:fold,native:folds,studies:outerProposal	Fold outer closure
+3	concept	concepts:fold	1824	1829		concepts:fold	Fold and outer return
+3	native	native:folds	1831	1841		native:folds	folds
+3	study	studies:outerProposal	1843	1859		studies:outerProposal	Read each fold at its own boundary
+3	text	text:3:37	1861	1871			Contact, adjacency, superposition and mixing can propose an outer structure.
+3	equation	eq:expose-inner-lineage	1873	1875	eq:expose-inner-lineage	concepts:expose	Expose inner lineage
+3	concept	concepts:expose	1877	1882		concepts:expose	Exposure
+3	text	text:3:38	1884	1897			For an outer wave the same exposure additionally returns each inner wave,
+3	equation	eq:cycle-rd-accessor	1899	1901	eq:cycle-rd-accessor		Cycle rd accessor
+3	text	text:3:39	1903	1909			The subsequent $R D_(AO) , rho^D_(omega) ,P^D ,Q^D$ accessors consume
+3	text	subsec:ao-kernel	1911	1918	subsec:ao-kernel		Alpha–Omega hinge kernel
+3	equation	equation:3:19	1920	1922			Equation 19
+3	text	text:3:41	1924	1928			For a retained cycle $C$, define the compact branch/hinge/branch operators
+3	equation	eq:ao-kernel	1930	1934	eq:ao-kernel	concepts:order	Ao kernel
+3	concept	concepts:order	1936	1941		concepts:order	Branch order
+3	equation	eq:omega-alpha-hinge-kernel	1943	1945	eq:omega-alpha-hinge-kernel	studies:handedSupport	Omega alpha hinge kernel
+3	study	studies:handedSupport	1947	1964		studies:handedSupport	Keep the ordered supports when RD agrees
+3	text	text:3:42	1966	1970			The hinge $mu$ supports handed return. The chirality tag records the branch-order orient
+3	equation	eq:hinge-chirality-tag	1972	1974	eq:hinge-chirality-tag	concepts:chirality	Hinge chirality tag
+3	concept	concepts:chirality	1976	1981		concepts:chirality	Handedness
+3	text	text:3:43	1983	1987			The hinge flip exchanges the branch order:
+3	equation	eq:hinge-chirality-flip	1989	1991	eq:hinge-chirality-flip	concepts:flip,studies:orderedReturns	Hinge chirality flip
+3	concept	concepts:flip	1993	1998		concepts:flip	Chiral flip
+3	study	studies:orderedReturns	2000	2020		studies:orderedReturns	Same reclosure cut, different branch order
+3	text	text:3:44	2022	2027			The compact qualifier $AO$ marks the Alpha–Omega hinge presentation in subscripts, as in
+3	equation	eq:omega-close	2029	2031	eq:omega-close		Omega close
+3	text	text:3:45	2033	2037			"With branch support cardinalities, #eqref(""eq:branch-hinge-rd"") specializes to"
+3	equation	eq:ao-rd-accessor-kernel	2039	2041	eq:ao-rd-accessor-kernel		Ao rd accessor kernel
+3	text	text:3:46	2043	2050			"Equation #eqref(""eq:branch-hinge-rd-symmetric"") then gives the single-hinge specializati"
+3	equation	eq:single-hinge-symmetric-fixture	2052	2054	eq:single-hinge-symmetric-fixture		Single hinge symmetric fixture
+3	text	text:3:47	2056	2060			When the hinge recurrence is explicitly attributed to free-seat provenance, write
+3	equation	eq:free-seat-hinge-provenance	2062	2064	eq:free-seat-hinge-provenance		Free seat hinge provenance
+3	text	text:3:48	2066	2071			For a full-seated single-hinge cycle, $H_(mu) (C;B) = 1$; the
+4	text	text:4:01	2075	2079			Text 01
+4	text	sec:wave-state-relational-time	2081	2086	sec:wave-state-relational-time		Wave state and relational temporal structure
+4	text	text:4:03	2088	2094			Complete state before comparison
+4	equation	eq:complete-wave-state	2096	2098	eq:complete-wave-state	concepts:waveState	Complete wave state
+4	concept	concepts:waveState	2100	2105		concepts:waveState	Wave state
+4	text	text:4:04	2107	2113			The closure state $sigma^C$ may be forming, open, pending, closed, fusing,
+4	equation	eq:complete-coupling-state	2115	2117	eq:complete-coupling-state		Complete coupling state
+4	text	text:4:05	2119	2128			Its fields hold committed comparison records, with absent coordinates typed
+4	equation	eq:wave-update-trace	2130	2132	eq:wave-update-trace	concepts:update,studies:historyTip	Wave update trace
+4	concept	concepts:update	2134	2139		concepts:update	Committed update
+4	study	studies:historyTip	2141	2158		studies:historyTip	Hold the projected history and input fixed
+4	text	text:4:06	2160	2168			In the native event realization, state and input cuts are integers. Initialization
+4	equation	eq:coupling-trace	2170	2172	eq:coupling-trace	concepts:contact	Coupling trace
+4	concept	concepts:contact	2174	2179		concepts:contact	Directed contact
+4	text	text:4:07	2181	2187			Comparison requires both recurrent lineages, their common committed window
+4	text	subsec:aod-wavelet-continuation	2189	2203	subsec:aod-wavelet-continuation		Localized wavelets, overlap aggregation and retained history
+4	equation	eq:aod-wavelet-continuation	2205	2207	eq:aod-wavelet-continuation	concepts:wavelet	Aod wavelet continuation
+4	concept	concepts:wavelet	2209	2214		concepts:wavelet	Wavelet
+4	text	text:4:09	2216	2244			A coupled segment may carry either open-Duon or seated-Duad current, and a shed
+4	equation	eq:wavelet-overlap-dedup	2246	2248	eq:wavelet-overlap-dedup	concepts:overlap,native:overlap,studies:sharedReturns	Wavelet overlap dedup
+4	concept	concepts:overlap	2250	2255		concepts:overlap	Overlapping windows
+4	native	native:overlap	2257	2270		native:overlap	overlap
+4	study	studies:sharedReturns	2272	2286		studies:sharedReturns	Count each shared return once
+4	text	text:4:10	2288	2294			For oppositely oriented wavelets $w_(+) ,w_(-)$ whose signed window currents
+4	equation	eq:wavelet-cancellation-retention	2296	2298	eq:wavelet-cancellation-retention		Wavelet cancellation retention
+4	text	text:4:11	2300	2326			Counting an out-of-window supporting witness or initial origin $C_(i,0)$,
+4	text	subsec:all-scale-duon-wavelet-packets	2328	2336	subsec:all-scale-duon-wavelet-packets		All-scale duon/duad wavelet packets and standing/propagating decomposition
+4	equation	eq:duon-wavelet-packet	2338	2340	eq:duon-wavelet-packet	concepts:packet	Duon wavelet packet
+4	concept	concepts:packet	2342	2347		concepts:packet	Shed packet
+4	text	text:4:13	2349	2367			"Each member $w_a$ retains its mandatory structural hinge $0_H$ #eqref(""eq:hinge-grammar"""
+4	equation	eq:packet-standing-propagating-split	2369	2371	eq:packet-standing-propagating-split	studies:cancelledPackets	Packet standing propagating split
+4	study	studies:cancelledPackets	2373	2388		studies:cancelledPackets	Read two opposed packet contributions
+4	text	text:4:14	2390	2399			For matched oppositely oriented packets $cal(P)_(+)$ and $cal(P)_(-)$ carrying equal pre
+4	equation	eq:packet-rank-transport	2401	2403	eq:packet-rank-transport	concepts:transport	Packet rank transport
+4	concept	concepts:transport	2405	2410		concepts:transport	Packet transport
+4	text	text:4:15	2412	2438			"preserves $sigma_(upright(""seat""))$, $0_H$, and every dimensionless exact rational ratio"
+4	text	sec:boundary-accounting	2440	2451	sec:boundary-accounting,subsec:boundary-scope,subsec:reflection-duration-coupling		Directional RCD and duration
+4	equation	eq:rcd-coupling	2453	2457	eq:rcd-coupling	concepts:rcd	Rcd coupling
+4	concept	concepts:rcd	2459	2464		concepts:rcd	Directional RCD
+4	equation	eq:rcd-duration-participation	2466	2468	eq:rcd-duration-participation	concepts:duration	Rcd duration participation
+4	concept	concepts:duration	2470	2475		concepts:duration	Returned duration
+4	text	text:4:17	2477	2484			Here $cal(D)_(i j)$ is a declared exact ordered native count domain.
+4	equation	eq:rcd-additive-realization	2486	2488	eq:rcd-additive-realization	studies:directionalDuration	Rcd additive realization
+4	study	studies:directionalDuration	2490	2505		studies:directionalDuration	Reverse the channel and rebuild its duration
+4	text	text:4:18	2507	2515			This is a declared duration specialization. Neutral reflection $r_s = 0$
+4	equation	eq:returned-duration	2517	2519	eq:returned-duration		Returned duration
+4	text	subsec:returned-current-duration-coordinate	2521	2530	subsec:returned-current-duration-coordinate		with the specific duration interface declared on that channel.
+4	equation	eq:window-clipped-rho	2532	2534	eq:window-clipped-rho	concepts:clip,studies:windowClip	Window clipped rho
+4	concept	concepts:clip	2536	2541		concepts:clip	Window participation
+4	study	studies:windowClip	2543	2559		studies:windowClip	Widen a duration read at one boundary
+4	text	text:4:20	2561	2569			Clipping changes only scalar participation. RD and RCD stay intact;
+4	text	text:4:21	2571	2580			Comparison from committed recurrence
+4	equation	eq:cadence-ratio	2582	2584	eq:cadence-ratio	concepts:biz	Cadence ratio
+4	concept	concepts:biz	2586	2591		concepts:biz	Relational cadence
+4	text	text:4:22	2593	2600			"Here $Delta upright(""bip"")_i ( omega ) = upright(""bip"")_i ( omega ) = upright(""bip"")^(lt"
+4	equation	eq:native-comparator	2602	2604	eq:native-comparator	concepts:lag	Native comparator
+4	concept	concepts:lag	2606	2611		concepts:lag	Lead and lag
+4	text	text:4:23	2613	2617			The native comparison is unwrapped. One declared count realization is
+4	equation	eq:count-comparator-realization	2619	2621	eq:count-comparator-realization	concepts:countLag,studies:contactCadence	Count comparator realization
+4	concept	concepts:countLag	2623	2628		concepts:countLag	Count comparison
+4	study	studies:contactCadence	2630	2649		studies:contactCadence	Compare two recurrent lineages
+4	text	text:4:24	2651	2660			Here $N_i ,N_j$ count committed reclosures and
+4	equation	eq:relational-time	2662	2664	eq:relational-time	concepts:relationalTime,studies:orientedOffsets	Relational time
+4	concept	concepts:relationalTime	2666	2671		concepts:relationalTime	Relational time
+4	study	studies:orientedOffsets	2673	2692		studies:orientedOffsets	Separate phase bias from lag
+4	text	text:4:25	2694	2713			With positive counts in both directions, cadence ratios reverse reciprocally.
+4	equation	eq:wavelet-reference-timing	2715	2717	eq:wavelet-reference-timing	studies:referenceWindow	Wavelet reference timing
+4	study	studies:referenceWindow	2719	2730		studies:referenceWindow	Time a segment with no local reclosure
+4	text	text:4:26	2732	2759			Under those repeated-contact coupling hypotheses, a short, open or shed wavelet
+4	text	subsec:duon-tick-click	2761	2784	subsec:duon-tick-click		Tick/click
+4	equation	equation:4:21	2786	2788			Equation 21
+4	text	text:4:28	2790	2809			A tick at cut $k$ emits the Duon event $X_k = E_B (K_k )$; the click receives
+4	text	subsec:duon-continuity	2811	2831	subsec:duon-continuity	concepts:continuity,studies:matchedReclosure,studies:historyLaws	Markovian and retained-history continuity
+4	concept	concepts:continuity	2833	2838		concepts:continuity	Markovian continuity
+4	study	studies:matchedReclosure	2840	2869		studies:matchedReclosure	Can the next input certify both returns?
+4	study	studies:historyLaws	2871	2889		studies:historyLaws	Test a vertex-only description
+4	equation	equation:4:22	2891	2893			Equation 22
+4	text	text:4:30	2895	2910			When prior return records, coupling burden, or retained memory/context enter
+4	equation	equation:4:23	2912	2914			Equation 23
+4	text	text:4:31	2916	2926			Any witnessed pair satisfying these conditions refutes Markovian closure and
+4	text	subsec:q4-hamming-ternary-kernel	2928	2937	subsec:q4-hamming-ternary-kernel,subsec:hinge-slide	native:transition	Downstream continuation model
+4	native	native:transition	2939	2946		native:transition	transition
+4	equation	eq:continuation-domain-split	2948	2950	eq:continuation-domain-split	concepts:fibreSplit,studies:conditionHOne	Continuation domain split
+4	concept	concepts:fibreSplit	2952	2957		concepts:fibreSplit	Base traversal and fibre continuation
+4	study	studies:conditionHOne	2959	2981		studies:conditionHOne	Condition the observed row on a base traversal
+4	text	text:4:33	2983	2988			the first part contains atomic base traversals and the second contains
+4	equation	eq:admitted-kernel	2990	2992	eq:admitted-kernel	concepts:kernel,studies:atomicKernel	Admitted kernel
+4	concept	concepts:kernel	2994	2999		concepts:kernel	Atomic kernel
+4	study	studies:atomicKernel	3001	3016		studies:atomicKernel	Normalize an admitted atomic family
+4	text	text:4:34	3018	3028			For $Z_B = 0$, report empty positive-weight support; distinguish it from an empty struct
+4	text	text:4:35	3030	3040			Hinge saturation
+4	equation	eq:hinge-admissible-family	3042	3044	eq:hinge-admissible-family		Hinge admissible family
+4	text	subsec:fractal-jitter	3046	3052	subsec:fractal-jitter		"Write $A_0 := op(""Adm"")^0_B (e, sigma )$ and define positive-weight"
+4	equation	eq:hinge-positive-support	3054	3056	eq:hinge-positive-support		Hinge positive support
+4	text	text:4:37	3058	3063			These aliases preserve the H1/fibre types and define no combined kernel.
+4	equation	eq:hinge-saturation	3065	3067	eq:hinge-saturation	concepts:saturation	Hinge saturation
+4	concept	concepts:saturation	3069	3074		concepts:saturation	Structural saturation
+4	text	text:4:38	3076	3080			The corresponding weighted condition has the distinct characterization
+4	equation	eq:hinge-saturation-weighted	3082	3084	eq:hinge-saturation-weighted	studies:weightedHinge	Hinge saturation weighted
+4	study	studies:weightedHinge	3086	3100		studies:weightedHinge	Leave a dwell available at zero weight
+4	text	text:4:39	3102	3110			"Under #eqref(""eq:hinge-saturation""), any remaining structurally admitted"
+4	equation	eq:hinge-saturation-branch-continuation	3112	3114	eq:hinge-saturation-branch-continuation	studies:branchRoles	Hinge saturation branch continuation
+4	study	studies:branchRoles	3116	3132		studies:branchRoles	Project three channel rows onto two sign roles
+4	text	text:4:40	3134	3165			"For #eqref(""eq:hinge-saturation-weighted""), a finite sum of nonnegative terms"
+5	text	text:5:01	3169	3173			Text 01
+5	text	sec:stokes-sadar-harmonic	3175	3184	sec:stokes-sadar-harmonic,sec:afc-stokes-seed,subsec:afc-stokes-identity		Field and SADAR
+5	text	text:5:03	3186	3195			Typed finite flux
+5	equation	eq:flux-types	3197	3199	eq:flux-types	concepts:afcFlux,studies:memoryIncidence	Flux types
+5	concept	concepts:afcFlux	3201	3206		concepts:afcFlux	AFC flux
+5	study	studies:memoryIncidence	3208	3229		studies:memoryIncidence	Read AFC flux on an observed pair
+5	text	text:5:04	3231	3245			Each normalized product lies in $[0,1]$, hence
+5	equation	equation:5:02	3247	3249			Equation 02
+5	text	text:5:05	3251	3260			which need not vanish.
+5	equation	eq:b-scoped-divergence	3262	3264	eq:b-scoped-divergence		B scoped divergence
+5	text	text:5:06	3266	3275			Finite Stokes
+5	equation	eq:afc-stokes-used	3277	3279	eq:afc-stokes-used		Afc stokes used
+5	text	text:5:07	3281	3287			The internal sum is zero because each ordered pair cancels its reverse and
+5	equation	eq:afc-flux-ao-resolution	3289	3291	eq:afc-flux-ao-resolution		Afc flux ao resolution
+5	text	text:5:08	3293	3314			"In the remaining pressure formulas $phi.alt$ abbreviates $phi.alt^(upright(""AOD""))$."
+5	text	subsec:b-scoped-flux-contents	3316	3324	subsec:b-scoped-flux-contents		$B$-scoped flux contents
+5	equation	eq:path-history-pressure	3326	3328	eq:path-history-pressure	concepts:historyPressure,studies:clipEachHistory	Path history pressure
+5	concept	concepts:historyPressure	3330	3335		concepts:historyPressure	History pressure
+5	study	studies:clipEachHistory	3337	3357		studies:clipEachHistory	Clip each history before summing
+5	text	text:5:10	3359	3363			A compressed channel form is licensed only after the declared compression
+5	equation	eq:path-history-compression	3365	3367	eq:path-history-compression		Path history compression
+5	text	text:5:11	3369	3373			Under that declared compression,
+5	equation	eq:b-scoped-channel-pressure	3375	3377	eq:b-scoped-channel-pressure	concepts:pressure	B scoped channel pressure
+5	concept	concepts:pressure	3379	3384		concepts:pressure	Channel pressure
+5	text	text:5:12	3386	3390			The bare-duration form is the neutral-reflection reduction:
+5	equation	equation:5:09	3392	3394			Equation 09
+5	text	text:5:13	3396	3400			The direction term is
+5	equation	eq:b-scoped-channel-attention	3402	3404	eq:b-scoped-channel-attention	concepts:direction	B scoped channel attention
+5	concept	concepts:direction	3406	3411		concepts:direction	Channel attention
+5	text	text:5:14	3413	3417			"The A$Omega$D branch of #eqref(""eq:flux-types"") gives"
+5	equation	eq:b-scoped-flux	3419	3421	eq:b-scoped-flux	concepts:flux	B scoped flux
+5	concept	concepts:flux	3423	3428		concepts:flux	Pressure-bearing flux
+5	text	text:5:15	3430	3434			Equivalently,
+5	equation	eq:b-scoped-flux-expanded	3436	3438	eq:b-scoped-flux-expanded	studies:pressureMotion	B scoped flux expanded
+5	study	studies:pressureMotion	3440	3465		studies:pressureMotion	Recover the response from the signed coefficient
+5	text	text:5:16	3467	3477			"In #eqref(""eq:b-scoped-flux""), $p^D$ is magnitude and $A$ is direction."
+5	equation	eq:b-scoped-flux-antisymmetry	3479	3481	eq:b-scoped-flux-antisymmetry		B scoped flux antisymmetry
+5	text	text:5:17	3483	3491			When $i_(i j) (B)$ has components, the antisymmetry and Stokes identity are evaluated co
+5	equation	eq:b-scoped-stokes	3493	3497	eq:b-scoped-stokes	concepts:stokes	B scoped stokes
+5	concept	concepts:stokes	3499	3504		concepts:stokes	Finite Stokes
+5	figure	fig:sadar-b-scoped-afc-flux	3506	3517	fig:sadar-b-scoped-afc-flux	concepts:flux,concepts:afcFlux,concepts:clip	Pressure and orientation at a boundary
+5	text	text:5:18	3519	3527			Text 18
+5	text	subsec:slice-flux	3529	3536	subsec:slice-flux		Slice flux
+5	equation	equation:5:15	3538	3540			Equation 15
+5	text	text:5:20	3542	3546			The duon-current slice flux is the one cut-frame crossing
+5	equation	eq:slice-flux	3548	3550	eq:slice-flux	concepts:slice	Slice flux
+5	concept	concepts:slice	3552	3557		concepts:slice	Slice flux
+5	text	text:5:21	3559	3566			When the scope is fixed, write $Phi^D_(partial R) (t)$. For raw duon-current content, $p
+5	text	subsec:window-current	3568	3575	subsec:window-current		Window current
+5	equation	eq:window-current	3577	3579	eq:window-current	concepts:current,studies:rawWindow	Window current
+5	concept	concepts:current	3581	3586		concepts:current	Window current
+5	study	studies:rawWindow	3588	3603		studies:rawWindow	Crossings across two frames
+5	text	text:5:23	3605	3612			When the scope is fixed, write $J^D_(partial R) ( omega )$.
+5	equation	eq:raw-capacity-crossing-count	3614	3616	eq:raw-capacity-crossing-count		Raw capacity crossing count
+5	text	text:5:24	3618	3622			The magnitude current is
+5	equation	eq:magnitude-current	3624	3626	eq:magnitude-current		Magnitude current
+5	text	text:5:25	3628	3632			When the declared boundary/window partitions current status, require
+5	equation	eq:current-magnitude-split	3634	3636	eq:current-magnitude-split	studies:statuses	Current magnitude split
+5	study	studies:statuses	3638	3655		studies:statuses	Partition the magnitude current
+5	text	subsec:moving-boundary	3657	3665	subsec:moving-boundary		Moving boundary
+5	equation	eq:moving-boundary	3667	3669	eq:moving-boundary	concepts:moving,native:motion,studies:movingAccount	Moving boundary
+5	concept	concepts:moving	3671	3676		concepts:moving	Moving boundary
+5	native	native:motion	3678	3690		native:motion	motion
+5	study	studies:movingAccount	3692	3709		studies:movingAccount	Move the boundary and account for sweep
+5	text	text:5:27	3711	3716			Here crossing is duon current crossing the retained boundary, sweep is support swept by
+5	text	subsec:regional-boundary-template	3718	3724	subsec:regional-boundary-template		Regional boundary template
+5	figure	fig:v39-duon-current-boundary-accounting	3726	3737	fig:v39-duon-current-boundary-accounting	concepts:moving,concepts:slice,concepts:current	Current through a moving boundary
+5	text	text:5:29	3739	3750			Text 29
+5	text	sec:field-count-sadar-scope	3752	3757	sec:field-count-sadar-scope		Field count
+5	text	subsec:field-count-fixed-scope	3759	3764	subsec:field-count-fixed-scope		Scope
+5	equation	equation:5:22	3766	3768			Equation 22
+5	text	text:5:32	3770	3775			All quantities in this subsection are evaluated with respect to $cal(B)$.
+5	text	subsec:retained-field-family	3777	3782	subsec:retained-field-family		Retained field family
+5	equation	equation:5:23	3784	3786			Equation 23
+5	text	text:5:34	3788	3792			be the retained field family, and define
+5	equation	eq:field-count	3794	3796	eq:field-count		Field count
+5	text	text:5:35	3798	3803			Here $n_F$ is retained field count, $T$ is path/account duration or tick count, $m$ is e
+5	text	subsec:returned-current-channels	3805	3810	subsec:returned-current-channels		Returned-current channels
+5	equation	equation:5:25	3812	3814			Equation 25
+5	text	text:5:37	3816	3821			for the returned-current channel from $F_j$ into $F_i$. The diagonal terms are self-retu
+5	text	subsec:field-count-term	3823	3828	subsec:field-count-term		Field-count term
+5	equation	eq:field-count-term	3830	3832	eq:field-count-term	concepts:fieldWeight	Field count term
+5	concept	concepts:fieldWeight	3834	3839		concepts:fieldWeight	Field-count weight
+5	text	text:5:39	3841	3851			with the logarithm base fixed by the declared calculation. Alias names are
+5	equation	equation:5:27	3853	3855			Equation 27
+5	text	text:5:40	3857	3861			Shell/enclosure routing fixes
+5	equation	equation:5:28	3863	3865			Equation 28
+5	text	text:5:41	3867	3879			Text 41
+5	text	sec:duonic-pressure-inertia	3881	3886	sec:duonic-pressure-inertia		Duonic pressure
+5	text	subsec:duonic-pressure-scalar-burden	3888	3902	subsec:duonic-pressure-scalar-burden		Scalar burden
+5	equation	eq:duonic-pressure	3904	3906	eq:duonic-pressure		Duonic pressure
+5	text	text:5:44	3908	3915			It records the retained/clipped duon/trit burden carried on the declared boundary/window
+5	text	subsec:duonic-pressure-weighting	3917	3923	subsec:duonic-pressure-weighting		Pressure weighting
+5	text	subsec:inertial-burden	3925	3930	subsec:inertial-burden	studies:orientationResponse	Inertial burden
+5	study	studies:orientationResponse	3932	3947		studies:orientationResponse	Response to a committed current
+5	equation	equation:5:30	3949	3951			Equation 30
+5	text	text:5:47	3953	3965			Text 47
+5	text	subsec:sadar-operator	3967	3974	subsec:sadar-operator		SADAR value operator
+5	equation	eq:sadar-operator-cycle	3976	3978	eq:sadar-operator-cycle		Sadar operator cycle
+5	text	text:5:49	3980	3984			Expanded,
+5	equation	eq:sadar-operator-expanded	3986	3988	eq:sadar-operator-expanded		Sadar operator expanded
+5	text	text:5:50	3990	3994			For two committed SADAR-coupled recurrent lineages $C_u ,C_v$,
+5	equation	eq:sadar-operator-beat-coupling	3996	3998	eq:sadar-operator-beat-coupling	concepts:pairValue,native:contact	Sadar operator beat coupling
+5	concept	concepts:pairValue	4000	4005		concepts:pairValue	Pair value
+5	native	native:contact	4007	4017		native:contact	contact
+5	text	text:5:51	4019	4025			If $macron(e)$ is the reversed oriented boundary element of $e$, then
+5	equation	eq:sadar-orientation-antisymmetry	4027	4029	eq:sadar-orientation-antisymmetry		Sadar orientation antisymmetry
+5	text	sec:field:sadar	4031	4041	sec:field:sadar,subsec:sadar		SADAR
+5	text	subsec:adar-channel	4043	4050	subsec:adar-channel		ADAR channel
+5	equation	eq:adar-channel	4052	4054	eq:adar-channel	concepts:adar	Adar channel
+5	concept	concepts:adar	4056	4061		concepts:adar	ADAR
+5	text	text:5:54	4063	4072			"Its operands are attention orientation #eqref(""eq:b-scoped-channel-attention""),"
+5	text	subsec:sadar-balance	4074	4081	subsec:sadar-balance		SADAR balance
+5	equation	eq:sadar-field	4083	4085	eq:sadar-field	concepts:sadar	Sadar field
+5	concept	concepts:sadar	4087	4092		concepts:sadar	SADAR
+5	text	text:5:56	4094	4102			The family retains incidence, phase relation and pressure. Relative balance
+5	text	subsec:sadar-attention-vector	4104	4111	subsec:sadar-attention-vector		SADAR attention vector
+5	equation	eq:sadar-attention-vector	4113	4115	eq:sadar-attention-vector	concepts:attention	Sadar attention vector
+5	concept	concepts:attention	4117	4122		concepts:attention	SADAR attention vector
+5	text	text:5:58	4124	4128			Equivalently,
+5	equation	eq:sadar-attention-vector-expanded	4130	4132	eq:sadar-attention-vector-expanded	studies:resolvedAttention	Sadar attention vector expanded
+5	study	studies:resolvedAttention	4134	4159		studies:resolvedAttention	From reclosures to oriented SADAR flux
+5	text	text:5:59	4161	4169			"The expanded sum substitutes #eqref(""eq:b-scoped-flux-expanded"")\; pressure and"
+5	text	subsec:phase-bias-motion	4171	4181	subsec:phase-bias-motion		Phase bias, push/pull, and motion
+5	equation	eq:causal-update	4183	4185	eq:causal-update	concepts:motion,studies:successor	Causal update
+5	concept	concepts:motion	4187	4192		concepts:motion	Realized motion
+5	study	studies:successor	4194	4210		studies:successor	From contact to the next committed cut
+5	text	eq:ao-oa-oriented-value	4212	4225	eq:ao-oa-oriented-value		All pressure, lag and directional-duration inputs are committed through
+5	equation	equation:5:40	4227	4229			Equation 40
+5	text	text:5:62	4231	4235			then
+5	equation	eq:incident-return-shift	4237	4239	eq:incident-return-shift		Incident return shift
+5	text	text:5:63	4241	4245			If a matching return $macron(e)$ is declared and $phi.alt_(macron(e)) (B) = - phi.alt_e
+5	equation	eq:matched-return-cancellation	4247	4249	eq:matched-return-cancellation	studies:standingPair	Matched return cancellation
+5	study	studies:standingPair	4251	4266		studies:standingPair	Cancel the direction and retain the burden
+5	text	text:5:64	4268	4275			If $bar.v omega bar.v_h < rho^D_h (B)$, then $rho^D_(omega ,h) (B) = bar.v omega bar.v_h
+5	equation	equation:5:43	4277	4279			Equation 43
+5	text	text:5:65	4281	4285			Many incident histories or large $C_(3,h)$ can still shift the SADAR attention vector wh
+5	equation	equation:5:44	4287	4289			Equation 44
+5	text	text:5:66	4291	4296			The channel-level rate form is
+5	equation	equation:5:45	4298	4300			Equation 45
+5	text	text:5:67	4302	4306			when retained pressure is fixed across the compared restrictions. Pending overhang separ
+5	equation	eq:duration-overhang	4308	4312	eq:duration-overhang		Duration overhang
+5	equation	eq:burden-overhang	4314	4316	eq:burden-overhang	concepts:overhang,studies:shortWindow	Burden overhang
+5	concept	concepts:overhang	4318	4323		concepts:overhang	Pending burden
+5	study	studies:shortWindow	4325	4347		studies:shortWindow	Change the closure cost at fixed support
+5	text	text:5:68	4349	4354			A falling field may remain internally balanced relative to its own boundary/window while
+5	text	subsec:cluster-sadar-scale-invariant	4356	4379	subsec:cluster-sadar-scale-invariant,subsec:self-cross-return,subsec:boundary-relative-simultaneity,subsec:sadar-sheddic-route-reference,subsec:component-projection		Scale-invariant single-field and cluster SADAR
+5	equation	eq:cluster-sadar-balance	4381	4383	eq:cluster-sadar-balance	studies:cluster	Cluster sadar balance
+5	study	studies:cluster	4385	4402		studies:cluster	Change the read from two fields to their enclosure
+5	text	text:5:70	4404	4419			"At $M = 1$ the cross-return sum is empty. Let $bold(upright(S))_(upright(""shell""))$ deno"
+5	equation	eq:cluster-chiral-parity-split	4421	4423	eq:cluster-chiral-parity-split		Cluster chiral parity split
+5	text	text:5:71	4425	4440			Component projections select declared components of the already-fixed attention vector;
+5	figure	fig:sadar-boundary-relative-balance	4442	4455	fig:sadar-boundary-relative-balance	concepts:attention,concepts:field,concepts:lag	Local and enclosing attention
+5	table	tab:main-cluster-sadar-operators	4457	4487	tab:main-cluster-sadar-operators	concepts:sadar,concepts:attention,concepts:packet	From one field to a cluster
+5	text	text:5:72	4489	4505			Text 72
+5	text	sec:cycle-shedding-temporal-sadar-burden	4507	4512	sec:cycle-shedding-temporal-sadar-burden		Cycle-shedding and temporal SADAR burden
+5	text	subsec:temporal-cycle-group	4514	4526	subsec:temporal-cycle-group		Temporal cycle group
+5	text	subsec:lead-lag-burden	4528	4538	subsec:lead-lag-burden		Lead-lag burden
+5	text	subsec:temporal-sadar-burden	4540	4545	subsec:temporal-sadar-burden		Temporal SADAR burden
+5	equation	eq:temporal-sadar-burden	4547	4549	eq:temporal-sadar-burden	concepts:temporalBurden,studies:temporalExcess	Temporal sadar burden
+5	concept	concepts:temporalBurden	4551	4556		concepts:temporalBurden	Temporal SADAR burden
+5	study	studies:temporalExcess	4558	4581		studies:temporalExcess	Test temporal burden against compatibility
+5	text	text:5:77	4583	4588			"This burden is taken up by SADAR balance in #secref(""sec:field:sadar"")."
+5	text	subsec:shedding	4590	4599	subsec:shedding		Shedding
+5	equation	eq:closure-residual	4601	4605	eq:closure-residual	concepts:residual	Closure residual
+5	concept	concepts:residual	4607	4612		concepts:residual	Closure residual
+5	equation	eq:shedding-excess	4614	4616	eq:shedding-excess	concepts:surplus	Shedding excess
+5	concept	concepts:surplus	4618	4623		concepts:surplus	Sheddic surplus
+5	text	text:5:79	4625	4632			records sheddic excess. A negative closure residual is a deficit/open check, not sheddic
+5	text	subsec:sheddic-path	4634	4640	subsec:sheddic-path		Sheddic path
+5	equation	eq:sheddic-path	4642	4644	eq:sheddic-path	concepts:sheddicPath	Sheddic path
+5	concept	concepts:sheddicPath	4646	4651		concepts:sheddicPath	Sheddic path
+5	text	text:5:81	4653	4657			After a route partition is declared, the parent surplus may be placed as
+5	equation	eq:shedding-route-partition	4659	4661	eq:shedding-route-partition	studies:partitionSurplus	Shedding route partition
+5	study	studies:partitionSurplus	4663	4684		studies:partitionSurplus	Account for a declared Sheddic partition
+5	text	text:5:82	4686	4692			The terms are endoshedding, exoshedding, redirected support and unretained open
+5	equation	equation:5:55	4694	4696			Equation 55
+5	text	text:5:83	4698	4702			"Here $X_W^(upright(""out""))$ is the non-reclosed outward remainder. After route placement"
+5	equation	equation:5:56	4704	4706			Equation 56
+5	text	text:5:84	4708	4718			A sheddic path may reclose, continue outward, or carry decay status according to seat-co
+5	equation	eq:shed-continuation-witness	4720	4722	eq:shed-continuation-witness	concepts:emission	Shed continuation witness
+5	concept	concepts:emission	4724	4729		concepts:emission	Shed continuation
+5	text	text:5:85	4731	4735			"At any downstream recipient scope $B_(upright(""rec"")) = ( partial_T R_(upright(""rec"")) ,"
+5	equation	eq:recipient-event-lattice	4737	4739	eq:recipient-event-lattice	concepts:recipient	Recipient event lattice
+5	concept	concepts:recipient	4741	4746		concepts:recipient	Recipient stages
+5	text	text:5:86	4748	4754			"No earlier stage implies a later stage, and recording $upright(""pending_unseated"")$ or $"
+5	text	subsec:yro-odd-window-route-status	4756	4761	subsec:yro-odd-window-route-status		Yro odd-window route-status suffix
+5	equation	equation:5:59	4763	4765			Equation 59
+5	text	text:5:88	4767	4771			This is an odd-window unstable route-status suffix for a compact curling-curl specificat
+5	equation	equation:5:60	4773	4775			Equation 60
+5	text	text:5:89	4777	4786			The yro status may be driven by surplus, deficit, pending overhang, hinge slide, seat-co
+5	text	sec:entropic-duon-current	4788	4798	sec:entropic-duon-current		Entropic duon current
+5	equation	eq:entropic-duon-current	4800	4802	eq:entropic-duon-current		Entropic duon current
+5	text	text:5:91	4804	4810			"The sum specializes #eqref(""eq:temporal-sadar-burden"") to the field's retained"
+5	figure	fig:v39-cycle-disturbance-shedding	4812	4823	fig:v39-cycle-disturbance-shedding	concepts:temporalBurden,concepts:lag,concepts:sheddicPath	From lead and lag to a Sheddic path
+5	text	text:5:92	4825	4850			Text 92
+5	text	sec:seat-shell-enclosure-routing	4852	4857	sec:seat-shell-enclosure-routing		Seat compatibility and shell/enclosure routing
+5	text	subsec:support-enclosure-even-sequence	4859	4872	subsec:support-enclosure-even-sequence,subsec:e2-duon,subsec:outer-enclosures,subsec:e4-tetron,subsec:hexon,subsec:octon,subsec:decon,subsec:higher-even-enclosures,subsec:filled-shared-enclosures		Even sequence and outer enclosures
+5	equation	equation:5:62	4874	4876			Equation 62
+5	text	text:5:95	4878	4883			"starting at $sans(""C"")_6 = upright(""hexon"")$ (left/right threefold hinge closure $sans("""
+5	text	subsec:e2-duad	4885	4893	subsec:e2-duad		"E2$""""^(plus.minus)$ duad"
+5	text	subsec:support-enclosure-sadar-closure	4895	4900	subsec:support-enclosure-sadar-closure		Closure excess
+5	equation	eq:support-enclosure-excess	4902	4904	eq:support-enclosure-excess		Support enclosure excess
+5	text	text:5:98	4906	4911			The value and placement of $X_(cal(C))$ determine local rebalancing, exoshedding, endosh
+5	text	subsec:support-enclosure-retention-condition	4913	4918	subsec:support-enclosure-retention-condition		Seat-compatible retention duration
+5	equation	eq:support-enclosure-retention	4920	4922	eq:support-enclosure-retention	concepts:retention	Support enclosure retention
+5	concept	concepts:retention	4924	4929		concepts:retention	Seat retention
+5	text	text:5:100	4931	4937			This is distinct from $rho^D_(omega ,i j) (B)$, the window-clipped duration participatio
+5	figure	fig:support-enclosure-retention	4939	4950	fig:support-enclosure-retention	concepts:retention,concepts:clip,concepts:sheddicPath	How long a seat can hold
+5	text	subsec:coord-zero-support-enclosure-grouping	4952	4960	subsec:coord-zero-support-enclosure-grouping		Coord-0 grouping
+5	equation	equation:5:65	4962	4964			Equation 65
+5	text	text:5:102	4966	4970			For filled support-enclosure grouping,
+5	equation	equation:5:66	4972	4974			Equation 66
+5	text	text:5:103	4976	4980			Define the cumulative group boundary
+5	equation	equation:5:67	4982	4984			Equation 67
+5	text	text:5:104	4986	4991			Then $Gamma_(m - 1) < Z lt.eq Gamma_m$ selects the coord-0 support-enclosure group, with
+5	text	subsec:packet-shell-kick-reflection	4993	5009	subsec:packet-shell-kick-reflection,sec:shell-paths,subsec:shell-path-closure-references		All-scale shed duad/duon packets, recipient SADAR outcomes, and shell models
+5	equation	eq:packet-shedding-conservation	5011	5013	eq:packet-shedding-conservation	studies:packet	Packet shedding conservation
+5	study	studies:packet	5015	5035		studies:packet	Close both packet accounts
+5	text	text:5:106	5037	5059			"When a carrier with $R D_(upright(""car"")) gt.eq L$ traverses a compatible even enclosure"
+5	equation	eq:packet-recipient-three-outcomes	5061	5068	eq:packet-recipient-three-outcomes		Packet recipient three outcomes
+5	text	text:5:107	5070	5079			"Here $N_(upright(""em"")) = 1$ for spontaneous emission ($P^D_(upright(""in"")) = 0$) and"
+5	figure	fig:all-scale-packet-kick-reflection	5081	5092	fig:all-scale-packet-kick-reflection	concepts:recipient,concepts:packet,concepts:flip	What reaches the recipient
+5	text	text:5:108	5094	5102			"At $0_H$ select the net chiral orientation $chi_(upright(""chiral""))(cal(K)) in brace.l -"
+5	equation	eq:cluster-core-shell-chiral-beat	5104	5109	eq:cluster-core-shell-chiral-beat	studies:chiralBeat	Cluster core shell chiral beat
+5	study	studies:chiralBeat	5111	5126		studies:chiralBeat	Reverse a nonresonant core–shell beat
+5	text	text:5:109	5128	5139			Strict core–shell separation gives $R_c > R_s > 0$. Equal durations enter equal-period
+5	equation	eq:scale-invariant-cadence-shell-law	5141	5143	eq:scale-invariant-cadence-shell-law	studies:ladder	Scale invariant cadence shell law
+5	study	studies:ladder	5145	5164		studies:ladder	Compare signed shell steps
+5	text	text:5:110	5166	5172			For fixed $cal(K)$ the common positive factor cancels in series transition ratios.
+5	equation	equation:5:72	5174	5176			Equation 72
+5	text	text:5:111	5178	5193			Thus $P^D_(S_n) + Delta P^D (n arrow.r m ; cal(K)) - P^D_(S_m) = 0$.
+5	table	tab:main-enclosure-shedding-ladder	5195	5225	tab:main-enclosure-shedding-ladder	concepts:transport,concepts:fold,concepts:biz	The same accounting at four ranks
+5	figure	fig:scale-invariant-concentric-shells-r0-to-r3	5227	5238	fig:scale-invariant-concentric-shells-r0-to-r3	concepts:surplus,concepts:retention,concepts:emission	Even seats and odd-cycle surplus
+5	text	text:5:112	5240	5255			Text 112
+5	text	sec:fusion-closure-chain-reclosure	5257	5262	sec:fusion-closure-chain-reclosure		Fusion closure and chain reclosure
+5	text	subsec:fusion-closure	5264	5269	subsec:fusion-closure		Fusion closure
+5	equation	eq:fusion-closure	5271	5273	eq:fusion-closure	concepts:fusion	Fusion closure
+5	concept	concepts:fusion	5275	5280		concepts:fusion	Fusion
+5	text	text:5:115	5282	5292			"where $hat(F) = op(""Compress"")(F)$ and $hat(G) = op(""Compress"")(G)$. Closed forms fuse;"
+5	equation	eq:fusion-branch-hinge-duration	5294	5296	eq:fusion-branch-hinge-duration	studies:fusionRung	Fusion branch hinge duration
+5	study	studies:fusionRung	5298	5317		studies:fusionRung	Check a proposed fusion rung
+5	text	text:5:116	5319	5324			For a closure rung,
+5	equation	eq:fusion-ladder-rung	5326	5328	eq:fusion-ladder-rung		Fusion ladder rung
+5	text	text:5:117	5330	5334			The rung residual is
+5	equation	eq:fusion-rung-residual	5336	5338	eq:fusion-rung-residual		Fusion rung residual
+5	text	text:5:118	5340	5344			If $S_(n + 1) > 0$, the rung is surplus-producing; if $S_(n + 1) = 0$, its scalar residu
+5	equation	eq:fusion-rung-shedding-surplus	5346	5348	eq:fusion-rung-shedding-surplus		Fusion rung shedding surplus
+5	text	subsec:exoshedding-lift	5350	5358	subsec:exoshedding-lift		Exoshedding lift
+5	equation	eq:exoshedding-lift	5360	5362	eq:exoshedding-lift		Exoshedding lift
+5	text	text:5:120	5364	5368			The construction trace admits it by
+5	equation	eq:lifted-support-admission	5370	5372	eq:lifted-support-admission		Lifted support admission
+5	text	text:5:121	5374	5378			Higher-scope fusion closes the admitted lifted support:
+5	equation	eq:higher-scope-fusion	5380	5382	eq:higher-scope-fusion		Higher scope fusion
+5	text	text:5:122	5384	5389			Thus exoshedding supplies lifted support; fusion closes it.
+5	text	subsec:link-closure-ladder	5391	5396	subsec:link-closure-ladder		Link-closure ladder
+5	equation	eq:link-closure-ladder	5398	5400	eq:link-closure-ladder	concepts:chain	Link closure ladder
+5	concept	concepts:chain	5402	5407		concepts:chain	Chain reclosure
+5	text	text:5:124	5409	5413			Its residual is
+5	equation	eq:link-closure-residual	5415	5417	eq:link-closure-residual	studies:link	Link closure residual
+5	study	studies:link	5419	5436		studies:link	Test each link on its own boundary
+5	text	text:5:125	5438	5447			Text 125
+5	text	subsec:fractal-field-ring-gate	5449	5458	subsec:fractal-field-ring-gate		Fractal Field Ring Gate
+5	equation	eq:frg-scope	5460	5462	eq:frg-scope		Frg scope
+5	text	text:5:127	5464	5469			"The AF recurrence is typed here: the distinctions are declared in #eqnref(""eq:frg-distin"
+5	text	subsec:frg-distinctions	5471	5476	subsec:frg-distinctions		Distinctions
+5	equation	eq:frg-distinctions	5478	5480	eq:frg-distinctions		Frg distinctions
+5	text	text:5:129	5482	5486			with
+5	equation	equation:5:85	5488	5492			Equation 85
+5	equation	equation:5:86	5494	5498			Equation 86
+5	equation	equation:5:87	5500	5504			Equation 87
+5	equation	equation:5:88	5506	5508			Equation 88
+5	text	subsec:frg-relations	5510	5518	subsec:frg-relations		Relations
+5	equation	eq:frg-ring-adjacency	5520	5522	eq:frg-ring-adjacency		Frg ring adjacency
+5	text	text:5:131	5524	5528			The returned-current relation is
+5	equation	eq:frg-return-relation	5530	5532	eq:frg-return-relation		Frg return relation
+5	text	text:5:132	5534	5538			Under the adjacent-only restriction,
+5	equation	eq:frg-adjacent-only-condition	5540	5542	eq:frg-adjacent-only-condition		Frg adjacent only condition
+5	text	text:5:133	5544	5548			Gate-to-bin and cross-return path relations are written directly as
+5	equation	equation:5:92	5550	5552			Equation 92
+5	text	text:5:134	5554	5561			The retained path-cycle carried by $gamma$ is $C_(gamma)$.
+5	equation	eq:frg-admission-order	5563	5565	eq:frg-admission-order	concepts:ring	Frg admission order
+5	concept	concepts:ring	5567	5572		concepts:ring	Fractal Field Ring Gate
+5	text	text:5:135	5574	5583			The retained ring adjacency and return paths carry distinction identities.
+5	text	subsec:frg-gate-contribution	5585	5590	subsec:frg-gate-contribution		Gate contribution
+5	equation	eq:frg-gate-contribution	5592	5594	eq:frg-gate-contribution		Frg gate contribution
+5	text	subsec:frg-independent-gate-sum	5596	5604	subsec:frg-independent-gate-sum		Independent gate-sum value
+5	equation	eq:frg-independent-gate-sum	5606	5608	eq:frg-independent-gate-sum		Frg independent gate sum
+5	text	text:5:138	5610	5614			For two gates,
+5	equation	eq:frg-independent-two-gate	5616	5618	eq:frg-independent-two-gate		Frg independent two gate
+5	text	subsec:frg-cross-return-contribution	5620	5628	subsec:frg-cross-return-contribution		Cross-return contribution
+5	equation	eq:frg-cross-return-contribution	5630	5632	eq:frg-cross-return-contribution		Frg cross return contribution
+5	text	text:5:140	5634	5639			For the two-gate specialization with
+5	equation	eq:frg-cross-return-two-gate	5641	5643	eq:frg-cross-return-two-gate		Frg cross return two gate
+5	text	subsec:frg-recurrent-ring-value	5645	5653	subsec:frg-recurrent-ring-value		Recurrent ring value
+5	equation	eq:frg-recurrent-ring-value	5655	5657	eq:frg-recurrent-ring-value	concepts:ringValue	Frg recurrent ring value
+5	concept	concepts:ringValue	5659	5664		concepts:ringValue	Recurrent gate value
+5	text	text:5:142	5666	5670			"Under the specialization of #eqnref(""eq:frg-cross-return-two-gate""),"
+5	equation	eq:frg-recurrent-two-gate	5672	5674	eq:frg-recurrent-two-gate		Frg recurrent two gate
+5	text	subsec:frg-identity	5676	5684	subsec:frg-identity		Field-ring identity
+5	equation	eq:frg-identity	5686	5688	eq:frg-identity		Frg identity
+5	text	text:5:144	5690	5694			"Under the specialization of #eqnref(""eq:frg-cross-return-two-gate""),"
+5	equation	eq:frg-identity-two-gate	5696	5698	eq:frg-identity-two-gate	studies:ringBin	Frg identity two gate
+5	study	studies:ringBin	5700	5715		studies:ringBin	Isolate one bin’s cross-return
+5	text	text:5:145	5717	5723			"(The exact-fixture residual tag $upright(""RG10"")$ belongs to the downstream Manual fixtu"
+5	text	subsec:frg-value-package	5725	5730	subsec:frg-value-package		FRG value package
+5	equation	eq:frg-value-package	5732	5734	eq:frg-value-package		Frg value package
+5	text	text:5:147	5736	5740			The declared value map is
+5	equation	eq:frg-value-map	5742	5744	eq:frg-value-map		Frg value map
+5	text	text:5:148	5746	5754			Text 148
+5	text	sec:field-dynamics	5756	5761	sec:field-dynamics		Field dynamics
+5	text	subsec:field-fluid-regime	5763	5768	subsec:field-fluid-regime		Field-fluid regime
+5	equation	equation:5:105	5770	5772			Equation 105
+5	text	text:5:151	5774	5778			The retained cycle family is
+5	equation	equation:5:106	5780	5782			Equation 106
+5	text	text:5:152	5784	5788			Here
+5	equation	equation:5:107	5790	5792			Equation 107
+5	text	subsec:cycle-beat-resolution-gate	5794	5802	subsec:cycle-beat-resolution-gate		Support-resolution model
+5	equation	equation:5:108	5804	5806			Equation 108
+5	text	text:5:154	5808	5815			"where $Sigma_(upright(""support""))$ is the declared support-expression family,"
+5	equation	equation:5:109	5817	5819			Equation 109
+5	text	text:5:155	5821	5826			"Resolution is chosen by a declared coarseness order $prec.eq_(upright(""coarse""))$. Tie-b"
+5	text	subsec:medium-declaration-field-count	5828	5833	subsec:medium-declaration-field-count		Medium declaration and field count
+5	equation	equation:5:110	5835	5837			Equation 110
+5	text	text:5:157	5839	5843			Subject to actual recurrent member admission, the retained field family is then bounded
+5	equation	equation:5:111	5845	5847			Equation 111
+5	text	text:5:158	5849	5859			A gas/fluid classifier is a declaration on $B_c$, not an external material label. Chiral
+5	text	subsec:interlayer-sadar-coupling	5861	5866	subsec:interlayer-sadar-coupling		Nested boundary and inter-layer SADAR coupling
+5	equation	equation:5:112	5868	5870			Equation 112
+5	text	text:5:160	5872	5876			the inter-layer coupling value is
+5	equation	equation:5:113	5878	5880			Equation 113
+5	text	text:5:161	5882	5886			Range-prioritized coupling orders admissible $E^(frak(S))_(ell ,m) (B)$ by the declared
+5	equation	equation:5:114	5888	5890			Equation 114
+5	text	subsec:capacity-residual-exoshedding-lift	5892	5908	subsec:capacity-residual-exoshedding-lift		Capacity residual and exoshedding lift
+5	text	subsec:frg-nested-boundary	5910	5922	subsec:frg-nested-boundary		FRG-mediated cross-return in nested boundaries
+5	figure	fig:field-dynamics-layered	5924	5935	fig:field-dynamics-layered	concepts:field,concepts:contact,concepts:sheddicPath	Circulation across layers
+5	text	subsec:finite-sadar-moving-boundary-dictionary	5937	5950	subsec:finite-sadar-moving-boundary-dictionary	studies:movingTerms	Finite SADAR moving-boundary dictionary
+5	study	studies:movingTerms	5952	5967		studies:movingTerms	Keep sweep and shedding separate
+5	figure	fig:fractal-calculus-spine	5969	5980	fig:fractal-calculus-spine	concepts:stokes,concepts:distinction,concepts:boundary	From distinction to the boundary sum
+5	text	subsec:cycle-wave-identity	5982	5994	subsec:cycle-wave-identity		SADAR value trace of admitted recurrence
+5	equation	eq:wave-sadar-presentation	5996	5998	eq:wave-sadar-presentation	concepts:traceValue	Wave sadar presentation
+5	concept	concepts:traceValue	6000	6005		concepts:traceValue	Wave value trace
+5	text	text:5:166	6007	6012			"The handed return uses the branch order in #eqref(""eq:hinge-chirality-tag"")"
+5	equation	eq:ao-chiral-cycle-presentation	6014	6016	eq:ao-chiral-cycle-presentation		Ao chiral cycle presentation
+5	text	text:5:167	6018	6023			This presentation is part of the admitted recurring lineage: $A scripts(arrow.l.r)_(mu)
+5	figure	fig:cycle-wave-identity	6025	6036	fig:cycle-wave-identity	concepts:traceValue,concepts:wave,concepts:flip	One recurrence, two presentations
+5	text	subsec:fractal-tesseract-cycle-range	6038	6047	subsec:fractal-tesseract-cycle-range		Fractal-tesseract cycle range
+5	equation	eq:fractal-tesseract-cycle-range	6049	6051	eq:fractal-tesseract-cycle-range		Fractal tesseract cycle range
+5	text	text:5:169	6053	6062			The fractal coordinate range selects retained addresses. The tesseract section grade sel
+5	equation	eq:beat-count	6064	6066	eq:beat-count		Beat count
+5	text	text:5:170	6068	6076			"This product counts support occurrences. Use #eqref(""eq:beat-reclosure"") to"
+5	equation	eq:support-trace-spine	6078	6080	eq:support-trace-spine		Support trace spine
+5	text	subsec:fractal-cycle-finite-accumulation	6082	6094	subsec:fractal-cycle-finite-accumulation		Fractal-cycle finite accumulation
+5	equation	eq:fractal-cycle-finite-accumulation	6096	6098	eq:fractal-cycle-finite-accumulation	concepts:accumulation	Fractal cycle finite accumulation
+5	concept	concepts:accumulation	6100	6105		concepts:accumulation	Finite SADAR accumulation
+5	text	text:5:172	6107	6119			This is finite SADAR accumulation of the supplied retained-cycle and
+5	text	subsec:polyrhythm-coupling	6121	6128	subsec:polyrhythm-coupling		Polyrhythm coupling
+5	equation	eq:polyrhythm-phase-coordinate	6130	6132	eq:polyrhythm-phase-coordinate		Polyrhythm phase coordinate
+5	text	text:5:174	6134	6140			The display period is a model choice. Each pair in the declared
+5	equation	eq:polyrhythm-sadar-coupling	6142	6144	eq:polyrhythm-sadar-coupling		Polyrhythm sadar coupling
+5	text	text:5:175	6146	6162			"The polyrhythm SADAR value is the finite accumulation in #eqnref(""eq:fractal-cycle-finit"
+5	text	sec:finite-harmonics	6164	6181	sec:finite-harmonics		Finite harmonic coordinates of admitted recurrence
+5	text	text:5:177	6183	6188			Transform, orthogonality, and inversion
+5	equation	eq:fourier-transform	6190	6192	eq:fourier-transform	concepts:harmonics	Fourier transform
+5	concept	concepts:harmonics	6194	6199		concepts:harmonics	Finite harmonic coordinates
+5	text	text:5:178	6201	6205			"All corollaries in #secref(""sec:finite-harmonics"") share this finite abelian group $G$ ("
+5	equation	eq:fourier-orthogonality	6207	6209	eq:fourier-orthogonality		Fourier orthogonality
+5	text	text:5:179	6211	6215			Text 179
+5	equation	eq:fourier-inversion	6217	6219	eq:fourier-inversion		Fourier inversion
+5	text	text:5:180	6221	6228			Inner products recover each coefficient uniquely on the full transform, though distinct
+5	text	text:5:181	6230	6235			Algebraic, convolution, correlation, and Parseval identities
+5	equation	eq:fourier-linearity	6237	6240	eq:fourier-linearity		Fourier linearity
+5	equation	eq:fourier-shift-modulation	6242	6244	eq:fourier-shift-modulation		Fourier shift modulation
+5	text	text:5:182	6246	6252			Linearity does not imply a linear closure or update law, and shifts preserve coefficient
+5	equation	eq:fourier-convolution-product	6254	6257	eq:fourier-convolution-product		Fourier convolution product
+5	equation	eq:fourier-correlation-power	6259	6262	eq:fourier-correlation-power		Fourier correlation power
+5	equation	eq:fourier-parseval	6264	6266	eq:fourier-parseval	studies:gapSpectrum	Fourier parseval
+5	study	studies:gapSpectrum	6268	6285		studies:gapSpectrum	Resolve the two measured return gaps
+5	text	text:5:183	6287	6294			For $v = w$, power coefficients $N bar.v hat(v)( chi ) bar.v^2$ do not determine complex
+5	text	text:5:184	6296	6301			Real symmetry, recurrence subgroup, and product factorization
+5	equation	eq:fourier-real-symmetry	6303	6306	eq:fourier-real-symmetry		Fourier real symmetry
+5	equation	eq:fourier-running-standing	6308	6310	eq:fourier-running-standing		Fourier running standing
+5	text	text:5:185	6312	6318			Running-character and standing-pair coordinates re-express the same admitted trace (self
+5	equation	eq:fourier-recurrence-support	6320	6323	eq:fourier-recurrence-support		Fourier recurrence support
+5	equation	eq:fourier-product-factorization	6325	6327	eq:fourier-product-factorization		Fourier product factorization
+5	text	text:5:186	6329	6334			Text 186
+5	text	subsec:afc-flux-stokes-audit	6336	6341	subsec:afc-flux-stokes-audit		Finite cancellation residuals
+5	equation	eq:stokes-audit-internal	6343	6347	eq:stokes-audit-internal		Stokes audit internal
+5	equation	eq:stokes-audit-sums	6349	6351	eq:stokes-audit-sums		Stokes audit sums
+5	text	text:5:188	6353	6357			A valid declaration satisfies internal cancellation,
+5	equation	eq:stokes-audit-internal-zero	6359	6361	eq:stokes-audit-internal-zero		Stokes audit internal zero
+5	text	text:5:189	6363	6367			and boundary balance,
+5	equation	eq:stokes-audit-residual	6369	6371	eq:stokes-audit-residual		Stokes audit residual
+5	text	subsec:external-comparison-quarantine	6373	6388	subsec:external-comparison-quarantine		"If $S_(upright(""int"")) (R;B) eq.not 0$, the declared orientation, sign, or antisymmetry"
+5	text	sec:audit-hooks	6390	6395	sec:audit-hooks		Audit hooks
+5	text	subsec:spine-audit	6397	6407	subsec:spine-audit,subsec:boundary-audit,subsec:sadar-audit,subsec:support-enclosure-audit,subsec:sheddic-path-audit,subsec:symbol-audit		Spine, boundary, SADAR, and routing audits
+5	text	subsec:cycle-polyrhythm-audit	6409	6419	subsec:cycle-polyrhythm-audit,subsec:fusion-closure-audit,subsec:fractal-field-ring-gate-audit,subsec:naming-audit,subsec:wave-audit		Cycle, fusion, ring-gate, naming, and wave audits
+5	table	tab:main-audit-falsification-matrix	6421	6452	tab:main-audit-falsification-matrix	concepts:residualAudit,concepts:packet,concepts:attention	How to challenge a claim
+6	text	text:6:01	6456	6460			Text 01
+6	text	sec:awareness-learning	6462	6467	sec:awareness-learning		Operative self, learning and retained carriage
+6	text	subsec:awareness-state	6469	6479	subsec:awareness-state		Retained rebalancing inside complete state
+6	equation	eq:awareness-state-factorization	6481	6483	eq:awareness-state-factorization		Awareness state factorization
+6	text	text:6:04	6485	6498			Only $R_k$ contains operative retained rebalancing; $X_k$ and
+6	equation	eq:retained-rebalancing	6500	6502	eq:retained-rebalancing	concepts:retainedRelation,studies:retainedZero	Retained rebalancing
+6	concept	concepts:retainedRelation	6504	6509		concepts:retainedRelation	Retained rebalancing
+6	study	studies:retainedZero	6511	6526		studies:retainedZero	Recover a recorded zero from opposed paths
+6	text	text:6:05	6528	6559			Here $e$ is the immutable event identity, $i_e$ the source, $j_e$
+6	text	subsec:active-awareness	6561	6578	subsec:active-awareness		Channel operativity and a later response
+6	equation	eq:awareness-active	6580	6582	eq:awareness-active	concepts:operative,studies:delayedEffect	Awareness active
+6	concept	concepts:operative	6584	6589		concepts:operative	Operative channel
+6	study	studies:delayedEffect	6591	6608		studies:delayedEffect	Compare two horizons after a single removal
+6	text	text:6:07	6610	6614			The operative retained-relation set in that declared context is
+6	equation	eq:awareness-operative-set	6616	6618	eq:awareness-operative-set		Awareness operative set
+6	text	text:6:08	6620	6645			Only retention differs at the matched boundary; admitted wave and coupling
+6	text	subsec:operative-self	6647	6656	subsec:operative-self		Operative self and relational labels
+6	equation	eq:operative-source-removal	6658	6660	eq:operative-source-removal		Operative source removal
+6	text	text:6:10	6662	6672			Require $| R_(k,i) | lt.eq 1$ for every source in this specialization.
+6	equation	eq:operative-self	6674	6676	eq:operative-self	concepts:operativeSelf,studies:sourceRemoval	Operative self
+6	concept	concepts:operativeSelf	6678	6683		concepts:operativeSelf	Operative self
+6	study	studies:sourceRemoval	6685	6701		studies:sourceRemoval	Remove each source separately
+6	text	text:6:11	6703	6729			Every edge retains its coupling witness; the target enters only with an
+6	text	text:6:12	6731	6737			Persistent learning
+6	text	subsec:awareness-crescendo	6739	6760	subsec:awareness-crescendo		Polycadence, folding and retained carriage
+6	equation	eq:awareness-carriage	6762	6765	eq:awareness-carriage		Awareness carriage
+6	text	text:6:14	6767	6791			The outer contact operands, scope, indices and value remain bound. Reapply
+6	text	subsec:awareness-octaves	6793	6818	subsec:awareness-octaves	native:tower	Iterated octave carriage and top-down exposure
+6	native	native:tower	6820	6841		native:tower	tower
+6	equation	eq:awareness-iterated-carriage	6843	6853	eq:awareness-iterated-carriage	concepts:carriage,studies:octaveAscent	Awareness iterated carriage
+6	concept	concepts:carriage	6855	6860		concepts:carriage	Octave carriage
+6	study	studies:octaveAscent	6862	6875		studies:octaveAscent	Find the lowest possible outer octave
+6	text	text:6:16	6877	6914			"Starting from $R^(arrow.t (0)) := R^(upright(""inner""))$, strict inequality"
+6	text	subsec:awareness-density-reos	6916	6948	subsec:awareness-density-reos		Finite cell densities and boundary-control response
+6	equation	eq:awareness-cell-density	6950	6958	eq:awareness-cell-density	studies:beatDensity	Awareness cell density
+6	study	studies:beatDensity	6960	6971		studies:beatDensity	Read the bip density of one lineage
+6	text	text:6:18	6973	6983			For any declared density
+6	equation	eq:awareness-reos-response	6985	6987	eq:awareness-reos-response	studies:calibrationSlope	Awareness reos response
+6	study	studies:calibrationSlope	6989	7008		studies:calibrationSlope	Response to a boundary control
+6	text	text:6:19	7010	7087			"Observation queries reading #eqref(""eq:awareness-cell-density"") or"
+7	text	text:7:01	7091	7095			Text 01
+7	text	sec:m3-cells	7097	7105	sec:m3-cells		Cell measures and mappings
+7	text	def:m3-cell-complex	7107	7120	def:m3-cell-complex		Finite cells and weighted support
+7	equation	eq:m3-support-measure	7122	7124	eq:m3-support-measure	concepts:measure,studies:weightedSupport	M3 support measure
+7	concept	concepts:measure	7126	7131		concepts:measure	Weighted cells
+7	study	studies:weightedSupport	7133	7147		studies:weightedSupport	Distinguish support from occurrences
+7	text	prop:m3-cell-boundary	7149	7171	prop:m3-cell-boundary		Cell identity defines support; zero weight does not remove a cell from it.
+7	equation	eq:m3-cubical-boundary	7173	7175	eq:m3-cubical-boundary	studies:squareBoundary	M3 cubical boundary
+7	study	studies:squareBoundary	7177	7192		studies:squareBoundary	Take the boundary of a square twice
+7	text	text:7:05	7194	7212			Indeed, fixing two distinct interval coordinates in either order produces
+7	text	prop:m3-fold-support	7214	7221	prop:m3-fold-support		Folds and projections
+7	equation	eq:m3-chain-map	7223	7225	eq:m3-chain-map	concepts:chainMap,studies:chainProjection	M3 chain map
+7	concept	concepts:chainMap	7227	7232		concepts:chainMap	Boundary-preserving map
+7	study	studies:chainProjection	7234	7249		studies:chainProjection	Project two edges onto one oriented interval
+7	text	text:7:07	7251	7277			Such maps may supplement the retained inner identities and scope maps of
+7	text	sec:m3-maps	7279	7300	sec:m3-maps,def:m3-map,prop:m3-composed-bound		Typed mappings and conditional error bounds
+7	equation	eq:m3-composed-bound	7302	7304	eq:m3-composed-bound	studies:composedBound	M3 composed bound
+7	study	studies:composedBound	7306	7324		studies:composedBound	Propagate two signed observation errors
+7	text	text:7:09	7326	7340			These are deterministic bounds in the specified output units.
+7	text	prop:m3-finite-law	7342	7352	prop:m3-finite-law		Finite joint laws and approximation scope
+7	equation	eq:m3-finite-law	7354	7356	eq:m3-finite-law		M3 finite law
+7	text	text:7:11	7358	7369			"Finite expectation gives #eqref(""eq:m3-finite-law"") directly. For any vector"
+7	equation	eq:m3-linear-covariance	7371	7373	eq:m3-linear-covariance	studies:linearVariance	M3 linear covariance
+7	study	studies:linearVariance	7375	7394		studies:linearVariance	Test a linearized variance against a finite law
+7	text	text:7:12	7396	7408			Adequacy for a specified output requires control of the omitted remainder
+7	text	prop:m3-atomic-gain	7410	7438	prop:m3-atomic-gain	studies:gainSensitivity	Observation-map identifiability
+7	study	studies:gainSensitivity	7440	7454		studies:gainSensitivity	Change a gain while keeping the history
+7	text	subsec:m3-conditional-si-interface	7456	7468	subsec:m3-conditional-si-interface		Conditional SI observation interface
+7	equation	eq:m3-observation-map	7470	7472	eq:m3-observation-map		M3 observation map
+7	text	text:7:15	7474	7489			"The affine form $C_i^(upright(""aff""))$ is an explicit specialization used only"
+7	equation	eq:m3-conditional-si-anchor	7491	7493	eq:m3-conditional-si-anchor	concepts:si,studies:siRatio	M3 conditional si anchor
+7	concept	concepts:si	7495	7500		concepts:si	Calibrated comparison
+7	study	studies:siRatio	7502	7515		studies:siRatio	What a calibration adds
+7	text	text:7:16	7517	7543			"Here $macron(f)^(upright(""SI""))_a$ is a signed mean phase-advance rate over"
+7	equation	eq:m3-cs133-tau-interface	7545	7547	eq:m3-cs133-tau-interface		M3 cs133 tau interface
+7	text	text:7:17	7549	7569			Conditional SI anchoring is a typed mapping interface; independent empirical
+A	text	text:A:01	7573	7577			Text 01
+A	text	app:fractal-address-bip-biz	7579	7584	app:fractal-address-bip-biz		Fractal address, bip and biz
+A	text	app:fractal-address:scope	7586	7594	app:fractal-address:scope		Scope
+A	text	app:fractal-address:setup	7596	7603	app:fractal-address:setup		Setup
+A	equation	equation:A:01	7605	7607			Equation 01
+A	text	text:A:05	7609	7614			"Addresses below $mono(""00"")_8$ remain out of scope and unbound."
+A	text	app:fractal-address:statements	7616	7637	app:fractal-address:statements	concepts:addressRead,studies:boundCadence,studies:referenceOrigin	Bound bip and biz accessors
+A	concept	concepts:addressRead	7639	7644		concepts:addressRead	Addressed read
+A	study	studies:boundCadence	7646	7660		studies:boundCadence	Locate the first beat at a bound address
+A	study	studies:referenceOrigin	7662	7677		studies:referenceOrigin	What if both origins were counted?
+B	text	text:B:01	7681	7685			Text 01
+B	text	app:curling-curls	7687	7692	app:curling-curls		Curling-curls
+B	text	app:cc-naming-conventions	7694	7713	app:cc-naming-conventions,app:cc-hinge-triad,app:cc-curl,app:cc-nested-curl,app:cc-pin-curl,app:cc-curling-curls,app:cc-monon,app:cc-dion,app:cc-duon-duad-cycle,app:cc-duad		Curl-closure names
+B	text	app:cc-tetrion-tetron-tetratrion	7715	7719	app:cc-tetrion-tetron-tetratrion		Trion / tetrion / tetron / tetratrion / tetrad
+B	equation	equation:B:01	7721	7725			Equation 01
+B	equation	equation:B:02	7727	7731			Equation 02
+B	equation	equation:B:03	7733	7735			Equation 03
+B	text	text:B:05	7737	7742			Standalone trion is the threefold core unit. A tetrad is the seated tetron closure. Admi
+B	text	app:cc-families	7744	7749	app:cc-families		Curling curls
+B	table	tab:cc-families	7751	7780	tab:cc-families	concepts:curlingCurls,concepts:shorthand,concepts:support	Reading the family stems
+B	text	app:cc-support-enclosure-names	7782	7791	app:cc-support-enclosure-names		Support-enclosure names
+B	table	tab:cc-support-enclosure-names	7793	7820	tab:cc-support-enclosure-names	concepts:support,concepts:retention	Naming the outer enclosure
+B	text	app:cc-count-compression	7822	7830	app:cc-count-compression		Count compression
+B	text	app:cc-count-basis	7832	7836	app:cc-count-basis		Count basis
+B	equation	equation:B:04	7838	7840			Equation 04
+B	text	text:B:10	7842	7846			A count form $a:b:c::L$ means
+B	equation	equation:B:05	7848	7850			Equation 05
+B	text	app:cc-compact-shorthand	7852	7867	app:cc-compact-shorthand	concepts:shorthand,studies:defaultEnclosure	Write `a;b;c:L` for the ordered multiplicities in the count basis with outer enclosure $
+B	concept	concepts:shorthand	7869	7874		concepts:shorthand	Count shorthand
+B	study	studies:defaultEnclosure	7876	7896		studies:defaultEnclosure	Recover the default enclosure
+B	text	app:cc-basic-shared-hexon	7898	7902	app:cc-basic-shared-hexon		Basic shared hexon
+B	equation	equation:B:06	7904	7906			Equation 06
+B	text	app:cc-filled-shared-enclosures	7908	7919	app:cc-filled-shared-enclosures	studies:sharedEnclosure	Filled shared enclosures
+B	study	studies:sharedEnclosure	7921	7935		studies:sharedEnclosure	Expand a filled shared enclosure
+B	text	app:cc-active-naming-set	7937	7943	app:cc-active-naming-set,app:cc-standalone-enclosed-names		Active naming set
+B	table	tab:cc-active-naming-index	7945	7981	tab:cc-active-naming-index	concepts:motifAdmission,concepts:duon,concepts:wave	Which names require a witness
+C	text	text:C:01	7985	7989			Text 01
+C	text	app:stochastic-crowning	7991	7996	app:stochastic-crowning		Stochastic crowning
+C	text	app:stoch-scope	7998	8005	app:stoch-scope		Scope
+C	text	app:stoch-setup	8007	8012	app:stoch-setup		Setup
+C	equation	equation:C:01	8014	8016			Equation 01
+C	text	text:C:05	8018	8022			Each history has the form
+C	equation	equation:C:02	8024	8026			Equation 02
+C	text	app:stoch-statements	8028	8036	app:stoch-statements		Crowning and retained-history counts
+C	text	app:stoch-history-family	8038	8044	app:stoch-history-family		History family
+C	text	app:stoch-crowning	8046	8051	app:stoch-crowning		Crowning
+C	equation	equation:C:03	8053	8055			Equation 03
+C	text	app:stoch-alpha-advantage	8057	8069	app:stoch-alpha-advantage		Alpha advantage
+C	equation	equation:C:04	8071	8075			Equation 04
+C	equation	equation:C:05	8077	8081			Equation 05
+C	equation	equation:C:06	8083	8085			Equation 06
+C	text	text:C:10	8087	8091			The total count is
+C	equation	equation:C:07	8093	8095			Equation 07
+C	text	text:C:11	8097	8101			The alpha advantage is
+C	equation	app:stochastic:eq:alpha-advantage	8103	8105	app:stochastic:eq:alpha-advantage	concepts:crowning,studies:crowningCounts	Alpha advantage
+C	concept	concepts:crowning	8107	8112		concepts:crowning	Stochastic crowning
+C	study	studies:crowningCounts	8114	8128		studies:crowningCounts	Normalize mutually exclusive histories
+C	text	app:stoch-retained-history-family	8130	8138	app:stoch-retained-history-family		Retained-history family
+C	equation	equation:C:09	8140	8142			Equation 09
+C	text	text:C:13	8144	8148			The history retention indicator is
+C	equation	equation:C:10	8150	8152			Equation 10
+C	text	text:C:14	8154	8158			when every retained channel required by $h$ satisfies the declared TTL policy on $omega$
+C	equation	equation:C:11	8160	8162			Equation 11
+C	text	text:C:15	8164	8168			Define
+C	equation	equation:C:12	8170	8174			Equation 12
+C	equation	equation:C:13	8176	8180			Equation 13
+C	equation	equation:C:14	8182	8184			Equation 14
+C	text	text:C:16	8186	8190			"The retained alpha advantage is defined when $N_(upright(""tot""))^(upright(""ret"")) > 0$:"
+C	equation	app:stochastic:eq:ret-alpha-advantage	8192	8194	app:stochastic:eq:ret-alpha-advantage	studies:retainedCrown	Ret alpha advantage
+C	study	studies:retainedCrown	8196	8214		studies:retainedCrown	Count again after retention
+C	text	app:stoch-derivation	8216	8226	app:stoch-derivation	studies:meanBurden	Derivation
+C	study	studies:meanBurden	8228	8245		studies:meanBurden	Average burden across histories
+C	equation	equation:C:16	8247	8249			Equation 16
+C	text	app:stoch-falsification	8251	8272	app:stoch-falsification		Falsification
+D	text	text:D:01	8276	8280			Text 01
+D	text	app:cycle-shedding-demonstration	8282	8287	app:cycle-shedding-demonstration		Cycle-shedding burden and reclosure model
+D	text	app:cycle-shedding-demo-scope	8289	8301	app:cycle-shedding-demo-scope,app:cycle-shedding-demo-setup		Scope and setup
+D	text	app:cycle-shedding-demo-statements	8303	8307	app:cycle-shedding-demo-statements	concepts:recloseModel,studies:cycleRemainder	Burden and reclosure recurrence
+D	concept	concepts:recloseModel	8309	8314		concepts:recloseModel	Discrete burden recurrence
+D	study	studies:cycleRemainder	8316	8344		studies:cycleRemainder	Balance one trial reclosure step
+D	equation	equation:D:01	8346	8350			Equation 01
+D	equation	equation:D:02	8352	8356			Equation 02
+D	equation	equation:D:03	8358	8360			Equation 03
+D	text	text:D:05	8362	8368			Non-reclosed outward remainder $O_t$ splits across exoshedding, redirected support routi
+D	text	app:cycle-shedding-demo-falsification	8370	8381	app:cycle-shedding-demo-falsification	studies:burdenCarry	Falsification
+D	study	studies:burdenCarry	8383	8405		studies:burdenCarry	Carry only retained burden forward
+E	text	text:E:01	8409	8413			Text 01
+E	text	app:glossary	8415	8420	app:glossary		Glossary
+E	table	table:E:glossary	8422	8532		concepts:closure,concepts:wave,concepts:field	Glossary of retained constructions
+E	text	app:closure-role-separation	8534	8553	app:closure-role-separation,app:index-discipline	concepts:closureRoles,studies:statusPartition	The closure operation certifies a completed retained-start return. A compatibility
+E	concept	concepts:closureRoles	8555	8560		concepts:closureRoles	Closure roles
+E	study	studies:statusPartition	8562	8580		studies:statusPartition	Separate event counts from dwell parity
+E	equation	eq:odd-support-index	8582	8584	eq:odd-support-index	studies:oddSupport	Odd support index
+E	study	studies:oddSupport	8586	8596		studies:oddSupport	Advance the odd support index
+E	text	text:E:04	8598	8603			It counts support in that model; it supplies neither a closure-phase cycle, recurrence
+F	text	text:F:01	8607	8611			Text 01
+F	text	app:wave	8613	8618	app:wave		Wave presentation and audit
+F	text	app:wave:scope	8620	8631	app:wave:scope,app:wave:cycle-wave-identity,app:wave:fractal-growth-temporal-direction,app:wave:flux-current	concepts:waveAudit,studies:presentedWave	Scope and presentation audit
+F	concept	concepts:waveAudit	8633	8638		concepts:waveAudit	Wave presentation audit
+F	study	studies:presentedWave	8640	8654		studies:presentedWave	Audit the presentation against recurrence
+F	equation	app:wave:eq:wave-sadar-presentation	8656	8658	app:wave:eq:wave-sadar-presentation		Wave sadar presentation
+F	text	text:F:04	8660	8668			"Advance follows #eqref(""eq:crown-advance""), running/standing classification follows"
+F	text	app:wave:falsification	8670	8685	app:wave:falsification	studies:unboundInversion	Falsification
+F	study	studies:unboundInversion	8687	8702		studies:unboundInversion	Invert a word with no wave witness
+G	text	text:G:01	8706	8710			Text 01
+G	text	app:scoped-flux-cancellation	8712	8717	app:scoped-flux-cancellation		Scoped flux cancellation
+G	text	app:scoped-flux:scope	8719	8725	app:scoped-flux:scope		Scope
+G	text	app:scoped-flux:statements	8727	8734	app:scoped-flux:statements		Scoped pairing and Stokes residual
+G	equation	equation:G:01	8736	8738			Equation 01
+G	text	text:G:05	8740	8747			"Use the fixed-region identity #eqref(""eq:b-scoped-stokes"") with the"
+G	equation	app:scoped-flux:eq:afc-pairing	8749	8751	app:scoped-flux:eq:afc-pairing	studies:signAudit	Afc pairing
+G	study	studies:signAudit	8753	8769		studies:signAudit	Detect a reversed incidence sign
+G	text	text:G:06	8771	8775			"Expand the two sums of #eqref(""eq:stokes-audit-residual"") on this same region."
+G	equation	app:scoped-flux:eq:residual	8777	8779	app:scoped-flux:eq:residual	concepts:residualAudit,studies:stokesVector	Residual
+G	concept	concepts:residualAudit	8781	8786		concepts:residualAudit	Fixed-region residual
+G	study	studies:stokesVector	8788	8805		studies:stokesVector	Audit Stokes component by component
+G	text	text:G:07	8807	8812			A valid declared scope has $cal(E)(R,B) = 0$.
+G	text	app:scoped-flux:falsification	8814	8825	app:scoped-flux:falsification		Falsification
+H	text	text:H:01	8829	8833			Text 01
+H	text	app:combinatorics-rd-tests	8835	8840	app:combinatorics-rd-tests		Reflection Duration on $Q_4$
+H	text	app:rd-tests:scope	8842	8849	app:rd-tests:scope		Scope
+H	text	app:rd-tests:setup	8851	8859	app:rd-tests:setup		Setup
+H	text	app:rd-tests:markov-kernel	8861	8873	app:rd-tests:markov-kernel	studies:traversalMass	Choice: Markov kernel
+H	study	studies:traversalMass	8875	8892		studies:traversalMass	Read the H1 fraction across all sources
+H	text	app:rd-tests:statements	8894	8899	app:rd-tests:statements		Path histories and reflected duration
+H	equation	equation:H:01	8901	8903			Equation 01
+H	text	text:H:07	8905	8909			"Equation #eqref(""eq:branch-hinge-rd"") specializes to this history:"
+H	equation	app:rd:eq:branch-hinge-rd	8911	8913	app:rd:eq:branch-hinge-rd	studies:traceParticipation	Branch hinge rd
+H	study	studies:traceParticipation	8915	8931		studies:traceParticipation	Count full support before clipping
+H	text	text:H:08	8933	8938			If the window contains each support occurrence exactly once, the full-trace
+H	equation	equation:H:03	8940	8942			Equation 03
+H	text	text:H:09	8944	8952			Outside that full-trace specialization the indicator sum is window participation, not fu
+H	text	app:rd-tests:corollaries	8954	8959	app:rd-tests:corollaries		Walk support corollaries
+H	equation	app:rd:eq:path-support	8961	8963	app:rd:eq:path-support	concepts:walkAudit	Path support
+H	concept	concepts:walkAudit	8965	8970		concepts:walkAudit	Walk support audit
+H	text	text:H:11	8972	8976			Here $q^p$ is the memoryless $q$-direction walk count and $q$ is the retained Hamming–1
+H	equation	app:rd:eq:reflected-return	8978	8980	app:rd:eq:reflected-return	studies:walkShell	Reflected return
+H	study	studies:walkShell	8982	8998		studies:walkShell	Keep the retained edge shell
+H	text	text:H:12	9000	9004			when the branch supports are symmetric. The single-hinge reduction is
+H	equation	app:rd:eq:single-hinge-return	9006	9008	app:rd:eq:single-hinge-return		Single hinge return
+H	text	text:H:13	9010	9027			The added $q$ is retained edge-shell support. Symmetry invokes
+H	text	app:rd-tests:audit	9029	9036	app:rd-tests:audit		Walk-support audit
+I	text	text:I:01	9040	9044			Text 01
+I	text	app:path-complexity-quarantine	9046	9051	app:path-complexity-quarantine		Path Complexity and 4-Step Closure
+I	text	app:proto:scope	9053	9060	app:proto:scope		Scope
+I	text	app:proto:statements	9062	9067	app:proto:statements		Four-step closure load
+I	equation	equation:I:01	9069	9071			Equation 01
+I	text	text:I:05	9073	9077			For a path history $h$, the 4-step closure load is
+I	equation	equation:I:02	9079	9081			Equation 02
+I	text	text:I:06	9083	9087			For a field family,
+I	equation	app:proto:eq:four-step-load	9089	9091	app:proto:eq:four-step-load	concepts:fourStep,studies:fourStepLoad	Four step load
+I	concept	concepts:fourStep	9093	9098		concepts:fourStep	Four-step load
+I	study	studies:fourStepLoad	9100	9118		studies:fourStepLoad	Weight four-step blocks
+I	text	app:proto:path-growth	9120	9128	app:proto:path-growth	studies:rawAssignments	Path-growth reference
+I	study	studies:rawAssignments	9130	9144		studies:rawAssignments	Factor the raw ternary assignment space
+I	equation	equation:I:04	9146	9148			Equation 04
+I	text	text:I:08	9150	9154			The AFC path-growth bound is recorded as
+I	equation	equation:I:05	9156	9158			Equation 05
+I	text	text:I:09	9160	9165			The four-step decomposition is a declared load convention, not a restriction on all clos
+I	text	app:proto:falsification	9167	9179	app:proto:falsification		Falsification
+J	text	text:J:01	9183	9187			Text 01
+J	text	app:ao-field-fractal-properties	9189	9194	app:ao-field-fractal-properties		A$arrow.l.r Omega$ Field Fractal Properties
+J	text	app:ao-field-fractal-properties:scope	9196	9201	app:ao-field-fractal-properties:scope		Scope
+J	equation	equation:J:01	9203	9205			Equation 01
+J	text	text:J:04	9207	9212			The accessors below are defined at the declared A$Omega$ field-support level.
+J	text	app:ao-field-fractal-properties:accessor	9214	9233	app:ao-field-fractal-properties:accessor	concepts:neutral,studies:neutralWindow,studies:extendClip	Branch/hinge/branch accessor
+J	concept	concepts:neutral	9235	9240		concepts:neutral	Neutral reflection
+J	study	studies:neutralWindow	9242	9258		studies:neutralWindow	Separate pressure from pending burden
+J	study	studies:extendClip	9260	9279		studies:extendClip	Extend the read past saturation
+Resources	bibliography	resource:refs.bib	9283	9387			Refs
+Resources	style	resource:typst/preamble.typ	9389	9425			Preamble
+Resources	layout	resource:typst/layout.typ	9427	9446			Layout
+Resources	style	resource:typst/lib/aod_plots.typ	9448	10562			Aod plots
+Resources	style	resource:typst/lib/aod_schema.typ	10564	11671			Aod schema
+Resources	drawing	resource:typst/lib/figures/main/all_scale_packet_kick_reflection.typ	11673	11777			All scale packet kick reflection
+Resources	drawing	resource:typst/lib/figures/main/closure_ladder.typ	11779	11930			Closure ladder
+Resources	drawing	resource:typst/lib/figures/main/curl_to_duon_current_support.typ	11932	12129			Curl to duon current support
+Resources	drawing	resource:typst/lib/figures/main/curling_curl_layers.typ	12131	12197			Curling curl layers
+Resources	drawing	resource:typst/lib/figures/main/cycle_disturbance_shedding.typ	12199	12296			Cycle disturbance shedding
+Resources	drawing	resource:typst/lib/figures/main/cycle_wave_identity.typ	12298	12454			Cycle wave identity
+Resources	drawing	resource:typst/lib/figures/main/duon_current_boundary_accounting.typ	12456	12589			Duon current boundary accounting
+Resources	drawing	resource:typst/lib/figures/main/field_dynamics_layered_main.typ	12591	12713			Field dynamics layered main
+Resources	drawing	resource:typst/lib/figures/main/fractal_calculus_spine.typ	12715	12828			Fractal calculus spine
+Resources	drawing	resource:typst/lib/figures/main/fractal_tesseract_q4_witness.typ	12830	12897			Fractal tesseract q4 witness
+Resources	drawing	resource:typst/lib/figures/main/null_four_edge_x_witness.typ	12899	12993			Null four edge x witness
+Resources	drawing	resource:typst/lib/figures/main/sadar_b_scoped_afc_flux.typ	12995	13164			Sadar b scoped afc flux
+Resources	drawing	resource:typst/lib/figures/main/sadar_boundary_relative_balance.typ	13166	13280			Sadar boundary relative balance
+Resources	drawing	resource:typst/lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ	13282	13378			Scale invariant concentric shells r0 to r3
+Resources	drawing	resource:typst/lib/figures/main/support_enclosure_retention.typ	13380	13443			Support enclosure retention

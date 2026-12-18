@@ -1,0 +1,102 @@
+// The same projection applies within every path. E1 has weight one.
+scope atlas moving
+  relation breadth = sites calc r = 10 - 5 * e4
+  relation firstAxis = breadth calc x = r * (18 * (2 * e1 - 1) + 2 * (2 * e2 - 1) - 8 * (2 * e3 - 1))
+  relation points = firstAxis calc y = r * (3 * (2 * e1 - 1) - 13 * (2 * e2 - 1) - 5 * (2 * e3 - 1))
+  relation scaffold = distances where hops == 1 and forward == 1
+  observe points vertex x y
+  observe scaffold region vertex axis
+
+  // History addresses compose by incidence. Equal paths share a chart.
+  relation addresses = events nest points by path after radix 24
+  relation marks = addresses link weighted on id take paths
+  observe marks id cx cy scale tx ty paths
+
+  // A polynomial and both of its probability readings attach to the
+  // source. Each destination term attaches to the corresponding child.
+  relation origins = forms link points on before=vertex take x y
+  relation labels = laws link points on after=vertex take x y
+  observe origins k path before x y expression direct
+  observe labels k path after x y letter direct terminal
+
+  // A region for every possible centre. Vary the radius here.
+  relation regions = distances where hops < 2
+  observe regions region vertex
+  relation incidences = events orient regions
+  relation grid = incidences fold by k region count as size
+  relation inside = incidences where inside == 1
+  observe inside k region id side across
+  relation crossing = inside where across == 1
+  relation internal = inside where across == 0
+  relation totalsIn = inside fold by k region count as ends sum side as divergence
+  relation totalsOut = crossing fold by k region count as exits sum side as boundary
+  relation totalsLocal = internal fold by k region count as legs sum side as cancelled
+  relation full = grid zeroLink totalsIn on k region take ends divergence
+  relation compared = full zeroLink totalsOut on k region take exits boundary
+  relation balance = compared zeroLink totalsLocal on k region take legs cancelled
+  check balance divergence == boundary
+  check balance cancelled == 0
+  check balance ends == legs + exits
+  observe balance k region ends divergence exits boundary legs cancelled
+
+  // Centre at cut zero and each following cut. Shorter scans use a prefix.
+  // This route belongs to the observer. The committed walk is untouched.
+  move route through 0000 0001 0001 0011 0010 0000 0001 0011 0010
+  observe route k prior next
+
+  // Factor repeated endpoint tests by directed support. Preserve every ID
+  // in events and inside. Each row below applies to all occurrences of u,v.
+  relation occupancy = events fold by k before after count as multiplicity
+  relation coverage = regions calc present = 1
+  relation oldChart = occupancy pairs distances on before=vertex take prior=region
+  relation starts = oldChart zeroLink coverage on prior=region before=vertex take departure=present
+  relation finishes = starts zeroLink coverage on prior=region after=vertex take arrival=present
+  relation oldFlow = finishes calc crossing = departure - arrival
+  relation bothCharts = oldFlow pairs distances on after=vertex take next=region
+  relation newChart = bothCharts zeroLink coverage on next=region after=vertex take admitted=present
+  relation swept = newChart calc sweep = admitted - arrival
+  relation transport = swept calc relative = departure - admitted
+  check transport crossing - sweep == relative
+  observe transport k prior next before after multiplicity departure arrival admitted crossing sweep relative
+
+  // Count the endpoint incidences a second way, with each ID still present.
+  // Internal pairs on the old boundary have already cancelled in balance.
+  relation outgoingEnds = inside where side == 1
+  relation incomingEnds = inside where side == -1
+  relation debits = outgoingEnds fold by k region count as left
+  relation credits = incomingEnds fold by k region count as landed
+  relation debitRows = balance zeroLink debits on k region take left
+  relation inventoryRows = debitRows zeroLink credits on k region take landed
+  relation populations = events fold by k count as population
+  relation chartPairs = populations pairs inventoryRows on k take prior=region crossing=boundary left landed
+  relation comparisons = chartPairs pairs inventoryRows on k take next=region kept=landed
+  relation changes = comparisons calc sweep = kept - landed
+  relation outwardRows = changes calc relative = left - kept
+  relation motion = outwardRows calc exterior = (population - left) - (population - kept)
+  check motion relative == crossing - sweep
+  check motion relative + exterior == 0
+  observe motion k prior next population crossing sweep relative exterior
+
+  // Time is a chain of commitments. Each child inherits the new
+  // membership of its parent. Repeated vertices remain distinct.
+  relation travelling = events link route on k take prior next
+  relation actual = travelling link transport on k prior next before after take departure admitted crossing sweep relative
+  relation firstSteps = actual where k == 1
+  relation traceSteps = ancestry link actual on ancestor=id take crossing sweep relative
+  relation liftedSteps = traceSteps zeroLink firstSteps on ancestor=id take initial=departure
+  relation displacements = liftedSteps fold by id count as length sum initial as initial sum crossing as crossing sum sweep as sweep sum relative as relative
+  relation trail = displacements link actual on id take k final=admitted
+  check trail length == k
+  check trail crossing - sweep == relative
+  check trail relative == initial - final
+  observe trail id initial final crossing sweep relative
+
+  // Manual I. These records carry their own units and supply the emission.
+  // No allocation or emission is inferred from a §4 membership change.
+  observe controlRegion vertex was now
+  observe supply channel ordinal amount
+  relation readings = supply fold by sample sum transverse as crossing sum signed as sweep sum emitted as shed
+  relation control = readings calc outward = crossing - sweep + shed
+  check control outward - crossing + sweep == shed
+  observe control crossing sweep shed outward
+end

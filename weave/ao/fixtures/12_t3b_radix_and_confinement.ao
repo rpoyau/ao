@@ -1,0 +1,37 @@
+"""
+Fixture 12 (Task 06 / Gates 15 & 16): W^X /proc/self/maps Proof (rw-p -> r-xp),
+Opcode Whitelist Scanner Poison Rejection, Forked NoNewPrivs + Seccomp-BPF Confinement,
+and True O(depth <= 32) .t3b Ternary-Radix Trie + 0-Alloc R\s Overlay + AdapterFrame Isolation.
+"""
+
+scope S_t3b_and_confinement: a12 ⊢ (
+    role = BETWEEN;
+
+    owner O_trie { scope = 121; anchor = 1210; };
+
+    target x86_64_linux {
+        wx = rx;
+        op = popcnt;
+    };
+
+    t3b_insert { source = committed_cell; };
+
+    unspool u_adapter { seed = 73; len = 16; };
+    permit P_adapter_1201 {
+        issue = 1201;
+        owner = O_trie;
+        lineage = 121;
+        burden = 16;
+        cut = 2;
+    };
+    respool r_adapter {
+        from = u_adapter;
+        permit = P_adapter_1201;
+    };
+
+    ? t3b_radix_and_confinement {
+        keys = 96;
+        mask_index = 42;
+        respool = r_adapter;
+    };
+)

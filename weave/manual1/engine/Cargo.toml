@@ -1,0 +1,17 @@
+[package]
+name = "ao-literal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+autobins = false
+
+[[bin]]
+name = "ao"
+path = "../../src/bin/ao-bind/main.rs"
+
+[dependencies]
+afc-core = { path = "../../ao/crates/afc-core" }
+ao-runtime = { path = "../../ao/crates/ao-runtime" }
+aod-observe = { path = "../../ao/crates/aod-observe" }
+ao-tiny = { path = "../../ao/crates/ao-tiny" }
+ao-target-x86_64 = { path = "../../ao/crates/ao-target-x86_64" }

@@ -1,0 +1,52 @@
+"""
+Fixture 09 (Task 05 / Gate 11): Curling-Loop Shorthand, Multi-Scale Fold^ Monon Zoom,
+Lossless Expose_ Unpacking & Reversible Static Unspool -> Permit-Gated Respool.
+"""
+
+scope S_curling_zoom: a9 ⊢ (
+    role = BETWEEN;
+
+    owner O_p1 { scope = 91; anchor = 910; };
+    owner O_p2 { scope = 92; anchor = 920; };
+
+    boundary B_p1: {
+        adm(e1; B_p1) = 1;
+        adm(e2; B_p1) = 1;
+        adm(0_H; B_p1) = 1;
+        adm(0_D; B_p1) = 1;
+        adm(O_p1 ↔ O_p2; B_p1) = 1;
+    };
+
+    boundary B_p2: {
+        adm(e1; B_p2) = 1;
+        adm(e2; B_p2) = 1;
+        adm(0_H; B_p2) = 1;
+        adm(0_D; B_p2) = 1;
+        adm(O_p1 ↔ O_p2; B_p2) = 1;
+    };
+
+    mount /between/impact => proton_impact_channel;
+    mount /observe/trace => outer_monon_tap;
+
+    curl loop_p1 on B_p1 { axis = e1; cycles = 2; dwell_m = 0; };
+    curl loop_p2 on B_p2 { axis = e2; cycles = 2; dwell_m = 2; };
+
+    unspool u_static { seed = 42; len = 24; };
+    permit P_respool_901 {
+        issue = 901;
+        owner = O_p1;
+        lineage = 91;
+        burden = 24;
+        cut = 4;
+    };
+    respool r_static {
+        from = u_static;
+        permit = P_respool_901;
+    };
+
+    ? monon_zoom {
+        left = loop_p1;
+        right = loop_p2;
+        respool = r_static;
+    };
+)

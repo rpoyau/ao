@@ -1,0 +1,4 @@
+# Hostile: rule / yield / let control constructs forbidden (D1/G3)
+scope H02a: a0 |- (
+    rule helper
+)

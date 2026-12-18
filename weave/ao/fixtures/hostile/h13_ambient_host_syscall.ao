@@ -1,0 +1,4 @@
+# Hostile: ambient host syscall namespace aod::sys forbidden (0 aod::sys)
+scope H13: a0 |- (
+    ? bad_sys { call = aod::sys; };
+)

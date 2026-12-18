@@ -1,0 +1,7 @@
+calc Shell support = walks + shell
+calc Shell duration = 2 * support + 1
+calc Shell participation = min(duration, width)
+calc Shell capacity = 3 * 2 * pairs
+calc Shell pressure = 3 * participation
+calc Shell delta = pressure - capacity
+calc Shell surplus = max(0, delta)

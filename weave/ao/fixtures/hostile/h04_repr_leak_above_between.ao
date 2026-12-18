@@ -1,0 +1,4 @@
+# Hostile: byte_offset / lane_width leak above BETWEEN forbidden (D2/G5)
+scope H04: a0 |- (
+    ? bad_repr { offset = byte_offset; lanes = lane_width; };
+)

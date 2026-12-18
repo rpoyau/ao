@@ -1,0 +1,3 @@
+0 ⊢ (B, ∂_T B, (0,1])
+calc B Pi = walks + shell
+calc B duration = 2 * Pi + 1

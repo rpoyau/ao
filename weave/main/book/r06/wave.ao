@@ -1,0 +1,877 @@
+scope wave
+
+// Wave identity and unbound fields stay separate from measured coordinates.
+derive <eq:complete-wave-state> as definition
+  name "Bind the origin and read the wave at a later return"
+  premise "Follow the two recorded predecessor links from the last return back to its origin. Order the separations by the linked cuts. Keep phase, the cadence sequence and its bip count distinct."
+  limit "The receiver supplies the scope and owner. The edge and support labels remain formal. The selected recurrence supplies neither pressure nor current, capacity or a complete retained context."
+  symbol grade admitted edge chirality current pressure capacity context
+  pick section = receiver.scope
+  pick owner = receiver.owner
+  relation initialTip = history first k
+  relation latestTip = history first -k
+  relation laterTips = history where bip == 1
+  relation linkedTips = laterTips link history on previous=id take priorCut=k priorPhase=phase
+  relation separations = linkedTips calc separation = k - priorCut
+  verify separations separation > 0
+  verify separations gap == separation
+  verify separations phase == priorPhase + 1
+  relation intermediate = separations matching initialTip on previous=id
+  relation lastLink = separations matching intermediate on previous=id
+  pick originSeal = initialTip.seal
+  pick middleSeal = intermediate.seal
+  pick laterSeal = latestTip.seal
+  pick endSeal = lastLink.seal
+  require endSeal == laterSeal
+  fact originCut = initialTip.k
+  fact middleCut = intermediate.k
+  fact readCut = latestTip.k
+  fact readPhase = latestTip.phase
+  fact readBips = count laterTips
+  fact intervalA = intermediate.separation
+  fact intervalB = lastLink.separation
+  record cadence = Cadence(intervalA, intervalB)
+  record timeWindow = Through(readCut)
+  record scopedEdge = Edge(section, edge)
+  record waveBoundary = Boundary(scopedEdge, timeWindow)
+  record waveId = WaveId(waveBoundary, grade, owner, admitted, originSeal)
+  record reclosure = Reclosed(laterSeal)
+  record waveMemory = Lineage(originSeal, middleSeal, laterSeal)
+  record stateW = Wave(waveId, admitted, reclosure, current, pressure, scopedEdge, readPhase, cadence, chirality, waveMemory, capacity, context)
+  part keptWave = stateW.1
+  part keptOrigin = keptWave.5
+  part keptCadence = stateW.8
+  part firstSeparation = keptCadence.1
+  part lastSeparation = keptCadence.2
+  arity intervals = keptCadence
+  part keptMemory = stateW.10
+  part finalSeal = keptMemory.3
+  require keptOrigin == originSeal
+  require finalSeal != keptOrigin
+  check intervals == readBips
+  check originCut + firstSeparation == middleCut
+  check middleCut + lastSeparation == readCut
+  check readPhase == readBips + 1
+  check readCut > originCut
+  observe history id seal k phase bip
+  observe separations id previous priorCut k separation
+end
+
+derive <eq:complete-coupling-state> as definition
+  name "Distinguish an unavailable comparison from a measured zero"
+  premise "Before a second bound contact, mark bias, lag, lag change, RCD and participation as absent. The native pair supplies ordered words at a later comparison."
+  limit "This is a partial record of the pair scope. No prior comparator value is supplied for a lag change. Its histories do not belong to the independent recurrence scope."
+  symbol missing provenance pairScope
+  record absent = Absent(missing)
+  record unknownPair = Pair(pairScope, absent, absent, absent, absent, absent, provenance)
+  relation comparisons = meeting where applied == 0
+  relation selectedPair = comparisons first row
+  pick wordI = selectedPair.left
+  pick wordJ = selectedPair.right
+  fact comparisonCut = selectedPair.k
+  fact stageCount = selectedPair.contacts
+  fact observedLag = selectedPair.lag
+  given biasZero as integer = 0
+  record orderedContact = Directed(wordI, wordJ, comparisonCut)
+  record comparisonState = Pair(orderedContact, biasZero, observedLag, absent, absent, absent, provenance)
+  part oldBias = unknownPair.2
+  part knownBias = comparisonState.2
+  part missingDelta = comparisonState.4
+  require oldBias == missingDelta
+  require knownBias != oldBias
+  require wordI != wordJ
+  check stageCount >= 2
+end
+
+derive <eq:coupling-trace> as definition
+  name "Separate event identity from the contact cut"
+  premise "Read the two pre-response alternatives. Bind both prefix words in order, using the words themselves as lossless prefix keys, and preserve the event row."
+  limit "Alternatives at one cut are separate. The repeated contacts belong to each witness. A direction and reflection slot cannot recover unavailable reflection records."
+  symbol direction reflection
+  given comparisonWidth = @contactWidth
+  record contactWindow = Through(comparisonWidth)
+  fact eventIndex = selectedPair.row
+  relation leftClosures = leftTips matching selectedPair on row
+  relation rightClosures = rightTips matching selectedPair on row
+  verify leftClosures tip > 0
+  verify rightClosures tip > 0
+  verify leftClosures tip <= comparisonCut
+  verify rightClosures tip <= comparisonCut
+  relation sharedTips = leftClosures matching rightClosures on row tip
+  fact sharedCount = count sharedTips
+  relation earlierHit = sharedTips first tip
+  relation laterHit = sharedTips first -tip
+  fact firstMeeting = earlierHit.tip
+  fact lastMeeting = laterHit.tip
+  record encounters = Contacts(firstMeeting, lastMeeting)
+  arity recordedHits = encounters
+  check sharedCount == recordedHits
+  check recordedHits == stageCount
+  check firstMeeting < lastMeeting
+  check lastMeeting == comparisonCut
+  record pairEvent = Contact(eventIndex, wordI, wordJ, pairScope, contactWindow, direction, encounters, reflection, comparisonCut, wordI, wordJ)
+  record pairTrace = Trace(pairEvent)
+  part eventFromTrace = pairTrace.1
+  part firstWord = eventFromTrace.10
+  part secondWord = eventFromTrace.11
+  require firstWord == wordI
+  require secondWord == wordJ
+  relation coincident = comparisons pairs comparisons on k take other=row otherLeft=left otherRight=right
+  relation separate = coincident where row < other and left != otherLeft and right != otherRight
+  fact separateCount = count separate
+  check separateCount > 0
+  check comparisonCut <= comparisonWidth
+  observe sharedTips row tip
+  observe separate row other k left right otherLeft otherRight
+end
+
+derive <eq:aod-wavelet-continuation> as definition
+  name "Change the route role without changing the seat"
+  premise "Use a localized continuation on a selected prefix, retaining the parent, support, ordered commitments and three witness slots. Seat and role vary independently."
+  limit "The seats and route are structural alternatives. No emitted packet or new recurrent identity follows from this type check."
+  symbol openDuon seatedDuad localSegment coupledSegment shedContinuation component support
+  record seats = Seats(openDuon, seatedDuad)
+  record roles = Roles(localSegment, coupledSegment, shedContinuation)
+  part seatHere = seats.1
+  part localRole = roles.1
+  part pairRole = roles.2
+  record portion = Segment(originSeal, laterSeal)
+  record evidenceW = Witnesses(waveMemory, absent, absent)
+  record localW = Wavelet(component, waveId, waveMemory, support, waveBoundary, seatHere, localRole, portion, evidenceW)
+  record pairedW = Wavelet(component, waveId, waveMemory, support, waveBoundary, seatHere, pairRole, portion, evidenceW)
+  part localSeat = localW.6
+  part pairedSeat = pairedW.6
+  part pairedParent = pairedW.2
+  part pairedTrace = pairedW.8
+  require localSeat == pairedSeat
+  require localW != pairedW
+  require pairedParent == waveId
+  require pairedTrace == portion
+end
+
+derive <eq:wavelet-cancellation-retention> as conditional
+  name "Cancel signed contributions while retaining both histories"
+  premise "Use the signs of two admitted children of one parent as unit current readings. Match on the cut and both endpoints, then inspect each ancestry separately."
+  limit "The finite signed read is conditional. The children are alternatives, and matching signs cannot establish coexisting physical wavelets."
+  relation positive = events where sign == 1
+  relation negative = events where sign == -1
+  relation contrary = positive pairs negative on k parent before after take peer=id opposite=sign
+  relation distinctPair = contrary where id != peer
+  verify distinctPair sign + opposite == 0
+  relation exemplar = distinctPair first k before after path
+  relation positiveHistory = ancestry matching exemplar on id
+  relation negativeHistory = ancestry matching exemplar on id=peer
+  relation sharedHistory = positiveHistory matching negativeHistory on ancestor
+  fact positiveLength = count positiveHistory
+  fact negativeLength = count negativeHistory
+  fact sharedLength = count sharedHistory
+  pick positiveId = exemplar.id
+  pick negativeId = exemplar.peer
+  require positiveId != negativeId
+  check positiveLength == sharedLength + 1
+  check negativeLength == sharedLength + 1
+  observe exemplar k id peer parent sign opposite
+  observe positiveHistory id ancestor
+  observe negativeHistory id ancestor
+end
+
+derive <eq:duon-wavelet-packet> as definition
+  name "Retain the structural hinge inside the packet"
+  premise "Attach a rank, handedness, parent and seat to a packet with one local member. Recover its mandatory hinge from the selected returned lineage."
+  limit "The occurrence witnesses a hinge and branch order. Admission as a shed packet would require an independent route and delivery trace."
+  symbol packetKey
+  given rank as nat = 0
+  relation resolvedTip = occurrences matching initialTip on id
+  pick hingeId = resolvedTip.hinge
+  relation hingeLeg = occurrences matching resolvedTip on id=hinge
+  relation structural = hingeLeg where token == 0_H
+  fact structuralCount = count structural
+  check structuralCount == 1
+  fact openingSign = initialTip.opening
+  check openingSign ^ 2 == 1
+  record memberSet = Members(localW)
+  record packetEvidence = Support(hingeId, evidenceW)
+  record packet = Packet(packetKey, rank, waveId, waveBoundary, memberSet, seatHere, openingSign, packetEvidence)
+  part packetMembers = packet.5
+  part oneMember = packetMembers.1
+  part parentOfMember = oneMember.2
+  part packetParent = packet.3
+  part memberSeat = oneMember.6
+  part packetSeat = packet.6
+  require parentOfMember == packetParent
+  require memberSeat == packetSeat
+  observe structural id k token
+end
+
+derive <eq:packet-rank-transport> as conditional
+  name "Expose the inner packet after a conditional lift"
+  premise "Assume a compatible outer fold of this packet and retain the inner cadence in its evidence. Test a common positive change of units by cross-multiplying the two ordered separations."
+  limit "This ratio compares successive gaps of one owner. A comparison of two recurrent owners needs their own shared contacts. The outer fold is a formal parameter and supplies no new measured return."
+  symbol outerBoundary compatibleFold unitScale
+  calc higherRank = rank + 1
+  record outerProof = Fold(compatibleFold, packet, packetEvidence, keptCadence)
+  record raised = Packet(packetKey, higherRank, waveId, outerBoundary, memberSet, packetSeat, openingSign, outerProof)
+  part raisedSeat = raised.6
+  part raisedProof = raised.8
+  part exposed = raisedProof.2
+  part proofCarried = raisedProof.3
+  part hingeCarried = proofCarried.1
+  part exposedCadence = raisedProof.4
+  part firstCarried = exposedCadence.1
+  part lastCarried = exposedCadence.2
+  calc gapRatio = firstCarried / lastCarried
+  calc scaledFirst = unitScale * firstCarried
+  calc scaledLast = unitScale * lastCarried
+  require raisedSeat == packetSeat
+  require hingeCarried == hingeId
+  require exposed == packet
+  require exposedCadence == cadence
+  check gapRatio * scaledLast == scaledFirst
+  check scaledFirst * intervalB == scaledLast * intervalA
+end
+
+derive <eq:rcd-coupling> as definition
+  name "Join duration and directed reflection without collapsing either"
+  premise "Use the two contact words and the native returned span. Bind each direction separately to a formal reflection record and preserve the contact order."
+  limit "The reverse slot expresses the required type. The forward contact alone cannot establish a reverse measurement or a transit delay."
+  given measuredSpan = @contactSpan
+  symbol reflectionIJ reflectionJI
+  record fromI = DirectedReflection(wordI, wordJ, pairTrace, reflectionIJ)
+  record fromJ = DirectedReflection(wordJ, wordI, absent, reflectionJI)
+  record coupledIJ = RCD(measuredSpan, fromI)
+  record coupledJI = RCD(measuredSpan, fromJ)
+  part forwardRecord = coupledIJ.2
+  part reverseRecord = coupledJI.2
+  part forwardSource = forwardRecord.1
+  part reverseTarget = reverseRecord.2
+  require forwardSource == reverseTarget
+  require forwardRecord != reverseRecord
+  require coupledIJ != coupledJI
+  check measuredSpan > 0
+end
+
+derive <eq:rcd-duration-participation> as model
+  name "Project directed RCD into an additive count domain"
+  premise "Adopt the additive specialization in Main. Two neutral forward reflections and reverse counts one and two illustrate asymmetric durations at the same base span."
+  limit "The reverse counts are model inputs. Changing duration conventions requires a different projection. Neither projection changes committed contacts."
+  given fOne = @directionalDuration.fOne
+  given fTwo = @directionalDuration.fTwo
+  given rOne = @directionalDuration.rOne
+  given rTwo = @directionalDuration.rTwo
+  part rdIJ = coupledIJ.1
+  part rdJI = coupledJI.1
+  calc rhoIJ = rdIJ + fOne + fTwo
+  calc rhoJI = rdJI + rOne + rTwo
+  check rhoIJ == measuredSpan
+  check rhoJI - rhoIJ == (rOne - fOne) + (rTwo - fTwo)
+  check min(rhoIJ, rhoJI) >= measuredSpan
+end
+
+derive <eq:returned-duration> as conditional
+  name "Keep full returned duration when a narrower read clips participation"
+  premise "The paired witness uses the neutral reflection convention. Take its returned span as the duration of the ordered channel, then compare a shorter read in the same count domain."
+  limit "Clipping affects only scalar participation. The width of the observation cannot change the retained reflection or establish emission."
+  record returnedChannel = Returned(wordI, wordJ, pairScope, contactWindow, coupledIJ, rhoIJ)
+  part fullDuration = returnedChannel.6
+  part fullRcd = returnedChannel.5
+  part channelBase = fullRcd.1
+  calc narrower = max(0, fullDuration - 1)
+  calc active = min(fullDuration, narrower)
+  calc overhang = max(0, fullDuration - narrower)
+  check fullDuration == channelBase
+  check active + overhang == measuredSpan
+  check active < fullDuration
+end
+
+derive <eq:cadence-ratio> as native
+  name "Compare reclosures after each origin on the same pair"
+  premise "On the selected prefix of the contact window recover each origin and subsequent return from the ordered words. Check reclosure counts against the two sequences of separations."
+  limit "A zero reference count would leave the ratio undefined. The comparison uses the observed pair and offers no probability for selecting it."
+  verify comparisons contacts >= 2
+  verify comparisons beatsA > 0
+  verify comparisons beatsB > 0
+  relation startI = leftClosures first tip
+  relation startJ = rightClosures first tip
+  relation followI = leftClosures where tip > startI.tip
+  relation followJ = rightClosures where tip > startJ.tip
+  relation endI = followI first -tip
+  relation endJ = followJ first -tip
+  relation intermediateJ = followJ where tip < endJ.tip
+  fact openingI = startI.tip
+  fact openingJ = startJ.tip
+  fact middleJ = intermediateJ.tip
+  fact closingI = endI.tip
+  fact closingJ = endJ.tip
+  check openingI == firstMeeting
+  check openingJ == firstMeeting
+  check closingI == lastMeeting
+  check closingJ == lastMeeting
+  calc gapI = closingI - openingI
+  calc firstGapJ = middleJ - openingJ
+  calc lastGapJ = closingJ - middleJ
+  check min(firstGapJ,lastGapJ) > 0
+  check firstGapJ + lastGapJ == gapI
+  record cadenceI = Cadence(gapI)
+  record cadenceJ = Cadence(firstGapJ, lastGapJ)
+  fact phaseI = count leftClosures
+  fact phaseJ = count rightClosures
+  fact beatsI = count followI
+  fact beatsJ = count followJ
+  arity intervalsI = cadenceI
+  arity intervalsJ = cadenceJ
+  check phaseI == beatsI + 1
+  check phaseJ == beatsJ + 1
+  check intervalsI == beatsI
+  check intervalsJ == beatsJ
+  given countI = @contactLeft
+  given countJ = @contactRight
+  check beatsI == countI
+  check beatsJ == countJ
+  calc ratioIJ = beatsI / beatsJ
+  calc ratioJI = beatsJ / beatsI
+  check ratioIJ * ratioJI == 1
+  check ratioIJ * countJ == countI
+  observe leftClosures row tip span
+  observe rightClosures row tip span
+  observe comparisons row k contacts beatsA beatsB
+end
+
+derive <eq:native-comparator> as conditional
+  name "Recover the unwrapped comparison under exchanged orientations"
+  premise "Project the two phases and ordered cadences onto reclosure counts under the zero-offset protocol. For a separate trial increment declare a zero-lag reference at the common origin."
+  limit "The second shared contact supplies lag. Its predecessor alone cannot supply a comparison. The trial increment depends on the declared reference."
+  given firstLag as integer = 0
+  given offsetI = @orientedOffsets.offsetI
+  given offsetJ = @orientedOffsets.offsetJ
+  record comparatorInput = Compare(phaseI, phaseJ, cadenceI, cadenceJ, pairTrace)
+  part leftPhase = comparatorInput.1
+  part rightPhase = comparatorInput.2
+  part leftCadence = comparatorInput.3
+  part rightCadence = comparatorInput.4
+  arity comparedI = leftCadence
+  arity comparedJ = rightCadence
+  check leftPhase - 1 == comparedI
+  check rightPhase - 1 == comparedJ
+  calc biasIJ = offsetI - offsetJ
+  calc lagIJ = comparedI - comparedJ + biasIJ
+  calc lagJI = comparedJ - comparedI - biasIJ
+  calc changeIJ = lagIJ - firstLag
+  calc changeJI = lagJI + firstLag
+  record comparatorRead = Lag(biasIJ, lagIJ, changeIJ)
+  part comparedLag = comparatorRead.2
+  check biasIJ == biasZero
+  require comparedLag == observedLag
+  check lagIJ + lagJI == 0
+  check changeIJ + changeJI == 0
+  verify comparisons beatsA - beatsB == lag
+end
+
+derive <equation:4:21> as native
+  name "Read the comparison before its next-cut response"
+  premise "Use the selected contact and the matched continuation of both words. Inspect current before and after the click at the next cut."
+  limit "The current and comparison coordinates test the timing. The record leaves unobserved tick and click contents symbolic and supplies no carrier update rule."
+  given laterCut = @responseCut
+  given currentBefore = @responseBefore
+  given currentAfter = @responseAfter
+  fact heldAtContact = selectedPair.after
+  relation comparedThen = meeting where applied == 0
+  relation answeredLater = meeting where applied == 1
+  verify comparedThen after == before
+  verify answeredLater after - before == lag
+  check laterCut == comparisonCut + 1
+  check currentBefore == heldAtContact
+  check currentAfter - currentBefore == observedLag
+  symbol click biasInput tick tickNext
+  record firstK = State(heldAtContact, comparisonState)
+  record launch = Emit(firstK, tick)
+  record reply = Receive(launch, click, biasInput, observedLag)
+  record nextK = State(currentAfter, reply)
+  record nextLaunch = Emit(nextK, tickNext)
+  part postClick = nextLaunch.1
+  part inputUsed = postClick.2
+  require inputUsed == reply
+  observe answeredLater row k applied before lag after
+end
+
+derive <equation:4:22> as native
+  name "Test a reduced map for next vertex only"
+  premise "Group the observed event relation by cut, current vertex and input token. Count distinct destinations after retaining multiplicity separately."
+  limit "This factorization concerns next vertex on the finite observed support. It makes no claim about certificate flags, latent state, or unobserved continuations."
+  relation images = events fold by k before token after count as copies
+  relation projected = images fold by k before token count as outputs sum copies as uses
+  verify projected outputs == 1
+  relation reused = projected where uses > 1
+  fact overlappingInputs = count reused
+  check overlappingInputs > 0
+  relation earliestProjection = reused first k before token
+  observe earliestProjection k before token outputs uses
+end
+
+derive <equation:4:23> as native
+  name "Match the visible path and input, then test next-return flags"
+  premise "A stricter match fixes cut, full visible path, signed token and destination. Restrict to distinct parent commitments and test the next certificate bit."
+  limit "The pair refutes this projected return test. It cannot refute a fuller present state retaining the omitted signed histories."
+  relation parallel = events pairs events on k path token after take peer=id otherParent=parent otherTip=tip
+  relation counter = parallel where parent != otherParent and tip > otherTip
+  relation splitCuts = counter fold by k count as witnesses
+  relation firstSplit = splitCuts first k
+  relation examples = counter where k == firstSplit.k
+  fact contradictions = count counter
+  check contradictions > 0
+  verify counter tip - otherTip == 1
+  given flagA = @matchedTipA
+  given flagB = @matchedTipB
+  check (flagA - flagB) ^ 2 == 1
+  observe examples k path token after parent otherParent id peer tip otherTip
+end
+
+derive <eq:hinge-admissible-family> as native
+  name "Locate the additional-dwell family after entry"
+  premise "Identify each committed structural hinge and join its immediate continuations by parent ID. Separate a dwell from a traversal without merging their event identities."
+  limit "Only hinges with observed children are exposed. The end of a finite observation window does not prove saturation."
+  relation hinges = events where token == 0_H
+  relation continuations = events matching hinges on parent=id
+  relation additional = continuations where token == 0_D
+  relation fibreOnly = continuations where before == after
+  relation baseOnly = continuations where before != after
+  relation wrongRole = fibreOnly where token != 0_D
+  fact extraCount = count additional
+  fact baseCount = count baseOnly
+  fact admittedCount = count continuations
+  fact unmatchedFibre = count wrongRole
+  check extraCount > 0
+  check unmatchedFibre == 0
+  check extraCount + baseCount == admittedCount
+  verify additional sign == 0
+  verify baseOnly sign ^ 2 == 1
+end
+
+derive <eq:hinge-positive-support> as model
+  name "Select positive weight without changing structural support"
+  premise "On the observed hinge children declare unit mass per signed branch and zero per additional dwell. Square the orientation sign to implement that read."
+  limit "Weights belong to the observer. An available row of zero mass stays available to the underlying relation."
+  relation weightedHinge = continuations calc mass = sign ^ 2
+  relation positiveHinge = weightedHinge where mass > 0
+  relation zeroHinge = weightedHinge where mass == 0
+  relation positiveDwell = positiveHinge where token == 0_D
+  fact supportedCount = count positiveHinge
+  fact zeroCount = count zeroHinge
+  fact positiveDwellCount = count positiveDwell
+  check supportedCount == baseCount
+  check zeroCount == extraCount
+  check positiveDwellCount == 0
+  check supportedCount + zeroCount == admittedCount
+end
+
+derive <eq:hinge-saturation> as conditional
+  name "Distinguish structural exclusion from zero mass"
+  premise "Compare two finite admissibility declarations on the same post-hinge observations. One retains the whole family, the other admits only the non-dwell rows."
+  limit "The restriction is a boundary control. It shows what structural saturation means without asserting that the carrier blocked a dwell or forced a branch."
+  relation restricted = continuations where token != 0_D
+  relation blockedDwell = restricted where token == 0_D
+  relation preserved = hinges matching restricted on id=parent
+  fact emptyCount = count blockedDwell
+  fact preservedCount = count preserved
+  fact restrictedCount = count restricted
+  check emptyCount == 0
+  check extraCount > emptyCount
+  check preservedCount > 0
+  check restrictedCount + extraCount == admittedCount
+  verify restricted sign ^ 2 == 1
+end
+
+// A moving boundary, a support model and a contact trace retain independent scopes.
+derive <equation:5:105> as native
+  name "Bind the cell boundary at the observed cut"
+  premise "Read the region named moving at its terminal cut. Each head carries both memberships, which may agree across the whole sample. Restrict the time window to that cut."
+  limit "These rows resolve the sampled incidence support. A vertex without an endpoint in the sample cannot be classified from these rows."
+  relation movingPoints = passages where region == moving.region
+  relation timeSlices = movingPoints fold by region k count as size
+  fact cellCut = timeSlices.k
+  fact cellRows = timeSlices.size
+  pick regionKey = timeSlices.region
+  relation transferred = movingPoints where arrival != admitted
+  fact movedCount = count transferred
+  relation displacements = movingPoints calc change = (admitted - arrival) ^ 2
+  verify displacements change == abs(sweep)
+  relation disjoint = displacements fold by region k sum change as changes
+  fact changedHeads = disjoint.changes
+  relation stationary = movingPoints where arrival == admitted
+  fact fixedCount = count stationary
+  record cellEdge = Section(regionKey, cellCut)
+  record sliceWindow = At(cellCut)
+  record slicedCell = Boundary(cellEdge, sliceWindow)
+  part restrictedWindow = slicedCell.2
+  part restrictedCut = restrictedWindow.1
+  check restrictedCut == cellCut
+  check movedCount == changedHeads
+  check movedCount + fixedCount == cellRows
+  observe transferred k region id after arrival admitted
+end
+
+derive <equation:5:106> as identity
+  name "Take the union of four participant families"
+  premise "For each retained identity use the four family indicators. Inclusion and exclusion derive the union indicator by complementing simultaneous absence."
+  limit "Field, current, background and shell assignments require independent witnesses. The indicator interpretation requires binary membership."
+  symbol fieldMember currentMember backgroundMember shellMember
+  calc allMissing = (1 - fieldMember) * (1 - currentMember) * (1 - backgroundMember) * (1 - shellMember)
+  calc unionIndicator = 1 - allMissing
+  calc singles = fieldMember + currentMember + backgroundMember + shellMember
+  calc intersections = fieldMember * currentMember + (fieldMember + currentMember) * (backgroundMember + shellMember) + backgroundMember * shellMember
+  calc triples = fieldMember * currentMember * (backgroundMember + shellMember) + (fieldMember + currentMember) * backgroundMember * shellMember
+  calc sharedFour = fieldMember * currentMember * backgroundMember * shellMember
+  check unionIndicator == singles - intersections + triples - sharedFour
+end
+
+derive <equation:5:107> as definition
+  name "Keep the current-cycle identity when its value changes"
+  premise "Distinguish the cycle participant from its numeric current. Read both sides of the matched response on the same ordered prefix."
+  limit "The participant record is an identification convention for the sample. Changing current alone supplies no independent closure certificate."
+  record participant = CurrentCycle(wordI, wordJ, comparisonCut)
+  record initialCurrent = Reading(participant, currentBefore)
+  record laterCurrent = Reading(participant, currentAfter)
+  part earlierOwner = initialCurrent.1
+  part laterOwner = laterCurrent.1
+  part earlierValue = initialCurrent.2
+  part laterValue = laterCurrent.2
+  require earlierOwner == laterOwner
+  require initialCurrent != laterCurrent
+  check laterValue - earlierValue == observedLag
+end
+
+derive <equation:5:108> as definition
+  name "Select a family by address, grade and structural support"
+  premise "Preserve the two support clauses in Main's supportOrder study. Use one formal retained address and a declared section grade to construct the cycle family."
+  limit "A family descriptor fixes the proposed members. The address, grade and support do not supply any return witness."
+  symbol addressA addressB
+  given pA = @supportOrder.firstOrder
+  given qA = @supportOrder.firstDirections
+  given pB = @supportOrder.secondOrder
+  given qB = @supportOrder.secondDirections
+  record supportA = Clause(pA, qA)
+  record supportB = Clause(pB, qB)
+  record clauses = Support(supportA, supportB)
+  record cyclesAtA = Cycle(addressA, grade, clauses)
+  record cyclesAtB = Cycle(addressB, grade, clauses)
+  part sharedClauses = cyclesAtB.3
+  require cyclesAtA != cyclesAtB
+  require clauses == sharedClauses
+  check pA * qB == pB * qA
+  require supportA != supportB
+end
+
+derive <equation:5:109> as model
+  name "Monitor the longer of two admitted durations"
+  premise "Under the symmetric single-hinge support model, evaluate each structural clause before selecting the larger duration. Use the two clauses at the same grade."
+  limit "The maximum is a declared monitor. It cannot select which supports were admitted or promote a candidate using a measured score."
+  given pivotWidth = @supportOrder.singleHinge
+  calc branchA = qA ^ pA + qA
+  calc branchB = qB ^ pB + qB
+  calc durationA = 2 * branchA + pivotWidth
+  calc durationB = 2 * branchB + pivotWidth
+  calc monitored = max(durationA, durationB)
+  check monitored >= durationA
+  check monitored >= durationB
+  check (monitored - durationA) * (monitored - durationB) == 0
+  check durationB > durationA
+end
+
+derive <equation:5:110> as model
+  name "Bound field count by four independent budgets"
+  premise "Use a declared cell with two retained sections, the two support clauses and positive per-field costs. Express half-unit capacity and duration costs in integer half-units before taking the floors."
+  limit "The budgets are model inputs. The smallest integer ceiling says how many fields could fit before actual recurrence is checked."
+  given candidateBudget as nat = 5
+  record selection = Addresses(addressA, addressB)
+  arity sectionCount = selection
+  arity clausesEach = clauses
+  given twiceCapacity as nat = 19
+  given twiceCost as pos = 5
+  given cellWidth as nat = 8
+  given twiceDuration as pos = 7
+  calc supportBudget = sectionCount * clausesEach
+  calc capacityBudget = div(twiceCapacity, twiceCost)
+  calc timeBudget = div(2 * cellWidth, twiceDuration)
+  calc ceiling = min(min(candidateBudget, supportBudget), min(capacityBudget, timeBudget))
+  check capacityBudget * twiceCost <= twiceCapacity
+  check (capacityBudget + 1) * twiceCost > twiceCapacity
+  check timeBudget * twiceDuration <= 2 * cellWidth
+  check (timeBudget + 1) * twiceDuration > 2 * cellWidth
+  check (candidateBudget - ceiling) * (supportBudget - ceiling) * (capacityBudget - ceiling) * (timeBudget - ceiling) == 0
+  check ceiling <= candidateBudget
+  check ceiling <= supportBudget
+  check ceiling <= capacityBudget
+  check ceiling <= timeBudget
+end
+
+derive <equation:5:111> as model
+  name "Require recurrence evidence before admitting fields"
+  premise "Apply the trial budget to the first eight cuts of the selected recurrence. Require the origin and its linked reclosure within that prefix before counting a field."
+  limit "Selecting the lineage is retrospective. The eight-cut field uses only its own prefix. Later reclosures and unused budget supply no additional member."
+  relation locatedTips = history calc within = eq(k,min(k,cellWidth))
+  relation fieldTips = locatedTips where within == 1 and k > 0
+  relation outsideTips = locatedTips where within == 0
+  relation origins = fieldTips where bip == 0
+  relation recurrences = fieldTips where bip == 1
+  relation recurrentOrigins = origins matching recurrences on id=previous
+  relation admittedTips = recurrences link recurrentOrigins on previous=id take opened=k
+  verify admittedTips opened < k
+  verify admittedTips k <= cellWidth
+  verify outsideTips k > cellWidth
+  fact memberCount = count recurrentOrigins
+  pick fieldOrigin = recurrentOrigins.seal
+  pick confirmingSeal = admittedTips.seal
+  fact confirmingCut = admittedTips.k
+  record budgetWindow = Through(cellWidth)
+  record budgetScope = Boundary(scopedEdge, budgetWindow)
+  record fieldPrefix = Lineage(fieldOrigin, confirmingSeal)
+  record fieldOne = Field(budgetScope, owner, fieldPrefix)
+  record suppliedFields = Family(fieldOne)
+  arity suppliedCount = suppliedFields
+  calc freePlaces = ceiling - memberCount
+  require fieldOrigin == originSeal
+  require fieldOrigin != confirmingSeal
+  check confirmingCut <= cellWidth
+  check suppliedCount == memberCount
+  check memberCount == 1
+  check memberCount <= ceiling
+  check freePlaces > 0
+  observe fieldTips k id seal previous bip
+end
+
+derive <equation:5:112> as native
+  name "Read strict nesting on the observed support"
+  premise "Pair the core and whole-system endpoint reads on event ID, side, vertex and cut. Require every inside core endpoint to be inside the system and retain evidence of strict inclusion."
+  limit "The check establishes nesting on sampled vertices at this cut. It makes no claim about a coupling across the two layers."
+  relation coreEnds = ends where region == core.region
+  relation wholeEnds = ends where region == system.region
+  relation nested = coreEnds link wholeEnds on k id side vertex take outer=inside
+  verify nested k == cellCut
+  verify nested inside <= outer
+  relation strictWitnesses = nested where inside < outer
+  fact strictTotal = count strictWitnesses
+  check strictTotal > 0
+  pick innerName = core.region
+  pick outerName = system.region
+  record innerLayer = Boundary(innerName, sliceWindow)
+  record outerLayer = Boundary(outerName, sliceWindow)
+  require innerLayer != outerLayer
+  relation layerProof = strictWitnesses fold by k vertex count as endpoints
+  observe layerProof k vertex endpoints
+end
+
+derive <equation:5:113> as conditional
+  name "Evaluate a directed contribution between declared layers"
+  premise "Through each comparison cut model the inner region by its first participant and the enclosing region by both participants. Use the recorded channel pressure with unchanged clipped duration and sum separately by alternative and cut."
+  limit "These nested labels are local to the contact example. No motion boundary, endpoint or time slice from the separate nesting test enters this sum."
+  relation distinctOwners = comparisons where left != right
+  fact distinctCount = count distinctOwners
+  fact comparedCount = count comparisons
+  check distinctCount == comparedCount
+  relation interLayer = distinctOwners calc contribution = pressure * lag
+  relation layerTotals = interLayer fold by row k sum contribution as transfer
+  relation layerChecks = layerTotals link comparisons on row k take recorded=attention
+  verify layerChecks transfer == recorded
+  relation layerSample = layerTotals matching selectedPair on row k
+  fact transferValue = layerSample.transfer
+  fact transferCut = layerSample.k
+  given measuredCoefficient = @contactAttention
+  check transferValue == measuredCoefficient
+  record innerRegion = Members(wordI)
+  record enclosingRegion = Members(wordI, wordJ)
+  part firstInside = innerRegion.1
+  part firstEnclosed = enclosingRegion.1
+  part addedOwner = enclosingRegion.2
+  require firstInside == firstEnclosed
+  require addedOwner != firstInside
+  record contactPrefix = Through(transferCut)
+  record fromLayer = Boundary(innerRegion, contactPrefix)
+  record toLayer = Boundary(enclosingRegion, contactPrefix)
+  part edgeCut = orderedContact.3
+  check edgeCut == transferCut
+  check min(transferCut,fullDuration) == min(comparisonWidth,fullDuration)
+  record interlayerExample = LayerRead(fromLayer, toLayer, orderedContact, transferValue)
+  observe layerChecks row k transfer recorded
+end
+
+derive <equation:5:114> as conditional
+  name "Take magnitude on each edge before accumulation"
+  premise "Use absolute value in the fixed scalar basis of each directed example. As a matched model control, add the formal opposite orientation of the same edge."
+  limit "The opposite orientation tests the norm and cancellation algebra. It is not an independently measured reverse contact."
+  relation unsigned = interLayer calc magnitude = abs(contribution)
+  relation attemptsByRow = unsigned fold by row k sum magnitude as tried
+  relation triedSample = attemptsByRow matching selectedPair on row k
+  fact oneMagnitude = triedSample.tried
+  fact triedCut = triedSample.k
+  check triedCut == transferCut
+  record magnitudeRead = Magnitude(interlayerExample, oneMagnitude)
+  calc oppositeValue = -transferValue
+  calc attempted = oneMagnitude + abs(oppositeValue)
+  calc netMagnitude = abs(transferValue + oppositeValue)
+  check oneMagnitude == abs(transferValue)
+  check attempted > netMagnitude
+  check attempted == 2 * oneMagnitude
+  observe attemptsByRow row k tried
+end
+
+derive <eq:wave-sadar-presentation> as conditional
+  name "Attach a separate value to each committed tip"
+  premise "Restrict the wave presentation to the three certified tip cuts in the chosen history. Keep each pressure and oriented attention formal because this scope measures returns only."
+  limit "These samples do not interpolate gaps, fill unobserved cuts with zeros or infer recurrence from a value trace."
+  symbol originP originA middleP middleA lastP lastA
+  calc valueAtOrigin = originP * originA
+  calc valueAtMiddle = middleP * middleA
+  calc valueAtEnd = lastP * lastA
+  record sampleA = Sample(originCut, originSeal, valueAtOrigin)
+  record sampleB = Sample(middleCut, middleSeal, valueAtMiddle)
+  record sampleC = Sample(readCut, laterSeal, valueAtEnd)
+  record valueTrace = Presentation(waveId, sampleA, sampleB, sampleC)
+  part traceOwner = valueTrace.1
+  part secondSample = valueTrace.3
+  part intermediateSeal = secondSample.2
+  require traceOwner == waveId
+  require intermediateSeal != originSeal
+  check middleCut - originCut == intervalA
+  check readCut - middleCut == intervalB
+end
+
+derive <eq:ao-chiral-cycle-presentation> as native
+  name "Follow two changes of opening order through one lineage"
+  premise "Read each certified tip's opening sign from the named start event. Follow the previous-return links twice and require that both new commitments carry flip witnesses."
+  limit "The selected chains show this handed return. Other lineages can reclose without exchanging the order."
+  relation certified = occurrences where tip == 1
+  relation orderedTips = certified link occurrences on start=id take opened=sign
+  relation original = orderedTips where phase == 1 and opened == 1
+  relation reflected = orderedTips where phase == 2 and bip == 1 and flip == 1
+  relation third = orderedTips where phase == 3 and bip == 1 and flip == 1
+  relation oneFlip = reflected matching original on previous=id
+  relation twoFlips = third matching oneFlip on previous=id
+  relation traceBack = twoFlips link oneFlip on previous=id take earlier=previous middle=opened middleTime=k
+  relation chiralTrace = traceBack link original on earlier=id take startOrder=opened startTime=k
+  verify chiralTrace middle == -startOrder
+  verify chiralTrace opened == -middle
+  verify chiralTrace startTime < middleTime
+  verify chiralTrace middleTime < k
+  fact witnessedExchanges = count chiralTrace
+  check witnessedExchanges > 0
+  observe chiralTrace earlier previous id startOrder middle opened startTime middleTime k
+end
+
+derive <eq:fractal-tesseract-cycle-range> as definition
+  name "Resolve a finite cycle range without erasing its selectors"
+  premise "Combine the two address fibres from the support model at the declared grade. A shared even enclosure qualifies the clauses jointly."
+  limit "This is a finite range descriptor. The shell qualifier supplies no additional support occurrence and makes no certificate."
+  given sharedShell as pos = 6
+  check mod(sharedShell, 2) == 0
+  record scopedSupport = Enclosed(clauses, sharedShell)
+  record cycleRange = Cycle(selection, grade, scopedSupport)
+  part rangeAddresses = cycleRange.1
+  part rangeGrade = cycleRange.2
+  part qualified = cycleRange.3
+  part rangeClauses = qualified.1
+  part selectedA = rangeAddresses.1
+  part selectedB = rangeAddresses.2
+  record resolvedA = Cycle(selectedA, rangeGrade, rangeClauses)
+  record resolvedB = Cycle(selectedB, rangeGrade, rangeClauses)
+  require resolvedA == cyclesAtA
+  require resolvedB == cyclesAtB
+  require selectedA != selectedB
+end
+
+derive <eq:beat-count> as model
+  name "Count support occurrences by retained section"
+  premise "Use the sampled core and system as two declared section labels. Count one occurrence of each support clause per label. Collapse repeated endpoints before distributing clauses."
+  limit "The product counts structural support. These observed regions are a choice of section model, and a support count establishes no number of reclosures."
+  relation chosenEnds = ends where region != moving.region and region != exterior.region
+  relation sections = chosenEnds fold by k region count as observedEnds
+  relation distributed = sections calc supportCopies = clausesEach
+  relation perSlice = distributed fold by k count as actualSections sum supportCopies as occurrencesHere
+  fact retainedSections = perSlice.actualSections
+  fact supportTotal = perSlice.occurrencesHere
+  check retainedSections == sectionCount
+  check supportTotal == retainedSections * clausesEach
+  check supportTotal == supportBudget
+  observe distributed k region observedEnds supportCopies
+end
+
+derive <eq:support-trace-spine> as conditional
+  name "Carry support through admission, pressure and the closure test"
+  premise "Use the bound pair words as construction evidence, the neutral reflection span and the shortWindow model's capacity of three per participating count. Apply the temporalExcess closure cost to the absolute signed contribution."
+  limit "The measured comparison supports the value. The closure cost is supplied. A positive surplus is a budget and the route remains unbound without a separate witness."
+  symbol candidatePair
+  record construction = History(wordI, wordJ, pairTrace)
+  record admittedPair = Admitted(candidatePair, construction, orderedContact)
+  record returnedPath = Current(admittedPair, coupledIJ, fullDuration)
+  part projectedDuration = returnedPath.3
+  given capacityPerCount = @shortWindow.capacity
+  given closureCost = @temporalExcess.closureCost
+  given reportedPressure = @contactPressure
+  calc clippedDuration = min(projectedDuration, comparisonWidth)
+  calc pathPressure = capacityPerCount * clippedDuration
+  calc pathValue = pathPressure * observedLag
+  calc temporalBurden = abs(pathValue)
+  calc residual = temporalBurden - closureCost
+  calc surplus = max(0, residual)
+  calc deficit = max(0, -residual)
+  record pathResult = Budget(returnedPath, residual, surplus, absent)
+  part routeSlot = pathResult.4
+  check stageCount >= 2
+  check pathPressure == reportedPressure
+  check pathValue == measuredCoefficient
+  check temporalBurden + deficit == closureCost + surplus
+  check surplus * deficit == 0
+  require routeSlot == absent
+end
+
+derive <eq:fractal-cycle-finite-accumulation> as conditional
+  name "Separate individual values and the committed pair contribution"
+  premise "Use two recurrent owners and the one selected ordered pair. Leave the separate cycle readings symbolic. Compare with a read that omits the pair from its accumulation."
+  limit "The individual pressures and attention coordinates are unspecified. Summing alternatives as though they occurred together would change this scope."
+  symbol pressureI pressureJ attentionI attentionJ
+  calc individualI = pressureI * attentionI
+  calc individualJ = pressureJ * attentionJ
+  calc independent = individualI + individualJ
+  relation contributionSet = interLayer matching selectedPair on row k
+  relation byContactCut = contributionSet fold by k count as pairCount sum contribution as pairSum
+  fact pairsBound = byContactCut.pairCount
+  fact combined = byContactCut.pairSum
+  calc accumulation = independent + combined
+  check pairsBound == 1
+  check accumulation - independent == pathValue
+  check accumulation == individualI + (individualJ + measuredCoefficient)
+end
+
+derive <eq:polyrhythm-phase-coordinate> as model
+  name "Read modular coordinates on two declared periods"
+  premise "Treat the core and shell reflection durations of the chiralBeat model as display periods. Evaluate each residue at the same comparison cut."
+  limit "The period convention is explicit. Equal residues cannot supply a contact and a wrapped coordinate cannot replace the unwrapped lag."
+  given corePeriod = @chiralBeat.coreRD
+  given shellPeriod = @chiralBeat.shellRD
+  calc corePhase = mod(comparisonCut, corePeriod)
+  calc shellPhase = mod(comparisonCut, shellPeriod)
+  calc commonShift = corePeriod * shellPeriod
+  calc laterDisplay = comparisonCut + commonShift
+  check corePhase >= 0
+  check shellPhase >= 0
+  check corePhase < corePeriod
+  check shellPhase < shellPeriod
+  check mod(laterDisplay, corePeriod) == corePhase
+  check mod(laterDisplay, shellPeriod) == shellPhase
+  check corePeriod * div(comparisonCut, corePeriod) + corePhase == comparisonCut
+  check shellPeriod * div(comparisonCut, shellPeriod) + shellPhase == comparisonCut
+end
+
+derive <eq:polyrhythm-sadar-coupling> as native
+  name "Evaluate coupling only on certified pairs"
+  premise "Use the ordered pair's two reclosure counts, pressure and declared orientation. Recover the coupled summand from the common contacts, independently of the display periods."
+  limit "The numerical read is in the native scalar basis. The periodic display introduces no extra summand and no new contact."
+  relation bound = comparisons where contacts > 1 and beatsA > 0 and beatsB > 0
+  relation oriented = bound calc coefficient = pressure * (beatsA - beatsB)
+  verify oriented coefficient == attention
+  relation chosenCoupling = oriented matching selectedPair on row k
+  fact measuredPair = chosenCoupling.coefficient
+  check measuredPair == combined
+  check measuredPair == reportedPressure * lagIJ
+  check measuredPair == measuredCoefficient
+  observe oriented row k contacts beatsA beatsB pressure lag coefficient
+end
+end

@@ -1,0 +1,18 @@
+0|- a = 1;0;1:6
+0|- b = 1;1;1:6
+1|- c = a ++ b
+1|- d = 1:2:6
+2|- e = c ++ d
+0|- initial a +1
+0|- initial b -1
+bind /a/current /near/a
+bind /b/current /near/b
+bind /c/incoming /near/in
+bind /c/sheddic/exo /far/out
+0 ⊢ (B, ∂_T B, (0,6])
+/near/a ⋈_B /near/b
+/near/a --(RCD)--> /near/b
+SheddicPath /a/sheddic/exo -> /near/in via E2 axis E1
+SheddicPath /b/sheddic/exo -> /near/in via E2 axis E1
+1 ⊢ (F, ∂_T F, (0,12])
+SheddicPath /far/out -> /e/incoming via E2 axis E2

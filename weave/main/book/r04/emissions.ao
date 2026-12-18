@@ -1,0 +1,8 @@
+// The delivery bench has its own branches and causal cuts.
+// Keep terminal alternatives distinct even when their fold digests agree.
+scope deliveries
+  check frontier delivered == recorded
+  check frontier delivered <= total
+  relation emission = receipt fold by issued received recipient count as branches sum exo as amount
+  observe emission issued received recipient branches amount
+end

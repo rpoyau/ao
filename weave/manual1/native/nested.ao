@@ -1,0 +1,20 @@
+realize shell E1 E2 E3 E4
+0|- a = 1:2:6
+0|- b = 1:2:6
+0|- c = 1:2:6
+0|- d = 1:2:6
+1|- left = a ++ b
+1|- right = c ++ d
+2|- outer = left ++ right
+0|- initial a +1
+0|- initial b -1
+0|- initial c +1
+0|- initial d -1
+0 ⊢ (B, ∂_T B, (0,6])
+a ⋈_B b
+a --(RCD)--> b
+c ⋈_B d
+c --(RCD)--> d
+1 ⊢ (F, ∂_T F, (0,12])
+left ⋈_F right
+left --(RCD)--> right

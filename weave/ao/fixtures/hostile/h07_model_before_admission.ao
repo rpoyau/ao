@@ -1,0 +1,4 @@
+# Hostile: FRG model evaluated before prefix admission forbidden
+scope H07: a0 |- (
+    ? frg_audit { cross_weight = 3; };
+)

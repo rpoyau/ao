@@ -1,0 +1,33 @@
+"""
+Fixture 08 (Task 05 / Gate 10): Realtime /between/inject SPSC Ring & Continuous
+Cut k -> k+1 Boundary-Hit Rebalancing (Q^D carry-over, r_e -> J_{k+1},
+SheddicPath partitioning, Fold^ Lift -> Close, SPSC backpressure, 0 NOT-SELF leaks).
+"""
+
+scope S_rebalance: a8 ⊢ (
+    role = BETWEEN;
+
+    owner O_reb { scope = 81; anchor = 810; };
+
+    mount /between/inject => spsc_ring_in;
+    mount /observe/rebalance => passive_rebalance_tap;
+
+    inject /between/inject { capacity = 2; burst = 5; };
+
+    rebalance R_live {
+        window = 6;
+        c_close = 12;
+        endo_cap = 2;
+        redir_cap = 2;
+        between_adm = 1;
+        gain = 2;
+        period = 3;
+        ring_capacity = 2;
+        burst = 5;
+        incoming = [8, 5, 4];
+    };
+
+    observe rebalance_tap <= Phi_D;
+
+    ? sheddic_audit { rebalance = R_live; };
+)

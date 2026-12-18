@@ -1,0 +1,38 @@
+"""
+Fixture 20 (Task 08B / Gate 25 / Falsifier F13):
+Elastic Hypervisor /between/mem & Zero-Malloc Hot-Cut Proof:
+- Regime 1: Steady baseline (1 linear MemExtentToken, 0 mid-cut port calls)
+- Regime 2: Burst growth (1 -> 4 extents verified live in /proc/self/maps)
+- Regime 3: Host /ctl/mem adm = 0 clamp -> fail-closed refusal + Fold^ & .t3b O(1)
+  intrusive-freelist compaction across 10,240 unique keys in a 256-node cap (0 TrieFull)
+- Regime 4: Cool-down self-prune returning excess linear tokens back to baseline (4 -> 1)
+  verified live in /proc/self/maps + 0 global heap allocations across 100,000 hot-cut steps.
+"""
+
+scope S_elastic_mem: a20 ⊢ (
+    role = SELF;
+
+    owner O_mem { scope = 201; anchor = 2010; };
+
+    mount /between/mem => hypervisor_extent_port;
+    mount /ctl/mem => hypervisor_mem_valve;
+
+    ctl /ctl/mem { adm = 1; };
+
+    elastic_mem EM_hyper {
+        mount = /between/mem;
+        ctl = /ctl/mem;
+        baseline_extents = 1;
+        burst_extents = 4;
+        grow_high_folds = 8;
+        shrink_low_folds = 2;
+        cooldown_beats = 4;
+        compaction_keys = 10240;
+        compaction_node_cap = 256;
+    };
+
+    ! elastic_mem_audit {
+        target = EM_hyper;
+        hot_cut_steps = 100000;
+    };
+)

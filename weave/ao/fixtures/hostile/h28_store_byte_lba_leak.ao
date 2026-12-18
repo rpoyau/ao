@@ -1,0 +1,20 @@
+"""
+Hostile h28 (Task 08B / Gate 28-MS / F14):
+Leaking physical storage fields (lba_sector / erase_block / page_4k) above /between/store
+MUST fail closed with STORE_331_BYTE_LBA_LEAK (gate 331).
+"""
+
+scope S_h28: h28 ⊢ (
+    role = SELF;
+
+    mount /between/store => slower_beat_store_port;
+    mount /ctl/store => slower_beat_store_valve;
+
+    store_beat SB_leak {
+        mount = /between/store;
+        ctl = /ctl/store;
+        lba_sector = 4096;
+        erase_block = 16;
+        page_4k = 1;
+    };
+)

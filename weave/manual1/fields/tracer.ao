@@ -1,0 +1,9 @@
+realize open
+0|- tracer = 3:4:6
+0|- initial tracer +1
+0 ⊢ (track, ∂_T track, (0,6])
+view track E1 E2 E3 mod 5
+0 ⊢ (slice, ∂_T slice, (0,6])
+view slice E1 E2 mod 5
+0 ⊢ (later, ∂_T later, (3,6])
+view later E1 E2 E3 mod 5

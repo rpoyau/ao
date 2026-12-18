@@ -1,0 +1,27 @@
+"""
+Fixture 11 (Task 06 / Gate 14): Stratum-2 2-Bit Trit Register Lowering,
+6-Op Branchless ANDN/POPCNT Read-Only Ledger, Ordered Carrier Preservation,
+& Tri-Projection Equivalence (Pure Algebraic === Safe afc-core === W^X RX Kernel).
+"""
+
+scope S_wx_jit_trit: a11 ⊢ (
+    role = BETWEEN;
+
+    owner O_silicon { scope = 111; anchor = 1110; };
+
+    target x86_64_linux {
+        wx = rx;
+        op = andn;
+    };
+
+    carrier c_pos_first = [+eps | 0_H | -eps];
+    carrier c_neg_first = [-eps | 0_H | +eps];
+
+    ? wx_jit_tri_projection {
+        fwd = c_pos_first;
+        rev = c_neg_first;
+        adm_mask = 7;
+        dn02_plus = 4;
+        dn02_minus = 5;
+    };
+)

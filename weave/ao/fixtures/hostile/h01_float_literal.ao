@@ -1,0 +1,4 @@
+# Hostile: IEEE-754 float literal must fail closed at lex time
+scope H01: a0 |- (
+    causal { k_contact = 1.5; k_retain = 2; k_response = 3; };
+)

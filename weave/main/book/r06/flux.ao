@@ -1,0 +1,556 @@
+// §5. Incidence, pressure and memory have separate source relations.
+// All four old regions use the identical terminal alternatives.
+// Holding one orientation fixed is essential when comparing two views.
+scope flux
+derive <equation:5:02> as identity
+  name "The memory term left by a joint relabelling"
+  premise "Hold both directed transition probabilities fixed under g. Let the two memory weights change independently."
+  limit "The identity is polynomial. The test case exchanges two memory weights under a symmetric two-site kernel. Kernel invariance alone does not imply equality of flux."
+  symbol mi mj gi gj pij pji
+  calc original = mi * pij - mj * pji
+  calc renamed = gi * pij - gj * pji
+  calc defect = renamed - original
+  check defect == (gi - mi) * pij - (gj - mj) * pji
+  given sourceRows = @kernelRow
+  given totalRows = @kernelTotal
+  given jumps = @kernelForward
+  calc mass = sourceRows / totalRows
+  calc offDiagonal = jumps / sourceRows
+  calc swapped = (1 - mass) * offDiagonal - mass * offDiagonal
+  check swapped != -swapped
+  check abs(swapped) <= 1
+end
+derive <eq:b-scoped-divergence> as native
+  name "Divergence at each retained vertex"
+  premise "Each occurrence has one positive departure and one negative arrival. Use the pre-move membership and group the inside ends by vertex on each cut."
+  limit "One unit of occupancy per alternative. Pressure and normalized AFC probabilities have different units."
+  relation insideEnds = ends where inside == 1
+  relation byVertex = insideEnds fold by k region vertex sum side as divValue count as degree
+  relation plusEnds = insideEnds where side == 1
+  relation minusEnds = insideEnds where side == -1
+  relation starts = plusEnds fold by k region vertex count as outgoing
+  relation stops = minusEnds fold by k region vertex count as incoming
+  relation addStarts = byVertex zeroLink starts on k region vertex take outgoing
+  relation degrees = addStarts zeroLink stops on k region vertex take incoming
+  verify degrees divValue == outgoing - incoming
+  verify degrees degree == outgoing + incoming
+  observe degrees k region vertex outgoing incoming divValue
+end
+derive <eq:afc-stokes-used> as native
+  name "Separate the interior before summing the cut"
+  premise "Use one complete fixed-region incidence relation for each named region. Partition retained ends by membership of the opposite endpoint."
+  limit "Only the signed contributions of internal occurrences cancel. Their identities and multiplicities survive. This is the occupation instance of finite Stokes."
+  relation internal = insideEnds where across == 0
+  relation cutEnds = insideEnds where across == 1
+  relation volume = byVertex fold by k region sum divValue as divergence sum degree as nEnds
+  relation interior = internal fold by k region sum side as within count as legs
+  relation surface = cutEnds fold by k region sum side as boundary count as crossings
+  relation split = volume zeroLink interior on k region take within legs
+  relation stokes = split zeroLink surface on k region take boundary crossings
+  verify stokes nEnds == legs + crossings
+  verify stokes divergence == within + boundary
+  verify stokes within == 0
+  verify stokes divergence == boundary
+  observe stokes k region nEnds legs crossings divergence within boundary
+end
+derive <eq:afc-flux-ao-resolution> as native
+  name "Resolve the pressure coefficient of a returned channel"
+  premise "Use the native contact before its response. On the first oriented channel, subtract the two recurrent counts and multiply by the measured pressure."
+  limit "The count-domain coefficient is signed. The AFC normalization bound does not apply to it."
+  given leftBeats = @contactLeft
+  given rightBeats = @contactRight
+  given pressure = @contactPressure
+  given measured = @contactAttention
+  calc imbalance = leftBeats - rightBeats
+  calc channelFlux = pressure * imbalance
+  check min(leftBeats,rightBeats) > 0
+  check pressure > 0
+  check channelFlux == measured
+end
+derive <eq:path-history-compression> as conditional
+  name "Compress two histories only after clipping"
+  premise "Use the two durations, common capacity and width in clipEachHistory. Assume neutral reflection and one common orientation. Collapse the histories with capacity equal to their total and duration equal to their weighted mean participation."
+  limit "This compression preserves the sum on this window. It retains no license to reuse the mean at a different width or discard individual orientations."
+  given shortSpan = @clipEachHistory.shortSpan
+  given longSpan = @clipEachHistory.longSpan
+  given spanLimit = @clipEachHistory.width
+  given load = @clipEachHistory.weight
+  symbol along
+  calc includedShort = min(shortSpan,spanLimit)
+  calc includedLong = min(longSpan,spanLimit)
+  calc directPressure = load * includedShort + load * includedLong
+  calc mergedCapacity = load + load
+  calc mergedSpan = directPressure / mergedCapacity
+  record compressed = Channel(mergedCapacity, mergedSpan, along)
+  calc mergedFlux = mergedCapacity * mergedSpan * along
+  check mergedSpan <= spanLimit
+  check mergedFlux == load * includedShort * along + load * includedLong * along
+  check directPressure > load * min(shortSpan + longSpan,spanLimit)
+end
+derive <eq:b-scoped-channel-pressure> as conditional
+  name "Channel burden on a compatible window"
+  premise "Read the compressed channel in this scope. For comparison bind the contact span and its own width using the declared ternary capacity in resolvedAttention."
+  limit "The comparison to the native witness assumes a neutral reflection projection and the same units. The two examples do not share a window."
+  part weight = compressed.1
+  part returned = compressed.2
+  calc channelBurden = weight * min(returned,spanLimit)
+  check channelBurden == directPressure
+  given sourceSpan = @contactSpan
+  given sourceWidth = @contactWidth
+  given capacity = @resolvedAttention.channelWeight
+  calc clipped = min(sourceSpan,sourceWidth)
+  calc observedBurden = capacity * clipped
+  check observedBurden == pressure
+end
+derive <equation:5:09> as conditional
+  name "Remove the reflection correction"
+  premise "In the neutral reduction declare the reflection map to act by unit gain and zero offset on returned durations. Test it on the positive contact span."
+  limit "This reduction is conditional. The native duration alone cannot identify the response of a general asymmetric channel."
+  given gain as positive = 1
+  given offset as integer = 0
+  symbol duration
+  calc reflected = gain * duration + offset
+  check reflected == duration
+  calc participation = gain * sourceSpan + offset
+  check min(participation,sourceWidth) == clipped
+  check participation > 0
+end
+derive <eq:b-scoped-channel-attention> as conditional
+  name "Retain orientation when measuring the count lag"
+  premise "Read the reported lag and two reclosure counts on the same contact. Fix the incidence basis used in resolvedAttention."
+  limit "The two components describe the ends of one returned relation."
+  given lag = @contactLag
+  given incidence = @resolvedAttention.incidence
+  calc direction = imbalance * incidence
+  check lag == imbalance
+  check direction == lag * incidence
+  check direction + imbalance * (-incidence) == 0 * incidence
+end
+derive <eq:b-scoped-flux> as conditional
+  name "Resolve pressure along the declared basis"
+  premise "Use the clipped burden and directed count lag from the same measured channel."
+  limit "This is a projection of an admitted channel. It supplies no further contact or gate."
+  calc projected = observedBurden * direction
+  check projected == measured * incidence
+  symbol scale
+  calc rescaled = (scale * observedBurden) * direction
+  check rescaled == scale * projected
+end
+derive <eq:b-scoped-flux-antisymmetry> as conditional
+  name "Reverse both incidence ends of one channel"
+  premise "Keep one pressure and lag fixed, exchange the sender and recipient in its incidence basis, and collapse the two ends for the diagonal."
+  limit "A separately measured reverse RCD could have a different duration and pressure."
+  given swappedBasis = {sender: -1, recipient: 1}
+  calc reversed = observedBurden * imbalance * swappedBasis
+  calc coincident = projected + reversed
+  check reversed == -projected
+  check coincident == 0 * incidence
+  check projected != coincident
+end
+derive <eq:b-scoped-stokes> as identity
+  name "Componentwise cancellation for a pressure-valued pair"
+  premise "Fix one internal incidence pair with the measured coefficient and use an independent indeterminate coefficient at each outlet. All three contributions share the same basis and scope."
+  limit "This is the two-site specialization. The endpoint folds above check all admitted alternatives of the separate occupancy example."
+  symbol exitI exitJ
+  calc divI = projected + exitI * incidence
+  calc divJ = reversed + exitJ * incidence
+  calc pairedRegion = divI + divJ
+  calc cutSum = (exitI + exitJ) * incidence
+  check pairedRegion == cutSum
+  check pairedRegion - exitI * incidence == exitJ * incidence
+end
+derive <equation:5:15> as definition
+  name "Restrict a window to one terminal cut"
+  premise "Select the named moving scope on the old incidence side. The slice keeps that interface and restricts the window to its one observed cut."
+  limit "A cut label identifies a frame, without assigning a duration in seconds."
+  relation selectedEnds = ends where region == moving.region
+  relation selectedSlices = selectedEnds fold by k region count as endpointCount
+  fact oneFrame = count selectedSlices
+  fact sliceCut = selectedSlices.k
+  pick interface = selectedSlices.region
+  record instant = Singleton(sliceCut)
+  record sliceScope = Boundary(interface, instant)
+  part sameInterface = sliceScope.1
+  require sameInterface == interface
+  check oneFrame == 1
+end
+derive <eq:slice-flux> as conditional
+  name "Sum oriented raw capacities on one slice"
+  premise "Reuse the terminal alternatives of the selected scope. Give each crossing the same formal raw capacity and sum the signed departures and arrivals."
+  limit "The occupancy log supplies orientations only. The capacity assigned to each crossing is a free common factor."
+  relation ports = selectedEnds where inside == 1 and across == 1
+  relation outwardPorts = ports where side == 1
+  relation inwardPorts = ports where side == -1
+  relation sliceLedger = ports fold by k region sum side as signed
+  fact departures = count outwardPorts
+  fact arrivals = count inwardPorts
+  fact net = sliceLedger.signed
+  symbol rawCapacity
+  calc signedSlice = rawCapacity * net
+  check signedSlice == rawCapacity * departures - rawCapacity * arrivals
+  given oldCrossing = @movingCross
+  check net == oldCrossing
+end
+derive <eq:raw-capacity-crossing-count> as conditional
+  name "Retain both orientations in the gross window count"
+  premise "Use the two slices in rawWindow. Add every raw capacity once, retaining the inward term in the first slice."
+  limit "The count does not resolve returned duration or pressure. These window inputs are independent of the moving occupancy ledger."
+  given firstOut = @rawWindow.frameOneOut
+  given firstIn = @rawWindow.frameOneIn
+  given secondOut = @rawWindow.frameTwoOut
+  calc grossFirst = firstOut + firstIn
+  calc grossWindow = grossFirst + secondOut
+  calc signedWindow = firstOut - firstIn + secondOut
+  check grossWindow - signedWindow == 2 * firstIn
+  check grossWindow >= abs(signedWindow)
+end
+derive <eq:magnitude-current> as conditional
+  name "Window magnitude includes pending participation"
+  premise "Use the disjoint status records in statuses with a common capacity. Each unit of clipped duration supplies one participating frame."
+  limit "Pending participation is within the window. Overhang beyond it contributes no frame here."
+  given activeIn = @statuses.incoming
+  given activeOut = @statuses.outgoing
+  given waiting = @statuses.pending
+  given unitCapacity = @statuses.capacity
+  calc windowMagnitude = unitCapacity * (activeIn + activeOut + waiting)
+  calc signedBurden = unitCapacity * (activeOut - activeIn)
+  calc pairedBurden = 2 * unitCapacity * min(activeIn,activeOut)
+  check windowMagnitude == abs(signedBurden) + pairedBurden + unitCapacity * waiting
+  check windowMagnitude > abs(signedBurden)
+end
+derive <equation:5:22> as definition
+  name "Identify a scope by interface and window"
+  premise "Take the contact window ending at the declared width. Keep the ordered interface of the first comparison."
+  limit "Changing the window keeps the same endpoint words but changes the observation scope."
+  relation pairRows = meeting where applied == 0
+  relation selectedPair = pairRows first row
+  pick sourceWord = selectedPair.left
+  pick destinationWord = selectedPair.right
+  fact moment = selectedPair.k
+  given onset as nat = 0
+  record portPair = Directed(sourceWord, destinationWord)
+  record fullWindow = Window(onset, sourceWidth)
+  record toContact = Window(onset, moment)
+  record fullScope = Boundary(portPair, fullWindow)
+  record earlyScope = Boundary(portPair, toContact)
+  check moment < sourceWidth
+  require fullScope != earlyScope
+end
+derive <equation:5:23> as conditional
+  name "Resolve two retained organizations"
+  premise "Treat the two recurrent organizations of this paired witness as separately retained fields under one scope. Use the two committed words as distinct lineage keys."
+  limit "The field resolution is a declared model choice. Neither a repeated key nor an isolated monon adds a field."
+  check min(leftBeats,rightBeats) >= 1
+  require sourceWord != destinationWord
+  record senderField = Field(fullScope, sourceWord)
+  record receiverField = Field(fullScope, destinationWord)
+  record retainedFamily = Family(senderField, receiverField)
+  part firstMember = retainedFamily.1
+  part secondMember = retainedFamily.2
+  require firstMember != secondMember
+end
+derive <eq:field-count> as conditional
+  name "Count fields after resolving aliases"
+  premise "The two family entries carry different keys. Count each distinct organization once and test a second name for the sender."
+  limit "Arity alone counts positions. It gives the retained cardinality here only because the two original keys are distinct."
+  record sameSender = Field(fullScope, sourceWord)
+  require sameSender == firstMember
+  require sameSender != secondMember
+  arity fieldCount = retainedFamily
+  record withAlias = Family(senderField, receiverField, sameSender)
+  arity nameCount = withAlias
+  check nameCount - fieldCount == 1
+  check fieldCount >= 2
+end
+derive <equation:5:25> as definition
+  name "Distinguish return into a recipient from self-return"
+  premise "Read the ordered incidence as recipient followed by sender, on the two members of the same retained field family."
+  limit "Reversing the roles names another ordered pair. Its contact and return would need separate certification."
+  record crossReturn = Into(secondMember, firstMember)
+  record selfReturn = Into(secondMember, secondMember)
+  record reversedPair = Into(firstMember, secondMember)
+  part recipient = crossReturn.1
+  part sender = crossReturn.2
+  require recipient != sender
+  require crossReturn != reversedPair
+  require crossReturn != selfReturn
+end
+derive <eq:field-count-term> as model
+  name "Evaluate the declared count weight in base two"
+  premise "For the two resolved fields, verify an exact base-two logarithm by exponentiation before weighting their count."
+  limit "Only this dyadic family is evaluated. The weight supplies no runtime guarantee."
+  given radix as pos = 2
+  given depth as nat = 1
+  check fieldCount >= 1
+  check radix ^ depth == fieldCount
+  calc fieldWeight = fieldCount * depth
+  check radix ^ fieldWeight == fieldCount ^ fieldCount
+  check fieldWeight < nameCount * depth
+end
+derive <equation:5:27> as definition
+  name "Carry field resolution through to a SADAR read"
+  premise "Keep the family, its distinct count, the directed channel and its separately calculated weight in one ordered observation."
+  limit "This is a dependency chain. It assigns no coupling by counting names."
+  record resolution = Resolved(fullScope, retainedFamily, fieldCount)
+  record organized = Through(resolution, crossReturn, fieldWeight)
+  record weightedScope = SadarRead(organized)
+  part resolvedStep = weightedScope.1
+  part inputs = resolvedStep.1
+  part originalFamily = inputs.2
+  part resolvedCount = inputs.3
+  part selectedWeight = resolvedStep.3
+  require originalFamily == retainedFamily
+  check selectedWeight == resolvedCount * depth
+end
+derive <equation:5:28> as definition
+  name "Separate the shell ledger from the field weight"
+  premise "Index an even enclosure by order m. Keep balance, outward emission, inward emission and support redirection as distinct named destinations of a potential surplus."
+  limit "The vocabulary alone cannot assign amounts. The independent E2 receipt permits only the observed outward category on its own port scope."
+  symbol order surplus
+  calc shellSize = 2 * order
+  record enclosure = Enclosure(shellSize)
+  record rebalance = Balance(enclosure, surplus)
+  record exo = Outgoing(enclosure, surplus)
+  record endo = Incoming(enclosure, surplus)
+  record redirect = Reroute(enclosure, surplus)
+  record alternatives = Destinations(rebalance, exo, endo, redirect)
+  record routing = SheddicPath(enclosure, surplus, alternatives)
+  require exo != endo
+  require rebalance != redirect
+  require routing != weightedScope
+  verify delivery received > issued
+  verify delivery amount > 0
+end
+derive <eq:duonic-pressure> as conditional
+  name "Sum scalar burdens before adding signed responses"
+  premise "Take the first measured channel and the standingPair hypothesis of a distinct equal-pressure matching channel. Count each once."
+  limit "The match is an explicit extra premise. Opposite views of one record would supply just one burden."
+  given otherBurden = @standingPair.weight
+  calc fieldBurden = pressure + otherBurden
+  check otherBurden == pressure
+  check fieldBurden == 2 * observedBurden
+  check fieldBurden > pressure
+end
+derive <equation:5:30> as model
+  name "Pressure-weight a trial current"
+  premise "Use the orientationResponse trial vector on the single-channel field and compare its proposed next increment with the increment at the matched pair burden."
+  limit "The inverse-pressure law is a response hypothesis. These proposed increments do not produce a native update."
+  given trial = @orientationResponse.perturbation
+  given inputPressure = @orientationResponse.fieldPressure
+  check inputPressure > 0
+  calc proposed = trial / inputPressure
+  calc heavier = trial / fieldBurden
+  check inputPressure * proposed == trial
+  check fieldBurden * heavier == trial
+  check proposed == 2 * heavier
+  check proposed != heavier
+end
+derive <eq:sadar-operator-cycle> as definition
+  name "Evaluate the retained cycle on its ordered port"
+  premise "Project one comparison row before the response. Read its pressure and scalar lag on the declared orientation."
+  limit "The scalar value describes one directed cycle at this cut. Its receipt is distinct from the subsequent register change."
+  fact cyclePressure = selectedPair.pressure
+  fact cycleLag = selectedPair.lag
+  fact cycleCoefficient = selectedPair.attention
+  calc cycleValue = cyclePressure * cycleLag
+  record cycleRead = ValueAt(portPair, moment, cycleValue)
+  check cycleValue == cycleCoefficient
+  check cycleValue == channelFlux
+end
+derive <eq:sadar-operator-expanded> as conditional
+  name "Expand the cycle value into its four factors"
+  premise "Use the declared channel capacity, compatible clipped duration, native beat difference and incidence basis of the selected comparison."
+  limit "The count and basis representation requires neutral reflection. A different directional history needs its own participation read."
+  calc expanded = capacity * min(participation,sourceWidth) * (leftBeats - rightBeats) * incidence
+  check expanded == cycleValue * incidence
+  check expanded == projected
+end
+derive <eq:sadar-operator-beat-coupling> as native
+  name "Read coupled value before the response"
+  premise "Select pre-response rows with two recurrent lineages and at least two witnessed contacts. Derive each signed coefficient from the two reclosure counts."
+  limit "The rows are alternatives. A joint period alone cannot produce a coupling. No successor row enters the calculation."
+  relation admitted = pairRows where contacts > 1 and beatsA > 0 and beatsB > 0
+  relation lagged = admitted calc derivedLag = beatsA - beatsB
+  relation values = lagged calc coupled = pressure * derivedLag
+  verify values derivedLag == lag
+  verify values coupled == attention
+  verify values before == after
+  observe values k row contacts beatsA beatsB pressure coupled attention
+  fact admittedCount = count admitted
+  fact availableCount = count pairRows
+  check admittedCount == availableCount
+  check admittedCount > 0
+end
+derive <eq:sadar-orientation-antisymmetry> as native
+  name "Reverse the sense of observation"
+  premise "For the same retained rows exchange the two beat counts in the signed read, holding pressure fixed."
+  limit "The reversed sign is a change of orientation. It makes no second contact, pressure or return record."
+  relation readBack = values calc opposite = pressure * (beatsB - beatsA)
+  verify readBack opposite == -coupled
+  relation visibleSign = readBack where opposite != coupled
+  fact nonzeroChannels = count visibleSign
+  check nonzeroChannels > 0
+  observe visibleSign row k coupled opposite
+end
+derive <eq:adar-channel> as conditional
+  name "Recover the three operands of one ADAR channel"
+  premise "Use the selected direction, source duration and neutral reflection map with unit gain and zero offset under the same directed return."
+  limit "Other reflection maps may have different participation even at equal duration."
+  record neutral = Reflection(gain, offset)
+  record adar = ADAR(direction, sourceSpan, neutral)
+  record indexedChannel = At(crossReturn, adar)
+  part localChannel = indexedChannel.2
+  part localDirection = localChannel.1
+  part localDuration = localChannel.2
+  part localMap = localChannel.3
+  part localGain = localMap.1
+  part localShift = localMap.2
+  check capacity * min(localGain * localDuration + localShift,sourceWidth) * localDirection == projected
+end
+derive <eq:sadar-field> as conditional
+  name "Preserve both channel identities under cancellation"
+  premise "In the declared standing pair give the matched return its own index and opposite direction, with equal duration and neutral reflection."
+  limit "The second index belongs to the matched-field hypothesis. It cannot be inferred from the existence of the first record."
+  calc oppositeDirection = -direction
+  record matchingADAR = ADAR(oppositeDirection, sourceSpan, neutral)
+  record matchingChannel = At(reversedPair, matchingADAR)
+  record collection = SADAR(indexedChannel, matchingChannel)
+  part retainedFirst = collection.1
+  part retainedSecond = collection.2
+  part returnIndex = retainedSecond.1
+  require retainedFirst != retainedSecond
+  require returnIndex == reversedPair
+  arity retainedCount = collection
+  check retainedCount == 2
+end
+derive <eq:sadar-attention-vector> as conditional
+  name "Sum a standing pair without erasing pressure"
+  premise "Project the two separately indexed ADAR records onto a common basis and sum their pressure-weighted directions."
+  limit "A zero attention vector leaves a positive standing burden in this model. It supplies no evidence about missing channels."
+  part firstADAR = retainedFirst.2
+  part secondADAR = retainedSecond.2
+  part firstA = firstADAR.1
+  part secondA = secondADAR.1
+  calc fieldAttention = pressure * firstA + otherBurden * secondA
+  check fieldAttention == 0 * incidence
+  check fieldBurden > 0
+  check pressure * firstA != fieldAttention
+end
+derive <equation:5:40> as conditional
+  name "Add an unmatched incident value on the common basis"
+  premise "Extend the balanced model by one incident channel with its own positive pressure and formal signed lag coefficient. Retain the extra incidence separately."
+  limit "This is a conditional perturbation, with no claim that the illustrated contact generated another event."
+  symbol incomingLag
+  given incomingWeight = @standingPair.weight
+  calc incidentA = incomingLag * incidence
+  calc incident = incomingWeight * incidentA
+  check incomingWeight > 0
+  check incident == (incomingWeight * incomingLag) * incidence
+  record unmatched = Incident(fullScope, incomingWeight, incidentA)
+  require unmatched != indexedChannel
+end
+derive <eq:incident-return-shift> as conditional
+  name "Recover the incident return from the change in attention"
+  premise "Start with the balanced standing pair and insert the extra unmatched value on exactly the same incidence basis."
+  limit "A pre-existing imbalance would survive the addition. Returning to balance requires a separately admitted matching value."
+  calc shifted = pressure * firstA + incomingWeight * incidentA + otherBurden * secondA
+  check shifted == incident
+  check shifted - fieldAttention == incident
+  calc unbalancedShift = pressure * firstA + incident
+  check unbalancedShift != incident
+end
+derive <equation:5:43> as conditional
+  name "Restrict the longer history to the shorter window"
+  premise "Take the long history from clipEachHistory and verify that its participating duration exceeds the window before reducing the minimum."
+  limit "The duration outside the window is overhang. The calculation alone says nothing about its release."
+  check longSpan > spanLimit
+  calc shortPressure = load * min(longSpan,spanLimit)
+  calc beyond = load * max(0,longSpan - spanLimit)
+  check shortPressure == load * spanLimit
+  check beyond > 0
+  check shortPressure + beyond == load * longSpan
+end
+derive <equation:5:44> as conditional
+  name "A short observation can have a nonzero directional sum"
+  premise "Assign the long and short history in the clipping example opposite unit orientations on the same channel basis."
+  limit "This supplies a finite nonzero case. Equal visible durations with opposite directions would cancel."
+  calc smallerPressure = load * includedShort
+  calc unmatchedSum = shortPressure * incidence + smallerPressure * swappedBasis
+  check unmatchedSum != 0 * incidence
+  check unmatchedSum == load * (spanLimit - includedShort) * incidence
+  check shortPressure * incidence + shortPressure * swappedBasis == 0 * incidence
+end
+derive <equation:5:45> as identity
+  name "Separate orientation change from a change of pressure"
+  premise "Use one retained magnitude p in two consecutive projections. Introduce an independent pressure increment as a control."
+  limit "Only the fixed-pressure restriction drops the additional term."
+  symbol p oldA newA changeP
+  calc changeFlux = p * newA - p * oldA
+  calc changeA = newA - oldA
+  check changeFlux == p * changeA
+  calc variableFlux = (p + changeP) * newA - p * oldA
+  check variableFlux - changeFlux == changeP * newA
+end
+
+// Final audit. Join each side by occurrence, including stationary records.
+// An omitted outlet must be detectable even though all internal sums vanish.
+derive <eq:stokes-audit-internal> as native
+  name "Audit internal contributions one occurrence at a time"
+  premise "Pair the two old-region ends of each internal motion event by scope, cut and event identity. Preserve parallel events and stays."
+  limit "These are the internal occupation channels of the four named scopes. No sweep term belongs to the fixed-region sum."
+  relation localPairs = internal fold by k region id count as endsHere sum side as signedPair
+  verify localPairs endsHere == 2
+  relation pairedSums = localPairs fold by k region count as channels sum signedPair as interiorSum
+  relation pairedAudit = interior link pairedSums on k region take channels interiorSum
+  verify pairedAudit legs == 2 * channels
+  verify pairedAudit within == interiorSum
+  observe pairedAudit k region legs channels interiorSum
+end
+derive <eq:stokes-audit-sums> as native
+  name "Compute the boundary independently of vertex divergence"
+  premise "Read the old memberships in the passage ledger and sum the difference for each region. Compare to the previous vertex and exterior-end folds."
+  limit "The arrival is tested against the old membership here. The new membership belongs to the separate sweep account."
+  relation increments = passages calc delta = departure - arrival
+  relation directTotals = increments fold by k region sum delta as cutDirect sum sweep as swept sum outward as relative
+  relation twoReads = stokes link directTotals on k region take cutDirect swept relative
+  verify twoReads boundary == cutDirect
+  verify twoReads cutDirect - swept == relative
+  observe twoReads k region divergence cutDirect swept relative
+end
+derive <eq:stokes-audit-internal-zero> as native
+  name "Cancel paired endpoints while keeping every pair"
+  premise "Each internal occurrence has one positive and one negative side. Test both multiplicities before summing their signs."
+  limit "A global zero by itself could hide compensating sign errors or the omission of both sides."
+  relation debits = internal where side == 1
+  relation credits = internal where side == -1
+  relation matchedDebits = debits link credits on k region id take returnedSign=side
+  verify matchedDebits side + returnedSign == 0
+  fact pairCount = count localPairs
+  fact completeDebits = count matchedDebits
+  check completeDebits == pairCount
+  verify localPairs signedPair == 0
+  verify pairedAudit interiorSum == 0
+end
+derive <eq:stokes-audit-residual> as native
+  name "Expose a missing boundary contribution"
+  premise "Subtract the directed cut sum from the vertex divergence on all named regions. For a negative control omit one outward crossing of the selected region in the observer only."
+  limit "This checks completeness relative to the supplied occurrence ledger. It cannot certify an unobserved physical channel."
+  relation residuals = twoReads calc residual = divergence - cutDirect
+  verify residuals residual == 0
+  relation namedPorts = outwardPorts link passages on k region id take before after
+  relation routes = namedPorts fold by before after count as uses
+  relation uniqueRoutes = routes where uses == 1
+  relation chosenRoute = uniqueRoutes first before after
+  relation oneOutlet = namedPorts matching chosenRoute on before after
+  fact omitted = oneOutlet.side
+  relation target = residuals where region == moving.region
+  fact totalDivergence = target.divergence
+  fact measuredCut = target.cutDirect
+  calc incomplete = measuredCut - omitted
+  calc defectAfterOmission = totalDivergence - incomplete
+  check defectAfterOmission == omitted
+  check defectAfterOmission != 0
+  observe oneOutlet k region id vertex side
+  observe residuals k region divergence cutDirect residual
+end
+end

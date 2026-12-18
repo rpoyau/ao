@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="368" viewBox="0 0 940 368" role="img" aria-labelledby="title desc">
+<title id="title">Two histories with one visible path</title>
+<desc id="desc">At cut three A takes positive one and B negative one. B certifies a return there. Both take the hinge and then negative one. A alone certifies at cut five.</desc>
+<rect width="940" height="368" rx="14" fill="#F4F7F7"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="45" font-size="27" fill="#163046" text-anchor="start" font-weight="700">Two histories with one visible path</text>
+<text x="906" y="43" font-size="15" fill="#486272" text-anchor="end" font-weight="700">MANUAL I   /   §4</text>
+<text x="34" y="89" font-size="16" fill="#486272" text-anchor="start" font-weight="400">Cut</text>
+<text x="34" y="120" font-size="16" fill="#486272" text-anchor="start" font-weight="400">Vertex</text>
+<text x="146" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">0</text>
+<text x="146" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0000</text>
+<text x="283" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">1</text>
+<text x="283" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0001</text>
+<text x="420" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">2</text>
+<text x="420" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0001</text>
+<text x="557" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">3</text>
+<text x="557" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0000</text>
+<text x="694" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">4</text>
+<text x="694" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0000</text>
+<text x="831" y="89" font-size="16" fill="#486272" text-anchor="middle" font-weight="400">5</text>
+<text x="831" y="120" font-size="19" fill="#163046" text-anchor="middle" font-weight="400">0001</text>
+<text x="34" y="188" font-size="23" fill="#163046" text-anchor="start" font-weight="700">A</text>
+<path d="M146 181H831" stroke="#9AB5B7" stroke-width="2"/>
+<circle cx="146" cy="181" r="6" fill="#163046"/>
+<rect x="238" y="157" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="283" y="188" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">+1</text>
+<rect x="375" y="157" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="420" y="188" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">0_H</text>
+<rect x="512" y="157" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="557" y="188" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">+1</text>
+<rect x="649" y="157" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="694" y="188" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">0_H</text>
+<rect x="786" y="157" width="90" height="48" rx="9" fill="#006E69" stroke="#006E69"/>
+<text x="831" y="188" font-size="20" fill="white" text-anchor="middle" font-weight="700">−1</text>
+<text x="34" y="263" font-size="23" fill="#163046" text-anchor="start" font-weight="700">B</text>
+<path d="M146 256H831" stroke="#9AB5B7" stroke-width="2"/>
+<circle cx="146" cy="256" r="6" fill="#163046"/>
+<rect x="238" y="232" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="283" y="263" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">+1</text>
+<rect x="375" y="232" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="420" y="263" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">0_H</text>
+<rect x="512" y="232" width="90" height="48" rx="9" fill="#006E69" stroke="#006E69"/>
+<text x="557" y="263" font-size="20" fill="white" text-anchor="middle" font-weight="700">−1</text>
+<rect x="649" y="232" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="694" y="263" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">0_H</text>
+<rect x="786" y="232" width="90" height="48" rx="9" fill="#FFFFFF" stroke="#A4B8BE"/>
+<text x="831" y="263" font-size="20" fill="#163046" text-anchor="middle" font-weight="700">−1</text>
+<rect x="34" y="312" width="23" height="23" rx="5" fill="#006E69"/>
+<text x="72" y="330" font-size="17" fill="#006E69" text-anchor="start" font-weight="700">Fresh return</text>
+<text x="283" y="330" font-size="16" fill="#486272" text-anchor="start" font-weight="400">0_H marks the structural hinge. Both rows end with the same input.</text>
+</g></svg>

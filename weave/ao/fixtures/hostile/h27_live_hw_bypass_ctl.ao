@@ -1,0 +1,20 @@
+"""
+Hostile h27 (Task 07 / Gate 24 / F12):
+Promoting tier while bypassing /ctl/hw threshold verification MUST fail closed (HW=329).
+"""
+
+scope S_h27: h27 ⊢ (
+    role = BETWEEN;
+
+    mount /hw/caps => supervisor_isa_caps;
+    mount /hw/tier0 => tick_click_closure_bus;
+    mount /ctl/hw => tier_rebalance_thresholds;
+
+    live_hw_loop L_bypass {
+        caps = live_host;
+        ctl_check = bypass;
+        promote_max_rho_d = 4;
+        demote_min_rho_d = 12;
+        min_confirm_beats = 2;
+    };
+)

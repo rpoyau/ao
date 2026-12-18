@@ -1,0 +1,12 @@
+# Hostile: duplicate consumption of single-use linear permit forbidden (G4)
+scope H11: a0 |- (
+    permit P_once {
+        issue = 99;
+        owner = H11;
+        lineage = 1;
+        burden = 9;
+        cut = 4;
+    };
+    settle pkt_first { permit = P_once; X_shedding = 9; };
+    settle pkt_second { permit = P_once; X_shedding = 9; };
+)

@@ -1,0 +1,41 @@
+"""
+Fixture 14 (Task 06 / Gate 18a): Native Octave-Turnstile Fold^ Collision Driven Strictly
+by Folded BetweenPacket Arrival across /between/impact (Zero 'if impact_deliveries == 2'
+Shortcut; adm = 1 -> Monon, adm = 0 -> OpenEdge).
+"""
+
+scope S_octave_turnstile: a14 ⊢ (
+    role = BETWEEN;
+
+    owner O_p1 { scope = 141; anchor = 1410; };
+    owner O_p2 { scope = 142; anchor = 1420; };
+
+    boundary B_p1: {
+        adm(e1; B_p1) = 1;
+        adm(e2; B_p1) = 1;
+        adm(0_H; B_p1) = 1;
+        adm(0_D; B_p1) = 1;
+        adm(O_p1 ↔ O_p2; B_p1) = 1;
+    };
+
+    boundary B_p2: {
+        adm(e1; B_p2) = 1;
+        adm(e2; B_p2) = 1;
+        adm(0_H; B_p2) = 1;
+        adm(0_D; B_p2) = 1;
+        adm(O_p1 ↔ O_p2; B_p2) = 1;
+    };
+
+    mount /between/impact => native_turnstile_channel;
+    mount /observe/turnstile => passive_turnstile_tap;
+
+    curl loop_left on B_p1 { axis = e1; cycles = 2; dwell_m = 0; };
+    curl loop_right on B_p2 { axis = e2; cycles = 2; dwell_m = 2; };
+
+    octave_close { packet = pkt_impact_folded; };
+
+    ? octave_turnstile_collision {
+        left = loop_left;
+        right = loop_right;
+    };
+)

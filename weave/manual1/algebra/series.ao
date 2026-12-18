@@ -1,0 +1,11 @@
+0 ⊢ (B, ∂_T B, (0,1])
+calc B radius = n * n
+calc B innerRadius = m * m
+calc B outer = -1 / radius
+calc B inner = -1 / innerRadius
+calc B change = inner - outer
+calc B release = -change
+calc B base = -1 / ((m + 1) * (m + 1)) - inner
+calc B ratio = release / base
+calc B inverse = base / release
+calc B limit = -inner / base

@@ -1,0 +1,1125 @@
+{
+  "repo": "rpoyau/aod",
+  "ref": "dev",
+  "commit": "62cae8e03aa104f29410549f142bcd95cd55d6cd",
+  "scope": "Selected Typst files. The aod-lint digest is a source index. Extracted edges can have unbound targets. The separate dependency DAG describes this bundle only.",
+  "files": [
+    {
+      "path": "typst/sections/00_title.typ",
+      "lines": 30,
+      "sha256": "bc84ca2a2ec90cf6419661cccee913e9ffdf1cb04499348486f14cf811693b5a"
+    },
+    {
+      "path": "typst/sections/01_abstract.typ",
+      "lines": 19,
+      "sha256": "567d74bd51d4198f264d43dcb5781767a66fd6c9b0627e5031299f29ea3875cd"
+    },
+    {
+      "path": "typst/sections/03_afc_basis.typ",
+      "lines": 225,
+      "sha256": "8afdbe043c62fb4d5e817bb705856ecffecf0cb449018100bd101e5e9ce63f4c"
+    },
+    {
+      "path": "typst/sections/04_cut_running_fractal_tesseract.typ",
+      "lines": 211,
+      "sha256": "f7202c1aaa8d0c4ebee998985948fbbbf8e3ecbb879a5eeb3a43b52cc7a4c6f5"
+    },
+    {
+      "path": "typst/sections/05_curl_closure_duon_current.typ",
+      "lines": 382,
+      "sha256": "bfd45fba1d79ccfc2990874ab7c97489f7fea3cdde661c525c4e2396c55ce2f9"
+    },
+    {
+      "path": "typst/sections/06_field.typ",
+      "lines": 1510,
+      "sha256": "b8285fb95f21902102b5c288bd63f8486e78198662233bc32864c0d8b9008063"
+    },
+    {
+      "path": "typst/sections/06_wave_state_relational_time.typ",
+      "lines": 466,
+      "sha256": "25b69eb321ceddfec33a44aff43094d7f8d25ce543895d1d22ba319b09b88d43"
+    },
+    {
+      "path": "typst/sections/07_cell_measures_mappings.typ",
+      "lines": 259,
+      "sha256": "e3f922a7396ddcdf51f4d5e445c33a50a9d11ebb17989542628bd869fde9ee4e"
+    },
+    {
+      "path": "typst/sections/08_awareness_learning_mindfulness.typ",
+      "lines": 392,
+      "sha256": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac"
+    },
+    {
+      "path": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "lines": 143,
+      "sha256": "ba51a96fa7473eb8a07b2ed7d3987ef4d046d4f55848d1c625426c758ebbbbf6"
+    },
+    {
+      "path": "typst/manual/appendices/C_3d_coordinate_phase_cycle_delta3_fixture.typ",
+      "lines": 245,
+      "sha256": "c32b97877030b654920da9218f7a375f571c39e727e89f5bd888c344d99ce998"
+    },
+    {
+      "path": "typst/manual/sections/00_dec_ledger.typ",
+      "lines": 612,
+      "sha256": "e0f9c950a06e613842058b6543a769985985e166339976f4b401a6ee230df759"
+    },
+    {
+      "path": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "lines": 316,
+      "sha256": "1b90056edd771c6bd811a7076431812caa14b25666f8aebbbcc1c9b20b7aa6a0"
+    },
+    {
+      "path": "typst/manual/sections/00_scope.typ",
+      "lines": 330,
+      "sha256": "12ec4bb5e80dcbaad0a8d2ac12596596ca6aa05806518e3d1a586c9e24888a06"
+    },
+    {
+      "path": "typst/manual/sections/01_cell_measures.typ",
+      "lines": 255,
+      "sha256": "acf00bd7ded48457ea547fe805d2e13c3487c09c8d55dafd19333e536b9d307f"
+    },
+    {
+      "path": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "lines": 617,
+      "sha256": "24dd4ec06cc87ba6701ffd141c45dd5f4d36a881c97a80c615b4e36a078d6555"
+    },
+    {
+      "path": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "lines": 694,
+      "sha256": "0ea660d29996f356261f7a5f556fa5ee31c60c22fcc6bb4e3f9db8c934ed7ad3"
+    },
+    {
+      "path": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "lines": 413,
+      "sha256": "eaa5d551c55b1685b15717aab5f91b30dd9e8161f9352ca37fdfda29cf40e0e2"
+    },
+    {
+      "path": "typst/manual/sections/03_temporal_observation.typ",
+      "lines": 359,
+      "sha256": "ffe26933db3a74c44e9e1df9574d31000481a336f03c113bdc2acd83083863ca"
+    },
+    {
+      "path": "typst/manual/sections/04_boundary_current_applications.typ",
+      "lines": 272,
+      "sha256": "675c5860f0e8bb23d01d761e5d12e9bb98c2face10e67e464346aa6c28dcda23"
+    },
+    {
+      "path": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "lines": 350,
+      "sha256": "fd13288b52290070cde891ebaa53927713bf367d1b8f62941d7085e082646006"
+    },
+    {
+      "path": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "lines": 714,
+      "sha256": "5c07a45a9f8757b6b2618fb25c53cd3b6d36ca68aadfc62b5c36ef21e8b63d78"
+    },
+    {
+      "path": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "lines": 298,
+      "sha256": "4c3366d8ac22232ba03929e87ed71af6c3d1eaada5439a3d2bf3dcfd13ef9a9c"
+    },
+    {
+      "path": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "lines": 232,
+      "sha256": "5a64622758ac139c9fe314e4991837e0dd4856c61197d24dbc46136b8cd8a4ec"
+    }
+  ],
+  "source_edges": [
+    {
+      "origin": "typst/sections/00_title.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/00_title.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/01_abstract.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/01_abstract.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "lib/figures/main/null_four_edge_x_witness.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "lib/figures/main/fractal_tesseract_q4_witness.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "motif:Awareness",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/03_afc_basis.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/04_cut_running_fractal_tesseract.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/04_cut_running_fractal_tesseract.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/curl_to_duon_current_support.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/closure_ladder.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "lib/figures/main/curling_curl_layers.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/05_curl_closure_duon_current.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/sadar_b_scoped_afc_flux.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/duon_current_boundary_accounting.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/sadar_boundary_relative_balance.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/cycle_disturbance_shedding.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/support_enclosure_retention.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/all_scale_packet_kick_reflection.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/field_dynamics_layered_main.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/fractal_calculus_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "lib/figures/main/cycle_wave_identity.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_field.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/06_wave_state_relational_time.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/sections/07_cell_measures_mappings.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/08_awareness_learning_mindfulness.typ",
+      "target": "preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/sections/08_awareness_learning_mindfulness.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "target": "lib/figures/manual/cycle_disturbance_shedding_fixture.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "target": "typst/manual/tables/cycle_shedding_summary.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/appendices/A_simulation_fixtures_and_tau_prediction_context.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/appendices/C_3d_coordinate_phase_cycle_delta3_fixture.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/appendices/C_3d_coordinate_phase_cycle_delta3_fixture.typ",
+      "target": "lib/figures/manual/coordinate_phase_delta3_wireframe.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/appendices/C_3d_coordinate_phase_cycle_delta3_fixture.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "lib/figures/manual/dec_hinge_slide_chiral_vertex.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "lib/figures/manual/chiral_flip_boundary_stokes.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "motif:ADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_dec_ledger.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "lib/figures/manual/field_count_scope.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "lib/figures/manual/fractal_tesseract_beat_family.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "lib/figures/manual/native_closure_q4_dec_walk.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Dion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Duad",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Duon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Monon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_native_closure_wave_temporal_fixtures.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "lib/figures/manual/five_boundary_calculation_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/00_scope.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_cell_measures.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_cell_measures.typ",
+      "target": "lib/figures/manual/cell_staircase_fold_boundary.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_cell_measures.typ",
+      "target": "typst/manual/sections/01_cell_measures.typ",
+      "kind": "Reference"
+    },
+    {
+      "origin": "typst/manual/sections/01_cell_measures.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/rest_energy_stability_debris_atlas.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/tau_five_boundary_sadar_setup.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/collision_shedding_debris_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/higgs_yro_saddle_signature.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/higgs_tritrioseptyro_trace_flow.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "lib/figures/manual/higgs_mass_comparison.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:CurlingCurl",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Ditrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Tetratrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/01_rest_energy_prediction.typ",
+      "target": "motif:Tritrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "lib/diagrams/hydrogen_shell_setup.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "lib/figures/manual/hydrogen_shell_wavelet_atlas.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "lib/figures/manual/hdt_decay_and_shell_atlas.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "lib/figures/manual/heavy_metals_frg_awareness_atlas.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:Awareness",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:Tetratrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
+      "target": "motif:Tritrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "lib/figures/manual/double_slit_cross_return_setup.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "lib/figures/manual/double_slit_reclosure_fixture.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "lib/diagrams/short_window_setup.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "lib/figures/manual/short_window_boundary_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "motif:Dimonon",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/03_short_window_rcd_shedding_fixtures.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/03_temporal_observation.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_temporal_observation.typ",
+      "target": "lib/figures/manual/temporal_si_bridge_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/03_temporal_observation.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "lib/diagrams/boundary_current_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "lib/figures/manual/wire_moving_boundary_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/04_boundary_current_applications.typ",
+      "target": "motif:Stokes",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "lib/diagrams/solar_system_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "lib/figures/manual/solar_calculated_vs_target.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "lib/figures/manual/solar_percent_error.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "lib/figures/manual/solar_boundary_scopes_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "lib/figures/manual/rings_and_star_orbits_shell_seating.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "motif:Ditrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/05_solar_system_field_tests.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "typst/manual/tables/run_tumble_trace_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/run_tumble_trace_3d_projection.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "typst/manual/tables/sparc_summary_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/sparc_declaration_controls.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/sparc_square_speed_comparison.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/sparc_square_speed_residuals.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/sparc_display_speed_view.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/tau_ring_support_score.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/tau_missing_burden_diagnostic.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/tau_support_residuals.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/tau_declaration_controls.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "lib/figures/manual/field_dynamics_boundary_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/06_field_dynamics_applications.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_02_frg_value_identity_delta3.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_01_toy1_delta3_class_tallies.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "typst/manual/tables/sparc5_medium_diagnostic_summary_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_03_sparc5_lens_medium_phase_proxy.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_04_sparc5_class_tally_heatmap.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "typst/manual/tables/swells_k0_target_tallies_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "typst/manual/tables/swells_k1_k2_k3_comparison_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_05_swells_k_comparison_delta3.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_06_swells_k1_thetae_delta3_tallies.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "typst/manual/tables/k4_3d_timeflow_input_gate_table.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_07_k4_3d_timeflow_input_gate.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_08_target_quarantine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_09_staged_lensing_lane.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_10_lensing_calculation_spine.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "lib/figures/manual/lensing_ray_boundary_feynman.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/07_galactic_lensing_plan.typ",
+      "target": "motif:RingGate",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "typst/manual/preamble.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "lib/figures/manual/registry_engine_coverage_atlas.typ",
+      "kind": "Include"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "motif:Awareness",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "motif:DEC",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "motif:Ditrion",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "motif:Hinge",
+      "kind": "MotifDependency"
+    },
+    {
+      "origin": "typst/manual/sections/09_prediction_test_fixture_registry.typ",
+      "target": "motif:SADAR",
+      "kind": "MotifDependency"
+    }
+  ],
+  "bundle_dependencies": {
+    "distinctions": [],
+    "oriented relations": [
+      "distinctions"
+    ],
+    "initial complex": [
+      "oriented relations"
+    ],
+    "admissible cuts": [
+      "initial complex"
+    ],
+    "retained return": [
+      "admissible cuts"
+    ],
+    "reclosure and bip": [
+      "retained return"
+    ],
+    "outer return attempt": [
+      "retained return",
+      "oriented relations"
+    ],
+    "comparison": [
+      "reclosure and bip",
+      "oriented relations"
+    ],
+    "moving read": [
+      "admissible cuts"
+    ],
+    "endpoint projection": [
+      "admissible cuts"
+    ],
+    "count normalization": [
+      "admissible cuts"
+    ],
+    "conditional algebra": [
+      "initial complex"
+    ],
+    "declared gate model": [
+      "initial complex"
+    ],
+    "comparators": [
+      "declared gate model",
+      "conditional algebra"
+    ]
+  }
+}

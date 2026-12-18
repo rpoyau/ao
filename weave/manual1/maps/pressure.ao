@@ -1,0 +1,11 @@
+calc Read support = walks + shell
+calc Read duration = support + hinge + support
+calc Read participation = min(duration, width)
+calc Read pending = duration - participation
+calc Read pressure = (p + q) * participation
+calc Read overhang = (p + q) * pending
+calc Read pocket = channel * participation
+calc Read excessDuration = channel * pending
+calc Read low = pocket - channel * lower
+calc Read high = pocket - channel * upper
+calc Read balance = low + high

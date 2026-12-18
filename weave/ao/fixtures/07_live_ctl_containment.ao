@@ -1,0 +1,43 @@
+"""
+Fixture 07 (Task 05 / Gate 9): Live In-Place /ctl Admissibility Valves & Interposed Containment.
+Single continuously running multi-owner chamber toggled in place via /ctl (adm = 0 -> 1 -> 0 -> 1)
+without reinstantiating owners, wrapped inside an outer interposed containment shell
+(/chamber, /between/feed, /ctl/valve, /observe/live).
+"""
+
+scope S_live_ctl: a7 ⊢ (
+    role = BETWEEN;
+
+    owner O_ch_a { scope = 71; anchor = 710; };
+    owner O_ch_b { scope = 72; anchor = 720; };
+
+    boundary B_live: {
+        adm(e1; B_live) = 1;
+        adm(e2; B_live) = 1;
+        adm(0_H; B_live) = 1;
+        adm(0_D; B_live) = 1;
+        adm(O_ch_a ↔ O_ch_b; B_live) = 0;
+    };
+
+    mount /ctl => live_valve;
+    mount /chamber => inner_chamber;
+    mount /between/feed => outer_spsc_feed;
+    mount /ctl/valve => outer_kill_switch;
+    mount /observe/live => outer_passive_tap;
+
+    ctl /ctl { adm = 0; };
+    ctl /ctl { adm = 1; };
+    ctl /ctl/valve { open = 0; };
+    ctl /ctl/valve { open = 1; };
+    ctl /ctl { adm = 1; };
+
+    observe live_ctl_tap <= J_D;
+
+    ? live_ctl_containment {
+        owner_a = O_ch_a;
+        owner_b = O_ch_b;
+        boundary = B_live;
+        cross_weight = 3;
+        feed_capacity = 2;
+    };
+)

@@ -1,0 +1,5 @@
+0|- wave = 1:2:6
+1|- port = 1:2:6
+0|- initial wave +1
+0 ⊢ (I, ∂_T I, (0,6])
+SheddicPath /wave/sheddic/exo -> /port/incoming via E2 axis E1

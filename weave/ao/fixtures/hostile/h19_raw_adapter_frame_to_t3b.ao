@@ -1,0 +1,9 @@
+"""
+Hostile h19 (Task 06 / Gate 19, Code 322): Inserting raw unspooled AdapterFrame directly into .t3b MUST be rejected.
+"""
+
+scope S_h19_adapter: a19 ⊢ (
+    role = BETWEEN;
+
+    t3b_insert { source = adapter_frame; };
+)

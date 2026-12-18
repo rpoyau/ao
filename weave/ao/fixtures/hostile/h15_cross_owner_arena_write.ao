@@ -1,0 +1,6 @@
+# Hostile: direct write into foreign SELF owner's DPS arena forbidden
+scope H15: a0 |- (
+    owner O_alpha { scope = 1; anchor = 1; };
+    owner O_beta { scope = 2; anchor = 2; };
+    arena_write { caller = O_alpha; target = O_beta; };
+)

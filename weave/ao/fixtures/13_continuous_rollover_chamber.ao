@@ -1,0 +1,22 @@
+"""
+Fixture 13 (Task 06 / Gate 17): Unbounded Continuous LiveChamber Rollover (>= 512 cycles)
+in Flat Memory (working buffer <= 64, DPS ring <= 128 with evictions > 0), Mid-Stream
+/ctl Admissibility Clamp (adm = 1 -> 0 -> 1, Op_e = 1), & Zero Unmounted NOT-SELF Leaks.
+"""
+
+scope S_continuous_rollover: a13 ⊢ (
+    role = BETWEEN;
+
+    owner O_roll_a { scope = 131; anchor = 1310; };
+    owner O_roll_b { scope = 132; anchor = 1320; };
+
+    mount /ctl => live_rollover_valve;
+    mount /between/link => rollover_channel;
+    mount /observe/trace => passive_rollover_tap;
+
+    ? continuous_rollover {
+        cycles = 520;
+        clamp_start = 200;
+        clamp_end = 300;
+    };
+)

@@ -1,0 +1,6 @@
+0 ⊢ (Grid, ∂_T Grid, (5,10])
+calc Grid lower = 6
+calc Grid upper = 8
+calc Grid channel = 3
+calc Grid hinge = 1
+calc Grid probeOrder = 1

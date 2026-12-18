@@ -1,0 +1,610 @@
+scope appendix
+
+// A. An address can index a witnessed lineage. It cannot create one.
+derive <equation:A:01> as native
+  name "Bind a recurring lineage to its address and window"
+  premise "Use the recurrence declaration at octal 00, boundary B1 and owner d. Select its recorded first certificate and the linked reclosures on the chosen branch."
+  limit "The two digits spell an address after distinction. The wave identity also requires the trace and its return evidence. This read establishes no clock shared by different owners."
+  relation opening = occurrences first k
+  fact firstCut = opening.k
+  calc windowStart = firstCut - 1
+  check windowStart == 0
+  pick anchor = receiver.anchor
+  pick addressScope = receiver.scope
+  pick owner = receiver.owner
+  relation sourceReturn = history where bip == 0
+  relation subsequent = history where bip == 1
+  relation certifiedChain = subsequent link history on previous=id take priorCut=k priorPhase=phase
+  verify certifiedChain priorCut + gap == k
+  verify certifiedChain priorPhase + 1 == phase
+  fact reclosures = count certifiedChain
+  given recordedBips = @bips
+  check reclosures == recordedBips
+  check reclosures > 0
+  pick certificate = sourceReturn.seal
+  pick firstId = sourceReturn.id
+  relation latest = history first -k
+  fact endCut = latest.k
+  given observedWidth = @width
+  check endCut == observedWidth
+  record boundWave = Lineage(addressScope, owner, firstId, certificate)
+  record interval = OpenClosed(windowStart, endCut)
+  record indexed = At(anchor, addressScope, boundWave, interval)
+  part boundOwner = indexed.3
+  part boundSeal = boundOwner.4
+  require boundSeal == certificate
+end
+
+// B. Keep bare cycles, enclosures and ordered multiplicities separate.
+derive <equation:B:01> as definition
+  name "Join the four pivots of the bare tetrion"
+  premise "Use four distinct formal pivot labels. Each directed incidence supplies its arrival to the next departure, including the wraparound."
+  limit "This reads the four-cycle naming convention. Matching endpoints alone cannot certify a native return."
+  symbol north east south west
+  record ne = Leg(north, east)
+  record es = Leg(east, south)
+  record sw = Leg(south, west)
+  record wn = Leg(west, north)
+  record tetrion = Cycle(ne, es, sw, wn)
+  arity pivots = tetrion
+  check pivots == 4
+  part startN = ne.1
+  part arrivalE = ne.2
+  part departureE = es.1
+  part arrivalS = es.2
+  part departureS = sw.1
+  part arrivalW = sw.2
+  part departureW = wn.1
+  part returnN = wn.2
+  require arrivalE == departureE
+  require arrivalS == departureS
+  require arrivalW == departureW
+  require returnN == startN
+  require arrivalW != startN
+end
+
+derive <equation:B:02> as definition
+  name "Read the four-seat inner enclosure"
+  premise "Retain the same four labels as seats in E4. Exchange the second and fourth positions while keeping the support size fixed."
+  limit "This reads an enclosure. Seating a tetrad would need a further closure witness."
+  record tetron = E4(north, east, south, west)
+  record mirrorSeats = E4(north, west, south, east)
+  arity seats = tetron
+  check seats == pivots
+  part seatTwo = tetron.2
+  part mirrorTwo = mirrorSeats.2
+  require seatTwo == arrivalE
+  require mirrorTwo == arrivalW
+  require tetron != mirrorSeats
+  require tetron != tetrion
+end
+
+derive <equation:B:03> as definition
+  name "Keep four copies of a threefold core"
+  premise "In the family notation p:q, p names core order and q counts copies. Expand the four copies before projecting a scalar size."
+  limit "The total counts formal core positions. It supplies no duration, enclosure or certified tetrad."
+  given trion as pos = 3
+  given copies as pos = 4
+  record tetratrion = Family(trion, copies)
+  record reversed = Family(copies, trion)
+  part coreOrder = tetratrion.1
+  part multiplicity = tetratrion.2
+  calc expanded = trion + trion + trion + trion
+  check coreOrder * multiplicity == expanded
+  check copies == pivots
+  require reversed != tetratrion
+  require tetratrion != tetron
+end
+
+derive <equation:B:04> as definition
+  name "Resolve the ordered curl basis"
+  premise "Take Tritrio, Tetratrio and Dimon in the published order. Keep their core orders and multiplicities as separate projections."
+  limit "A permutation preserves the available stems while changing which stem a count addresses."
+  given monon as pos = 1
+  given pairCount as pos = 2
+  record tritrio = Family(trion, trion)
+  record dimon = Family(monon, pairCount)
+  record curlBasis = Basis(tritrio, tetratrion, dimon)
+  part firstFamily = curlBasis.1
+  part secondFamily = curlBasis.2
+  part thirdFamily = curlBasis.3
+  part firstCopies = firstFamily.2
+  part secondCopies = secondFamily.2
+  part thirdCopies = thirdFamily.2
+  part thirdOrder = thirdFamily.1
+  require secondFamily == tetratrion
+  record readBack = Multiplicities(firstCopies, secondCopies, thirdCopies)
+  record expectedOrder = Multiplicities(trion, copies, pairCount)
+  record transposed = Multiplicities(copies, trion, pairCount)
+  require readBack == expectedOrder
+  require readBack != transposed
+  check thirdOrder == monon
+end
+
+derive <equation:B:05> as definition
+  name "Expand a count form under one shared enclosure"
+  premise "Let a, b and c denote independent count slots, with L the common enclosure. Use a named unit vector for each family in order."
+  limit "The coefficients are formal. Applying this construction to physical counts requires nonnegative integers and a compatible outer support."
+  symbol a b c L
+  given basisA = {Tritrio: 1, Tetratrio: 0, Dimon: 0}
+  given basisB = {Tritrio: 0, Tetratrio: 1, Dimon: 0}
+  given basisC = {Tritrio: 0, Tetratrio: 0, Dimon: 1}
+  calc counts = a * basisA + b * basisB + c * basisC
+  record outside = Out(L)
+  record package = Enclose(curlBasis, counts, outside)
+  part innerCounts = package.2
+  part outerTerm = package.3
+  part enclosureSize = outerTerm.1
+  check innerCounts - b * basisB == c * basisC + a * basisA
+  check innerCounts != b * basisA + a * basisB + c * basisC
+  require enclosureSize == L
+end
+
+derive <equation:B:06> as definition
+  name "Unpack the shared hexon with no Dimon"
+  premise "Use the explicit 1:1:0::6 example. Each of the two threefold hinge sides supplies three positions of the outer hexon."
+  limit "The absent Dimon must remain explicit. Copying the first count into that slot would change the declared structure."
+  given explicitCounts = {Tritrio: 1, Tetratrio: 1, Dimon: 0}
+  given hexonWidth as pos = 6
+  calc noDimon = basisA + basisB
+  calc hingeSides = trion + trion
+  record sharedOuter = Out(hingeSides)
+  record sharedHexon = Enclose(curlBasis, noDimon, sharedOuter)
+  part sharedCounts = sharedHexon.2
+  check hingeSides == hexonWidth
+  check sharedCounts == explicitCounts
+  check sharedCounts != basisA + basisB + basisC
+end
+
+// C. On a common four-cut family, crown the third cut.
+// Three histories have the same intermediate crown followed by different events.
+derive <equation:C:01> as native
+  name "Keep each history ending at the fourth cut"
+  premise "Restrict the B1 recurrence tree to the first four cuts of the declared window. Each terminal ID selects its entire ancestry."
+  limit "These are equally counted four-cut histories of one declared field. Longer suffixes confer no extra mass here."
+  relation family = occurrences where k == 4
+  relation familyKeys = family fold by id count as copies
+  relation familyLinks = occurrenceAncestry matching family on id
+  relation familyLengths = familyLinks fold by id count as length
+  verify familyKeys copies == 1
+  verify familyLengths length == 4
+  fact familySize = count family
+  fact lengthRows = count familyLengths
+  fact linksRead = count familyLinks
+  check familySize > 0
+  check lengthRows == familySize
+  check linksRead == 4 * familySize
+  observe family id parent token tip
+end
+
+derive <equation:C:02> as native
+  name "Split each history into past, present and future"
+  premise "Join each fourth-cut occurrence to its own third-cut parent, then to the second and first cuts. Keep the future event distinct even when several histories share a prefix."
+  limit "The future is relative to the chosen observation cut. It is inspected only on an already committed history."
+  relation withPresent = family link occurrences on parent=id take now=k hingeId=parent nowToken=token nowSign=sign nowTip=tip nowPhase=phase nowFrom=before nowTo=after
+  relation withHinge = withPresent link occurrences on hingeId=id take secondCut=k initialId=parent hingeTo=after hingeTag=token
+  relation triples = withHinge link occurrences on initialId=id take initialCut=k initialTo=after
+  relation consecutive = triples where nowTo == before and hingeTo == nowFrom and hingeTag == 0_H and initialTo == hingeTo
+  verify triples initialCut + 1 == secondCut
+  verify triples secondCut + 1 == now
+  verify triples now + 1 == k
+  fact completeTriples = count consecutive
+  check completeTriples == familySize
+  relation laterReturn = triples where tip == 1
+  pick initialEvent = laterReturn.initialId
+  pick hingeEvent = laterReturn.hingeId
+  pick presentEvent = laterReturn.parent
+  pick futureEvent = laterReturn.id
+  record past = Prefix(initialEvent, hingeEvent)
+  record splitHistory = History(past, presentEvent, futureEvent)
+  require presentEvent != futureEvent
+end
+
+derive <equation:C:03> as native
+  name "Read the middle occurrence without deleting its descendants"
+  premise "Crown every history at cut three. Count how many fourth-cut histories project to each current occurrence."
+  limit "Crowning forgets the suffix in the projected value. The full family retains its multiplicities."
+  part crownedId = splitHistory.2
+  relation selectedCrown = laterReturn link occurrences on parent=id take crownId=id isClosed=tip
+  pick joinedCrown = selectedCrown.crownId
+  require crownedId == joinedCrown
+  verify selectedCrown isClosed == 0
+  relation projection = triples fold by now parent count as suffixes
+  relation crownMass = projection fold by now sum suffixes as mass
+  fact uniqueCrowns = count projection
+  fact projectedMass = crownMass.mass
+  check uniqueCrowns < familySize
+  check projectedMass == familySize
+  observe projection now parent suffixes
+end
+
+derive <equation:C:04> as conditional
+  name "Count current Alpha histories once"
+  premise "On this restriction, a positive third-cut traversal with no completed return is crowned Alpha. Check that its event ID occurs as the retained start of a later certificate."
+  limit "The later certificate checks provenance only. It cannot select the current status or add an extra history."
+  relation alphaFlags = triples calc alpha = (1 - nowTip) * eq(nowSign,1)
+  relation pending = alphaFlags where alpha == 1
+  relation laterTips = occurrences where tip == 1 and k > 4
+  relation pendingStarts = pending matching laterTips on parent=start
+  fact alphaCount = count pending
+  fact recognizedStarts = count pendingStarts
+  verify pending nowPhase == 0
+  check alphaCount > 0
+  check recognizedStarts == alphaCount
+  observe pending id parent nowToken nowTip
+end
+
+derive <equation:C:05> as conditional
+  name "Count certified Omega returns at the crown"
+  premise "The current tip flag identifies a completed return in the same four-cut family. Join its event to the recorded origin certificate."
+  limit "An earlier Alpha leg stays in the history. It contributes no second current status."
+  relation omegaFlags = alphaFlags calc omega = nowTip
+  relation completed = omegaFlags where omega == 1
+  relation withSeal = completed link sourceReturn on parent=id take originSeal=seal
+  fact omegaCount = count completed
+  fact sealedCount = count withSeal
+  verify completed nowPhase == 1
+  verify completed alpha == 0
+  check sealedCount == omegaCount
+  check omegaCount > 0
+  observe withSeal id parent originSeal
+end
+
+derive <equation:C:06> as conditional
+  name "Retain the unresolved histories"
+  premise "On this cut, the remaining histories share an optional dwell with no tip. A later return can occur among those continuations."
+  limit "This role is tied to the chosen projection. A structural hinge has a different token from optional dwell."
+  relation partition = omegaFlags calc unresolved = (1 - nowTip) * eq(nowSign,0)
+  relation undecided = partition where unresolved == 1
+  relation stillOpen = undecided where nowToken == 0_D
+  relation completedLater = undecided where tip == 1
+  fact unresolvedCount = count undecided
+  fact dwellCount = count stillOpen
+  fact laterCount = count completedLater
+  verify undecided alpha + omega == 0
+  check unresolvedCount == dwellCount
+  check laterCount > 0
+  check laterCount < unresolvedCount
+  observe undecided parent nowToken id token tip
+end
+
+derive <equation:C:07> as conditional
+  name "Check the partition before normalization"
+  premise "Read the three indicators at the same crown. Check exclusivity at each terminal ID and compare their sum with the unfiltered family."
+  limit "These ratios are finite history counts with unit mass per history. Grouping by distinct crowns would change the denominator."
+  verify partition alpha + omega + unresolved == 1
+  verify partition alpha * omega + omega * unresolved + unresolved * alpha == 0
+  calc population = alphaCount + omegaCount + unresolvedCount
+  check population == familySize
+  check population > 0
+  calc advantage = (alphaCount - omegaCount) / population
+  check advantage == alphaCount / familySize - omegaCount / familySize
+end
+
+derive <equation:C:09> as model
+  name "Test each channel lifetime on the same window"
+  premise "Apply the retainedCrown study's declared channel lifetimes and window to this family. Use the integer step at equality."
+  limit "The lifetimes are explicit model inputs. The recurrence scene supplies the histories and their cuts."
+  given span = @retainedCrown.width
+  given lifeA = @retainedCrown.lifeA
+  given lifeB = @retainedCrown.lifeB
+  verify partition k == 4
+  relation firstGate = partition calc passA = min(1,max(0,1 + lifeA - k))
+  relation lifeTests = firstGate calc passB = min(1,max(0,1 + lifeB - k))
+  relation widths = lifeTests fold by k count as rows
+  fact actualWidth = widths.k
+  check actualWidth == span
+  check lifeA == span
+  check lifeB < span
+  verify lifeTests passA == 1
+  verify lifeTests passB == 0
+end
+
+derive <equation:C:10> as model
+  name "Require every channel used by the history"
+  premise "As in retainedCrown, pending requires A, returned requires B and unresolved requires both. An unused channel cannot veto retention."
+  limit "Changing the channel requirements is a different observation policy. The current classifications stay fixed."
+  relation leftOK = lifeTests calc permitA = 1 - (alpha + unresolved) * (1 - passA)
+  relation bothOK = leftOK calc permitB = 1 - (omega + unresolved) * (1 - passB)
+  relation judged = bothOK calc keep = permitA * permitB
+  verify judged keep == alpha * passA + omega * passB + unresolved * min(passA,passB)
+  verify judged keep * keep == keep
+  observe judged id alpha omega unresolved passA passB keep
+end
+
+derive <equation:C:11> as model
+  name "Restrict the family by retained ID"
+  premise "Keep exactly the histories that passed all their required channel tests. Compare the selection with the indicator mass."
+  limit "Filtering reads the original IDs. It cannot create a return or relabel a rejected history."
+  relation retained = judged where keep == 1
+  relation rejected = judged where keep == 0
+  relation retainMass = judged fold by k sum keep as retainedMass
+  relation overlap = retained matching rejected on id
+  fact members = count retained
+  fact discarded = count rejected
+  fact indicatorMass = retainMass.retainedMass
+  fact common = count overlap
+  check common == 0
+  check members == indicatorMass
+  check members + discarded == population
+  check discarded > 0
+end
+
+derive <equation:C:12> as model
+  name "Recount retained Alpha histories"
+  premise "Restrict by lifetime, then select the pending histories. Compare with the original Alpha IDs intersected with the retained set."
+  limit "The numerator alone does not give the retained advantage."
+  relation alphaRetained = retained where alpha == 1
+  relation alphaIntersection = pending matching retained on id
+  fact alphaKept = count alphaRetained
+  fact pendingBoth = count alphaIntersection
+  check alphaKept == pendingBoth
+  check alphaKept == alphaCount
+  observe alphaRetained id parent
+end
+
+derive <equation:C:13> as model
+  name "Recount retained Omega histories"
+  premise "Intersect the certified return set with retained IDs. Account for excluded Omega endpoints separately."
+  limit "A failed lifetime test leaves the original certificate intact. The filtered population may have no Omega member."
+  relation omegaRetained = retained where omega == 1
+  relation omegaIntersection = completed matching retained on id
+  relation omegaExcluded = completed matching rejected on id
+  fact omegaKept = count omegaRetained
+  fact returnedBoth = count omegaIntersection
+  fact droppedReturns = count omegaExcluded
+  check omegaKept == returnedBoth
+  check omegaKept + droppedReturns == omegaCount
+  check droppedReturns > 0
+  observe omegaExcluded id parent
+end
+
+derive <equation:C:14> as model
+  name "Normalize against the retained population"
+  premise "Recount unresolved members as well. Use the size of the surviving family in the denominator."
+  limit "An empty retained set has no normalized advantage. These lifetimes leave a positive proper subset."
+  relation zeroRetained = retained where unresolved == 1
+  fact neutralKept = count zeroRetained
+  calc retainedTotal = alphaKept + omegaKept + neutralKept
+  check retainedTotal == members
+  check retainedTotal > 0
+  check retainedTotal < population
+  calc retainedAdvantage = (alphaKept - omegaKept) / retainedTotal
+  check retainedAdvantage != (alphaKept - omegaKept) / population
+  check retainedAdvantage > advantage
+end
+
+derive <equation:C:16> as conditional
+  name "Average temporal burden before signed cancellation"
+  premise "Return to the unfiltered family. Use the recorded contact as a test channel, its reversed lag for Omega and zero lag for unresolved histories. Sum absolute burdens by ID."
+  limit "The mapping of this separate contact to the crown classes is a comparison model. No pressure measurement of the recurrence tree is implied."
+  given pressure = @contactPressure
+  given leftBips = @contactLeft
+  given rightBips = @contactRight
+  given contactLag = @contactLag
+  check leftBips - rightBips == contactLag
+  relation lagRows = partition calc lag = (alpha - omega) * contactLag
+  relation burdens = lagRows calc cost = pressure * abs(lag)
+  relation aggregates = burdens fold by k count as size sum cost as load sum lag as imbalance
+  fact populationRead = aggregates.size
+  fact burdenSum = aggregates.load
+  fact signedSum = aggregates.imbalance
+  check populationRead == population
+  calc meanBurden = burdenSum / population
+  check meanBurden == pressure * abs(contactLag) * (alphaCount + omegaCount) / population
+  check meanBurden > pressure * abs(signedSum / population)
+  observe burdens id lag cost
+end
+
+// H. Resolve the signed path of the later return found in Appendix C.
+derive <equation:H:01> as native
+  name "Recover the directed word of a committed return"
+  premise "Take the fourth-cut return in the B1 family. Join its ancestor IDs to the original directed edges and fibre tokens in cut order."
+  limit "The two middle events both project to sign zero. Their tokens and IDs still distinguish the structural hinge and the optional dwell."
+  relation traceIds = occurrenceAncestry matching laterReturn on id
+  relation trace = traceIds link occurrences on ancestor=id take k parent before after token sign tip
+  relation positions = trace fold by k count as entries
+  verify positions entries == 1
+  relation openingEdge = trace where k == 1
+  relation closingEdge = trace where tip == 1
+  relation pivotEdge = trace where token == 0_H
+  relation dwellEdge = trace where token == 0_D
+  relation followers = trace where k > 1
+  relation ordered = followers link trace on parent=ancestor take priorHead=after priorK=k
+  relation connected = ordered where before == priorHead
+  verify ordered priorK + 1 == k
+  fact linkedSteps = count connected
+  fact traceLength = count trace
+  check linkedSteps + 1 == traceLength
+  pick openingToken = openingEdge.token
+  pick closingToken = closingEdge.token
+  pick pivotToken = pivotEdge.token
+  pick dwellToken = dwellEdge.token
+  pick outgoingId = openingEdge.ancestor
+  pick pivotId = pivotEdge.ancestor
+  pick waitId = dwellEdge.ancestor
+  pick closingId = closingEdge.ancestor
+  require outgoingId == initialEvent
+  require pivotId == hingeEvent
+  require waitId == presentEvent
+  require closingId == futureEvent
+  require pivotToken != dwellToken
+  record outgoing = Event(outgoingId, openingToken)
+  record pivot = Event(pivotId, pivotToken)
+  record waiting = Event(waitId, dwellToken)
+  record closing = Event(closingId, closingToken)
+  record signedWord = Path(outgoing, pivot, waiting, closing)
+  observe trace k ancestor before after token sign
+end
+
+derive <equation:H:03> as conditional
+  name "Sum one indicator per occupied support cut"
+  premise "On this full trace count the retained start, hinge, pending dwell and returning traversal once each. Use the start and hinge IDs of the recorded certificate."
+  limit "This gives reflected duration under full unit support. A shorter window gives only the visible participation."
+  relation startRole = trace where ancestor == laterReturn.start
+  relation pivotRole = trace where ancestor == laterReturn.hinge
+  relation startFlag = startRole calc outgoingFlag = 1
+  relation pivotFlag = pivotRole calc hingeFlag = 1
+  relation pendingFlag = dwellEdge calc waitingFlag = 1
+  relation readOne = trace zeroLink startFlag on ancestor take outgoingFlag
+  relation readTwo = readOne zeroLink pivotFlag on ancestor take hingeFlag
+  relation readThree = readTwo zeroLink pendingFlag on ancestor take waitingFlag
+  relation indicators = readThree calc occupied = outgoingFlag + hingeFlag + waitingFlag + tip
+  verify indicators occupied == 1
+  relation totals = indicators fold by id sum occupied as duration sum waitingFlag as pendingCuts sum hingeFlag as hingeCuts
+  relation cropped = indicators where k < closingEdge.k
+  relation visible = cropped fold by id sum occupied as duration
+  fact fullSupport = totals.duration
+  fact visibleSupport = visible.duration
+  fact waitingTime = totals.pendingCuts
+  fact hingeTime = totals.hingeCuts
+  fact completedMoves = laterReturn.traversals
+  fact recordedDwell = laterReturn.dwell
+  check waitingTime == recordedDwell
+  check fullSupport == completedMoves + hingeTime + waitingTime
+  check fullSupport == traceLength
+  check visibleSupport + 1 == fullSupport
+  observe indicators k outgoingFlag hingeFlag waitingFlag tip occupied
+end
+
+derive <app:rd:eq:path-support> as model
+  name "Grow direction words and retain the edge shell"
+  premise "Use the 3:4 family from Appendix B with q independent continuations at each of p positions. Count the one-edge shell separately."
+  limit "The declared walk model supplies this cardinality. The observed recurrence tree need not realize every direction word."
+  calc firstLetters = multiplicity
+  calc secondLetters = firstLetters * multiplicity
+  calc thirdLetters = secondLetters * multiplicity
+  calc wordCount = multiplicity ^ coreOrder
+  calc shell = multiplicity
+  calc branchSize = thirdLetters + shell
+  check coreOrder == 3
+  check thirdLetters == wordCount
+  check branchSize - wordCount == firstLetters
+  check branchSize != coreOrder ^ multiplicity + coreOrder
+end
+
+derive <app:rd:eq:single-hinge-return> as conditional
+  name "Reduce symmetric branches at one hinge"
+  premise "Declare equal reflected supports and a unit hinge. Compare the full reduction with a second hinge contribution and with a missing shell."
+  limit "The shortcut applies only to symmetric branch lengths and a single unit hinge. It grants no return certificate."
+  given oneHinge as pos = 1
+  calc outwardBranch = thirdLetters + shell
+  calc returnBranch = multiplicity ^ coreOrder + multiplicity
+  calc reflected = outwardBranch + oneHinge + returnBranch
+  calc shortcut = 2 * branchSize + 1
+  calc repeatedHinge = outwardBranch + 2 * oneHinge + returnBranch
+  check reflected == shortcut
+  check mod(reflected,2) == 1
+  check reflected - (2 * wordCount + oneHinge) == 2 * shell
+  check repeatedHinge != shortcut
+end
+
+// I. Apply the four-step convention only after retrieving the path.
+derive <equation:I:01> as model
+  name "Retain the remainder at every observed index"
+  premise "Use the finite prefix lengths as outer indices. Divide each by four in the nonnegative integers."
+  limit "The divisor is the Appendix I convention. No cut or certificate is scheduled by it."
+  relation levels = occurrences fold by k count as prefixes
+  relation quotients = levels calc blocks = div(k,4)
+  relation remainders = quotients calc tail = mod(k,4)
+  verify remainders k == 4 * blocks + tail
+  verify remainders tail >= 0
+  verify remainders tail < 4
+  relation residues = remainders fold by tail count as occurrencesOfTail
+  fact residueCount = count residues
+  check residueCount == 4
+  observe remainders k blocks tail
+end
+
+derive <equation:I:02> as model
+  name "Read each four-step load from its own ancestry"
+  premise "For each tip on the selected branch count its support links and group the length by fours. Compare with an independent count of its fourth, eighth and later complete positions."
+  limit "The first tip has a positive certificate and zero complete groups. The load counts groups, independent of the reclosure count."
+  relation selectedPaths = occurrenceAncestry matching history on id
+  relation cutPositions = selectedPaths link occurrences on ancestor=id take k
+  relation lengths = cutPositions fold by id count as size
+  relation loadRows = lengths calc load = div(size,4)
+  relation indexedCuts = cutPositions calc tail = mod(k,4)
+  relation exactFours = indexedCuts where tail == 0
+  relation groupCounts = exactFours fold by id count as complete
+  relation loads = loadRows zeroLink groupCounts on id take complete
+  relation atTip = loads link history on id take k phase bip
+  verify atTip size == k
+  verify atTip load == complete
+  relation firstTip = atTip where bip == 0
+  fact firstLoad = firstTip.load
+  fact firstPhase = firstTip.phase
+  check firstLoad < firstPhase
+  observe atTip k id load phase bip
+end
+
+derive <equation:I:04> as conditional
+  name "Separate free ternary words from admitted prefixes"
+  premise "Give each position three independent fibre labels. Extend a word by one letter and compare the free capacity with the B1 census on the same lengths."
+  limit "The raw assignment count ignores history compatibility and the distinction between hinge and optional dwell. It has no admission effect."
+  relation rawWords = levels calc words = 3 ^ k
+  relation priorLevels = rawWords calc nextCut = k + 1
+  relation laterLevels = rawWords where k > 1
+  relation adjacentSizes = laterLevels link priorLevels on k=nextCut take earlier=words
+  verify adjacentSizes words == 3 * earlier
+  relation seedLevel = rawWords where k == 1
+  verify seedLevel words == 3
+  relation finalLevel = rawWords first -k
+  fact freeWords = finalLevel.words
+  fact admitted = finalLevel.prefixes
+  check freeWords == 3 ^ endCut
+  check admitted < freeWords
+  observe rawWords k words prefixes
+end
+
+derive <equation:I:05> as conditional
+  name "Bound compressed path information under scale-limited branching"
+  premise "With a fixed c and at most c t successors per parent at step t, each factor up to n is at most c n. Thus Nₙ ≤ (c n)ⁿ and log₃ Nₙ ≤ n(log₃ c + log₃ n). Check that envelope on the B1 tree."
+  limit "The bound concerns distinguishable path information. This finite test uses the observed maximum branching as c and establishes neither a uniform constant at arbitrary depth nor a runtime bound."
+  relation degrees = occurrences fold by k parent count as branches
+  relation spectrum = degrees fold by branches count as parents
+  relation highest = spectrum first -branches
+  fact coefficient = highest.branches
+  relation allowed = degrees calc maximum = coefficient * k
+  verify allowed branches <= maximum
+  relation envelopes = levels calc bound = (coefficient * k) ^ k
+  verify envelopes prefixes <= bound
+  relation lastEnvelope = envelopes first -k
+  fact finalBound = lastEnvelope.bound
+  calc radius = coefficient * endCut
+  calc ceilingDigits = 1 + min(1,max(0,radius - 3)) + min(1,max(0,radius - 9)) + min(1,max(0,radius - 27))
+  check 3 ^ (ceilingDigits - 1) < radius
+  check radius <= 3 ^ ceilingDigits
+  calc digitBound = endCut * ceilingDigits
+  check finalBound <= 3 ^ digitBound
+  check admitted <= finalBound
+  observe spectrum branches parents
+end
+
+derive <equation:J:01> as model
+  name "Recover the cycle package after projection"
+  premise "Place the declared 3:4 support and its ordered reflection in a field package under neutral reflection. Use an explicit common count window for the two scalar accessors."
+  limit "The field package is a model input here. Clipping its duration cannot change its support or supply a shedding witness."
+  record internalOrder = Branches(outwardBranch, oneHinge, returnBranch)
+  record fieldCycle = CycleAO(tetratrion, internalOrder, interval)
+  part fieldMotif = fieldCycle.1
+  part branchOrder = fieldCycle.2
+  part countWindow = fieldCycle.3
+  part leftSupport = branchOrder.1
+  part middleSupport = branchOrder.2
+  part rightSupport = branchOrder.3
+  part startCut = countWindow.1
+  part stopCut = countWindow.2
+  calc duration = leftSupport + middleSupport + rightSupport
+  calc clip = min(duration,stopCut - startCut)
+  calc overhang = max(0,duration - (stopCut - startCut))
+  check duration == reflected
+  check clip + overhang == duration
+  check clip < duration
+  require fieldMotif == secondFamily
+  record reverseOrder = Branches(rightSupport, middleSupport, leftSupport)
+  record symmetricPackage = CycleAO(fieldMotif, reverseOrder, countWindow)
+  require symmetricPackage == fieldCycle
+end
+
+end

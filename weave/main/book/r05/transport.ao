@@ -1,0 +1,40 @@
+// §5 and Appendix G. Read both ends of every occurrence at one cut.
+// "regions" is the old membership. "changed" is the new membership.
+scope motion
+  observe regions region vertex
+  observe changed region vertex
+  relation incidences = events orient regions
+  observe incidences k region id vertex side inside across
+  relation inside = incidences where inside == 1
+  relation internal = inside where across == 0
+  relation external = inside where across == 1
+  relation bulk = inside fold by k region sum side as divergence
+  relation surface = external fold by k region sum side as boundary
+  relation paired = internal fold by k region sum side as cancelled
+
+  // Same id, two endpoint reads against the old membership. Test the
+  // arrival again on the new membership, including heads that did not move.
+  relation tails = incidences where side == 1
+  relation heads = incidences where side == -1
+  relation endpoints = tails link heads on k region id take after=vertex arrival=inside
+  relation original = endpoints link events on id take before
+  relation present = changed calc member = 1
+  relation admittedRows = original zeroLink present on region after=vertex take admitted=member
+  relation leaves = admittedRows calc departure = inside
+  relation through = leaves calc crossing = departure - arrival
+  relation swept = through calc sweep = admitted - arrival
+  relation passage = swept calc outward = departure - admitted
+  check passage outward == crossing - sweep
+  observe passage k region id before after departure arrival admitted crossing sweep outward
+
+  // The endpoint, internal and cut sums above are independent folds.
+  relation population = passage fold by k region count as count sum crossing as crossing sum sweep as sweep sum outward as outward
+  relation volume = population zeroLink bulk on k region take divergence
+  relation boundaryRows = volume zeroLink surface on k region take boundary
+  relation balance = boundaryRows zeroLink paired on k region take cancelled
+  check balance cancelled == 0
+  check balance divergence == boundary
+  check balance boundary == crossing
+  check balance outward == crossing - sweep
+  observe balance k region count divergence boundary cancelled crossing sweep outward
+end

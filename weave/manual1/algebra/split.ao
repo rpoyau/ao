@@ -1,0 +1,12 @@
+0 ⊢ (B, ∂_T B, (0,1])
+calc B capacity = axes * slots
+calc B innerDelta = middle - low
+calc B outerDelta = high - middle
+calc B retained = innerDelta / capacity
+calc B outbound = 1 - retained
+calc B seatedGivenOutbound = outerDelta / capacity
+calc B openGivenOutbound = 1 - seatedGivenOutbound
+calc B scale = slots * slots
+calc B retainedCount = scale * retained
+calc B seatedCount = scale * outbound * seatedGivenOutbound
+calc B openCount = scale * outbound * openGivenOutbound

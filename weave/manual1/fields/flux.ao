@@ -1,0 +1,5 @@
+0 ⊢ (B, ∂_T B, (0,1])
+calc B memory = outgoing / total
+calc B probability = forward / outgoing
+calc B directed = memory * probability
+calc B flux = directed - reverse / total

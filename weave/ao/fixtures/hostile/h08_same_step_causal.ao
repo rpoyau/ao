@@ -1,0 +1,4 @@
+# Hostile: same-step retention/response (k_contact == k_retain) forbidden
+scope H08: a0 |- (
+    causal { k_contact = 2; k_retain = 2; k_response = 3; };
+)

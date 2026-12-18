@@ -1,0 +1,39 @@
+"""
+Fixture 10 (Task 05 / Gate 12): Moving-Boundary Discrete Stokes Conservation
+(Phi^D_mov = Phi^D_cross - Phi^D_sweep + Phi^D_shedding), Real Asymmetric flux_mat
+Corruption Falsification (PASS 1 != PASS 2), and Unified AdmTarget::Link Binding.
+"""
+
+scope S_mov_stokes: a10 ⊢ (
+    role = BETWEEN;
+
+    owner O_st { scope = 100; anchor = 1000; };
+
+    boundary B_mov: {
+        adm(e1; B_mov) = 1;
+        adm(e2; B_mov) = 1;
+        adm(e3; B_mov) = 1;
+        adm(0_H; B_mov) = 1;
+        adm(0_D; B_mov) = 1;
+        adm(g_a ↔ g_b; B_mov) = 1;
+    };
+
+    boundary B_mov_closed: {
+        adm(e1; B_mov_closed) = 1;
+        adm(g_a ↔ g_b; B_mov_closed) = 0;
+    };
+
+    # 0000 -> 0001 (+1), 0001 -> 0011 (+1), 0011 -> 0111 (-1)
+    walk w_mov owner O_st on B_mov lineage 100 from 0: +eps@e1 ~> +eps@e2 ~> 0_H ~> -eps@e3;
+
+    returns r_mov = (0, 8];
+
+    ! moving_stokes {
+        walk = w_mov;
+        boundary_open = B_mov;
+        boundary_closed = B_mov_closed;
+        region_t = 3;
+        region_t1 = 10;
+        window = (0, 8];
+    };
+)

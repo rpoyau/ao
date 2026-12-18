@@ -1,0 +1,4 @@
+# Hostile: positional arg / at_word / stride forbidden (D3)
+scope H03a: a0 |- (
+    ? bad { x = at_word; };
+)

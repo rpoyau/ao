@@ -1,0 +1,102 @@
+// Read only the five committed ledgers. Ordinals follow length then
+// signed word order. They break ties and never identify a certificate.
+scope returns
+  relation tipsSeen = occurrences where tip == 1
+  relation closed = tipsSeen link readings on id take seal dwell traversals parity phase previous gap opening axis ordinal tail left right whole inTail inA inB
+  relation repeated = closed where bip == 1
+  relation oddDwell = closed where parity == 1
+  fact prefixes = count occurrences
+  fact tips = count tipsSeen
+  fact beats = count repeated
+  fact odd = count oddDwell
+
+  // Rank actual completed prefixes by diversity of their successive gaps.
+  relation inherited = ancestry pairs repeated on ancestor=id take gap
+  relation gaps = inherited fold by id gap count as copies
+  relation rank = gaps fold by id count as diversity sum copies as intervals
+  relation ranked = repeated link rank on id take diversity intervals
+  relation chosen = ranked first -diversity -intervals -k ordinal
+  relation line = ancestry where id == chosen.id
+  relation history = closed matching line on id=ancestor
+  relation originTip = history first k
+  relation beatsSeen = history where bip == 1
+  relation firstBeat = beatsSeen first k
+  relation changed = history where flip == 1
+  observe history k id seal previous phase gap opening dwell bip flip
+  fact width = chosen.k
+  fact firstGap = firstBeat.gap
+  fact lastGap = chosen.gap
+  fact origin = originTip.k
+  fact phase = chosen.phase
+  fact bips = count beatsSeen
+  fact flips = count changed
+
+  // §1 and §2 share a word shape. The two scopes keep distinct events.
+  // A sign projection alone does not certify a return to the same vertex.
+  check signs projected == grammar
+  relation sameWord = signs where projected == 1 and tip == 1 and dwell == chosen.dwell and traversals == chosen.traversals
+  relation primitive = sameWord first ordinal
+  observe primitive k id dwell traversals
+  fact traversals = chosen.traversals
+  fact dwell = chosen.dwell
+
+  // The first tip belongs to phase, but cannot enter either bip set.
+  relation tailTips = history where inTail == 1
+  relation tailOrigins = tailTips where bip == 0
+  relation a = beatsSeen where inA == 1
+  relation b = beatsSeen where inB == 1
+  relation shared = a matching b on seal
+  observe shared k id seal
+  fact leftBips = chosen.left
+  fact rightBips = chosen.right
+  fact sharedBips = count shared
+  fact unionBips = chosen.whole
+  fact windowPhase = count tailTips
+  fact windowBips = chosen.tail
+  fact windowOrigin = count tailOrigins
+
+  // Compare both openings of one previous tip before reading their flips.
+  relation starts = repeated link closed on previous=id take priorOrder=opening priorRank=ordinal
+  relation positive = starts where opening > 0
+  relation negative = starts where opening < 0
+  relation orders = positive pairs negative on k previous dwell traversals axis take other=id otherRank=ordinal opposite=opening otherFlip=flip otherBip=bip
+  relation pair = orders first k priorRank dwell traversals axis ordinal otherRank
+  observe pair previous id other k priorOrder opening opposite flip otherFlip
+  fact previousOrder = pair.priorOrder
+  fact positiveOrder = pair.opening
+  fact negativeOrder = pair.opposite
+  fact positiveFlip = pair.flip
+  fact negativeFlip = pair.otherFlip
+  fact positiveBip = pair.bip
+  fact negativeBip = pair.otherBip
+
+  // Hold the full visible history, signed input and destination fixed.
+  relation alternatives = transition pairs transition on path token after take other=id next=ordinal otherTip=tip otherBip=bip
+  relation disagreements = alternatives where ordinal < next and tip != otherTip
+  relation split = disagreements first k next ordinal
+  observe split k path token after id other tip otherTip bip otherBip
+  fact matchedTipA = split.tip
+  fact matchedTipB = split.otherTip
+  fact matchedBipA = split.bip
+  fact matchedBipB = split.otherBip
+
+  // Require identical previous certificates and retained projections.
+  // The latest traversal's local counter increment stays out of the match.
+  relation prior = retained where priorPhase > 0
+  relation observed = prior link occurrences on id take k path token after tip bip flip
+  relation used = observed calc paired = local - beforeLeg
+  relation equivalent = used pairs used on path token after priorToken priorTip priorBip priorFlip priorPhase certificates lastLeg take other=id next=ordinal otherTip=tip otherBip=bip otherFlip=flip otherUsed=paired
+  relation distinct = equivalent where ordinal < next and tip != otherTip
+  relation common = distinct first k next ordinal
+  observe common k path token after certificates id other tip otherTip bip otherBip flip otherFlip paired otherUsed
+  fact priorPhase = common.priorPhase
+  fact priorEvents = common.priorEvents
+  fact commonTipA = common.tip
+  fact commonTipB = common.otherTip
+  fact commonBipA = common.bip
+  fact commonBipB = common.otherBip
+  fact commonFlipA = common.flip
+  fact commonFlipB = common.otherFlip
+  fact legUsedA = common.paired
+  fact legUsedB = common.otherUsed
+end

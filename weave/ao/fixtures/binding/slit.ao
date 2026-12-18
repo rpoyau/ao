@@ -1,0 +1,19 @@
+0|- incident = 1:2:6
+1|- gA = 1:2:6
+1|- gB = 1:2:6
+1|- gates = (gA -- gB):ring
+2|- outer = gA ++ gB
+bind /incident/sheddic/exo /between/incident
+bind /gA/current /between/left
+bind /gB/current /between/right
+bind /gA/sheddic/exo /between/aout
+bind /gB/sheddic/exo /between/bout
+bind /outer/incoming /between/return
+0 ⊢ (I, ∂_T I, (0,6])
+SheddicPath /between/incident -> /gA/incoming via E2 axis E1
+SheddicPath /between/incident -> /gB/incoming via E2 axis E1
+1 ⊢ (B, ∂_T B, (0,6])
+/between/left ⋈_B /between/right
+/between/left --(RCD)--> /between/right
+SheddicPath /between/aout -> /between/return via E2 axis E1
+SheddicPath /between/bout -> /between/return via E2 axis E1

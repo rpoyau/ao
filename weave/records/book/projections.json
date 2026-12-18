@@ -1,0 +1,473 @@
+{
+  "transition": {
+    "ledger": "transition",
+    "sha256": "0b4865a4fb304bdbf6a1d8e7183ecea590504e69dd6e8a661f3c86d1ff15d32d",
+    "horizon": 8,
+    "prefixes": 681,
+    "terminal_paths": 396,
+    "parents": 285,
+    "terminal_parents": 285,
+    "interpretation": {
+      "equal_children": "Each observed child has unit weight within its own parent.",
+      "equal_terminal_paths": "Each child is weighted by the number of terminal paths through it. Zero-mass parents are excluded.",
+      "matched_flags": "Compare tip, bip and flip after the same next token, without weighting.",
+      "classes": "Partition nonempty parents by cut and fields. For flag tests, also match the next token.",
+      "merged": "Classes containing at least two distinct parent prefixes.",
+      "conflicts": "Merged classes with unequal next projected laws or unequal matched flags.",
+      "limit": "The result applies only to the observed tree. No projection here represents the complete wave and coupling state."
+    },
+    "projections": {
+      "vertex": {
+        "fields": [
+          "vertex"
+        ],
+        "equal_children": {
+          "classes": 18,
+          "merged": 14,
+          "conflicts": 13
+        },
+        "equal_terminal_paths": {
+          "classes": 18,
+          "merged": 14,
+          "conflicts": 13
+        },
+        "matched_flags": {
+          "classes": 74,
+          "merged": 55,
+          "conflicts": 25
+        }
+      },
+      "tagged": {
+        "fields": [
+          "vertex",
+          "token"
+        ],
+        "equal_children": {
+          "classes": 61,
+          "merged": 41,
+          "conflicts": 0
+        },
+        "equal_terminal_paths": {
+          "classes": 61,
+          "merged": 41,
+          "conflicts": 0
+        },
+        "matched_flags": {
+          "classes": 144,
+          "merged": 101,
+          "conflicts": 39
+        }
+      },
+      "counted": {
+        "fields": [
+          "vertex",
+          "token",
+          "flags",
+          "phase"
+        ],
+        "equal_children": {
+          "classes": 103,
+          "merged": 59,
+          "conflicts": 19
+        },
+        "equal_terminal_paths": {
+          "classes": 103,
+          "merged": 59,
+          "conflicts": 19
+        },
+        "matched_flags": {
+          "classes": 235,
+          "merged": 137,
+          "conflicts": 39
+        }
+      },
+      "retained": {
+        "fields": [
+          "vertex",
+          "token",
+          "flags",
+          "phase",
+          "origin_vertex",
+          "last_return_token",
+          "last_traversal_token"
+        ],
+        "equal_children": {
+          "classes": 157,
+          "merged": 64,
+          "conflicts": 0
+        },
+        "equal_terminal_paths": {
+          "classes": 157,
+          "merged": 64,
+          "conflicts": 0
+        },
+        "matched_flags": {
+          "classes": 402,
+          "merged": 162,
+          "conflicts": 0
+        }
+      }
+    },
+    "witness": {
+      "cut": 5,
+      "prior_vertices": [
+        "0000",
+        "0001",
+        "0001",
+        "0011",
+        "0011"
+      ],
+      "prior_token": "0_H",
+      "prior_flags": [
+        0,
+        0,
+        0
+      ],
+      "prior_phase": 0,
+      "next_token": "+2",
+      "next_vertex": "0001",
+      "first": {
+        "word": "+1 0_H +2 0_H",
+        "parent": "2451",
+        "event": "26963",
+        "tip": 0,
+        "bip": 0,
+        "flip": 0
+      },
+      "second": {
+        "word": "+1 0_H -2 0_H",
+        "parent": "2495",
+        "event": "27447",
+        "tip": 1,
+        "bip": 0,
+        "flip": 0
+      }
+    }
+  },
+  "recurrence": {
+    "ledger": "recurrence",
+    "sha256": "d7da1a43fecd12961b597576da2183f171b434dd2bf1bc4dd2e45936c4e42bfc",
+    "horizon": 12,
+    "prefixes": 2730,
+    "terminal_paths": 1365,
+    "parents": 1365,
+    "terminal_parents": 1365,
+    "interpretation": {
+      "equal_children": "Each observed child has unit weight within its own parent.",
+      "equal_terminal_paths": "Each child is weighted by the number of terminal paths through it. Zero-mass parents are excluded.",
+      "matched_flags": "Compare tip, bip and flip after the same next token, without weighting.",
+      "classes": "Partition nonempty parents by cut and fields. For flag tests, also match the next token.",
+      "merged": "Classes containing at least two distinct parent prefixes.",
+      "conflicts": "Merged classes with unequal next projected laws or unequal matched flags.",
+      "limit": "The result applies only to the observed tree. No projection here represents the complete wave and coupling state."
+    },
+    "projections": {
+      "vertex": {
+        "fields": [
+          "vertex"
+        ],
+        "equal_children": {
+          "classes": 20,
+          "merged": 16,
+          "conflicts": 15
+        },
+        "equal_terminal_paths": {
+          "classes": 20,
+          "merged": 16,
+          "conflicts": 15
+        },
+        "matched_flags": {
+          "classes": 71,
+          "merged": 58,
+          "conflicts": 24
+        }
+      },
+      "tagged": {
+        "fields": [
+          "vertex",
+          "token"
+        ],
+        "equal_children": {
+          "classes": 64,
+          "merged": 50,
+          "conflicts": 0
+        },
+        "equal_terminal_paths": {
+          "classes": 64,
+          "merged": 50,
+          "conflicts": 0
+        },
+        "matched_flags": {
+          "classes": 126,
+          "merged": 102,
+          "conflicts": 44
+        }
+      },
+      "counted": {
+        "fields": [
+          "vertex",
+          "token",
+          "flags",
+          "phase"
+        ],
+        "equal_children": {
+          "classes": 152,
+          "merged": 115,
+          "conflicts": 21
+        },
+        "equal_terminal_paths": {
+          "classes": 152,
+          "merged": 115,
+          "conflicts": 21
+        },
+        "matched_flags": {
+          "classes": 286,
+          "merged": 217,
+          "conflicts": 42
+        }
+      },
+      "retained": {
+        "fields": [
+          "vertex",
+          "token",
+          "flags",
+          "phase",
+          "origin_vertex",
+          "last_return_token",
+          "last_traversal_token"
+        ],
+        "equal_children": {
+          "classes": 248,
+          "merged": 163,
+          "conflicts": 6
+        },
+        "equal_terminal_paths": {
+          "classes": 248,
+          "merged": 163,
+          "conflicts": 6
+        },
+        "matched_flags": {
+          "classes": 518,
+          "merged": 341,
+          "conflicts": 6
+        }
+      },
+      "local": {
+        "fields": [
+          "vertex",
+          "token",
+          "flags",
+          "phase",
+          "origin_vertex",
+          "last_return_token",
+          "last_traversal_token",
+          "used"
+        ],
+        "equal_children": {
+          "classes": 272,
+          "merged": 175,
+          "conflicts": 0
+        },
+        "equal_terminal_paths": {
+          "classes": 272,
+          "merged": 175,
+          "conflicts": 0
+        },
+        "matched_flags": {
+          "classes": 574,
+          "merged": 369,
+          "conflicts": 0
+        }
+      }
+    },
+    "witness": {
+      "cut": 11,
+      "prior_vertices": [
+        "0000",
+        "0001",
+        "0001",
+        "0000",
+        "0000",
+        "0001",
+        "0001",
+        "0000",
+        "0000",
+        "0001",
+        "0001"
+      ],
+      "prior_token": "0_H",
+      "prior_flags": [
+        0,
+        0,
+        0
+      ],
+      "prior_phase": 1,
+      "next_token": "-1",
+      "next_vertex": "0000",
+      "first": {
+        "word": "+1 0_H -1 0_H +1 0_H +1 0_H +1 0_H",
+        "parent": "4400852784",
+        "event": "48409380629",
+        "tip": 1,
+        "bip": 1,
+        "flip": 0,
+        "used": 0,
+        "leg": 9,
+        "local_returns": 1,
+        "history": [
+          {
+            "k": 1,
+            "token": "+1",
+            "local": 0,
+            "phase": 0
+          },
+          {
+            "k": 2,
+            "token": "0_H",
+            "local": 0,
+            "phase": 0
+          },
+          {
+            "k": 3,
+            "token": "-1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 4,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 5,
+            "token": "+1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 6,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 7,
+            "token": "+1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 8,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 9,
+            "token": "+1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 10,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 11,
+            "token": "-1",
+            "local": 2,
+            "phase": 2
+          }
+        ]
+      },
+      "second": {
+        "word": "+1 0_H -1 0_H -1 0_H -1 0_H +1 0_H",
+        "parent": "4401502312",
+        "event": "48416525437",
+        "tip": 0,
+        "bip": 0,
+        "flip": 0,
+        "used": 1,
+        "leg": 9,
+        "local_returns": 2,
+        "history": [
+          {
+            "k": 1,
+            "token": "+1",
+            "local": 0,
+            "phase": 0
+          },
+          {
+            "k": 2,
+            "token": "0_H",
+            "local": 0,
+            "phase": 0
+          },
+          {
+            "k": 3,
+            "token": "-1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 4,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 5,
+            "token": "-1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 6,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 7,
+            "token": "-1",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 8,
+            "token": "0_H",
+            "local": 1,
+            "phase": 1
+          },
+          {
+            "k": 9,
+            "token": "+1",
+            "local": 2,
+            "phase": 1
+          },
+          {
+            "k": 10,
+            "token": "0_H",
+            "local": 2,
+            "phase": 1
+          },
+          {
+            "k": 11,
+            "token": "-1",
+            "local": 2,
+            "phase": 1
+          }
+        ]
+      },
+      "prior_certified_events": [
+        "225"
+      ],
+      "origin_vertex": "0000",
+      "last_return_token": "-1",
+      "last_traversal_token": "+1"
+    }
+  }
+}

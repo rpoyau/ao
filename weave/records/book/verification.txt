@@ -1,0 +1,37 @@
+{"concepts":104,"links":141,"anchors":479,"runs":8,"studies":91,"checks":341,"failures":0}
+23ee82a2f5ad0b8d01502ba5946d81f66ceacd19ed7b23411f8dd33b939ed01b  -
+PASS letter 69 Main pages, 56 guide pages, 535 guide links, 684 locations
+PASS a4 62 Main pages, 51 guide pages, 535 guide links, 684 locations
+PASS prefix controls {'rows': {'distinction': 651, 'recurrence': 2730, 'overlap': 2730}, 'selected': '532503831183', 'refusals': 10, 'readMoved': True, 'orderIndependent': True}
+PASS debug/release parity, coverage, DAG, typed reads, committed evidence and refusal controls
+PASS standalone kernel and native book declaration
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.105s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.627s
+
+OK
+PASS 40 exact print inputs, 311 separate displays and active line ranges
+PASS structural refusals and inert native-looking prose
+PASS independently checked local pair totals on 2730 prefixes and all three comparisons
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK
+PASS offline exact arithmetic, vectors, comparison failures, override isolation and refusals
+PASS exact input domains, override order, bounds and target restrictions
+PASS Python and offline JS agree on 91 studies and 341 comparisons
+PASS SymPy concepts=104 links=141 anchors=479 runs=8 studies=91 checks=341 failures=0 calculations=360
+PASS source filters, figure and drawing links, original program export and formula jump
+PASS 238 sheets, retained label, DAG jump, both weights and mobile width
+PASS live native horizon edit, lag refusal, previous result, reset, PDF and POST guards
+PASS verify_main.sh (prefix, reclosure, overlap, JIT and publication controls)
+PASS verify_manual1.sh (debug, release and isolated Rust build)
+PASS original 62 A4 pages, identical extracted text and 72 dpi raster digests
+PASS all original native output hashes and 42 original study results
+PASS aod-lint strict on main.typ and identical Weave 04 digest

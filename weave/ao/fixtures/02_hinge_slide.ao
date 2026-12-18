@@ -1,0 +1,42 @@
+"""
+Fixture 02 (R01): Admissibility-Driven Dwell-Block 3 -> 2 Hinge Slide on Live BlindNode (Gate 2).
+Running the IDENTICAL dwell-attempting walk under B_open (adm(0_D) = 1) vs.
+B_dwell_blocked (adm(0_D) = 0) genuinely alters live BlindNode trajectories and projects
+[1/3, 1/3, 1/3] -> [1/2, 0/1, 1/2] with zero core branches.
+"""
+
+scope S_hinge_slide: a1 ⊢ (
+    role = SELF;
+
+    owner O_slide { scope = 2; anchor = 20; };
+
+    boundary B_open: {
+        adm(e1; B_open) = 1;
+        adm(0_H; B_open) = 1;
+        adm(0_D; B_open) = 1;
+        w(-eps; B_open) = 1;
+        w(0_D; B_open) = 1;
+        w(+eps; B_open) = 1;
+    };
+
+    boundary B_dwell_blocked: {
+        adm(e1; B_dwell_blocked) = 1;
+        adm(0_H; B_dwell_blocked) = 1;
+        adm(0_D; B_dwell_blocked) = 0;
+        w(-eps; B_dwell_blocked) = 1;
+        w(0_D; B_dwell_blocked) = 1;
+        w(+eps; B_dwell_blocked) = 1;
+    };
+
+    # IDENTICAL attempted step stream on two different boundaries:
+    # B_open commits 2 dwells (m = 2, RD = 5); B_dwell_blocked blocks both dwells (m = 0, RD = 3, blocked = 2)!
+    walk w_on_open owner O_slide on B_open lineage 10 from 0: +eps@e1 ~> 0_H ~> 0_D ~> 0_D ~> -eps@e1;
+    walk w_on_blocked owner O_slide on B_dwell_blocked lineage 10 from 0: +eps@e1 ~> 0_H ~> 0_D ~> 0_D ~> -eps@e1;
+
+    ? hinge_slide {
+        open = B_open;
+        blocked = B_dwell_blocked;
+        walk_open = w_on_open;
+        walk_blocked = w_on_blocked;
+    };
+)

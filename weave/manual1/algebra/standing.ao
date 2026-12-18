@@ -1,0 +1,4 @@
+0 ⊢ (B, ∂_T B, (0,6])
+calc B branchDuration = 2 * (walks + shell) + 1
+calc B pressure = count * weight * min(branchDuration, width)
+calc B pending = count * weight * max(0, branchDuration - width)

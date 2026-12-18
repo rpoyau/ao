@@ -1,0 +1,10 @@
+0 ⊢ (B, ∂_T B, (0,7])
+calc B Pi = walks + shell
+calc B duration = 2 * Pi + 1
+calc B participation = min(duration, width)
+calc B pressure = weight * participation
+calc B pending = weight * max(0, duration - width)
+calc B residual = pressure - cost
+calc B surplus = max(0, residual)
+calc B supportPressure = (p + q) * participation
+calc B supportPending = (p + q) * (duration - participation)

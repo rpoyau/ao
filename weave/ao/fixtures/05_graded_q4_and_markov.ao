@@ -1,0 +1,53 @@
+"""
+Fixture 05 (R01): Emergent Cross-Octave Q4 Markov Quotient (Gate 617, TV = 37/288),
+6-Level Graded Q4 Injectivity, Non-Vacuous Passive Observe Sink (V04 = 304),
+and Trace-Derived Linear Single-Use Settlement Permits (Gates 2 & 6).
+"""
+
+scope S_markov_permit: a4 ⊢ (
+    role = SELF;
+
+    owner O_mp { scope = 40; anchor = 400; };
+
+    boundary B_markov: {
+        adm(e1; B_markov) = 1;
+        adm(e2; B_markov) = 1;
+        adm(e3; B_markov) = 1;
+        adm(e4; B_markov) = 1;
+        adm(0_H; B_markov) = 1;
+        adm(0_D; B_markov) = 1;
+    };
+
+    walk w_ancestry owner O_mp on B_markov lineage 40 from 0: +eps@e1 ~> +eps@e2 ~> 0_H ~> -eps@e2 ~> -eps@e1;
+
+    # Real committed 9-active-edge trace yielding P=27, C_close=18 -> trace-derived X_shedding = 9!
+    walk w_shed_source owner O_mp on B_markov lineage 41 from 0:
+        +eps@e1 ~> -eps@e1 ~> +eps@e2 ~> -eps@e2 ~>
+        +eps@e3 ~> -eps@e3 ~> +eps@e4 ~> -eps@e4 ~> -eps@e1;
+
+    returns r_markov = (0, 12];
+    causal { k_contact = 1; k_retain = 2; k_response = 4; };
+    admit_prefix pref_m @ 1;
+
+    permit P_issue_77 {
+        issue = 77;
+        owner = S_markov_permit;
+        lineage = 41;
+        burden = 9;
+        cut = 4;
+    };
+
+    # Surplus derived directly from committed w_shed_source window clip (zero hardcoded X_shedding = 9!)
+    settle pkt_shed_out {
+        permit = P_issue_77;
+        from_clip_walk = w_shed_source;
+        clip_width = 9;
+        grant = 18;
+    };
+
+    observe passive_markov_view <= Phi_D;
+
+    ? graded_q4 { levels = 6; };
+    ? markov_quotient { steps = 4; check_bare_0011 = 1; };
+    ! permit_audit { permit = P_issue_77; walk = w_shed_source; clip_width = 9; grant = 18; };
+)

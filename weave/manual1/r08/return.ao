@@ -1,0 +1,58 @@
+// Which information survives projection to a vertex?
+scope transition
+  relation children = events where k > 1
+  relation edges = children link events on parent=id take prior=token
+
+  // Find the earliest matched input with both return outcomes.
+  relation groups = edges fold by k path prior token after count as size sum tip as hits
+  relation returned = groups where hits > 0
+  relation split = returned where hits < size
+  relation firstSplit = split first k path prior token after
+  relation pair = edges matching firstSplit on k path prior token after
+  observe firstSplit k path prior token after size hits
+  observe pair id parent token tip
+  relation lineage = ancestry matching pair on id
+  relation trace = lineage link events on ancestor=id take k token before after tip bip flip
+  observe trace id k token before after tip bip flip
+
+  // Give each child equal mass within its own family.
+  relation marked = edges mark after as site 0000=x 0001=y
+  relation terms = marked calc certified = site * tip
+  relation families = terms fold by k parent before prior count as n sum site as G sum certified as W
+  relation laws = families calc P = G / n
+  relation reads = laws calc Q = W / n
+  relation shown = reads matching pair on parent
+  observe shown parent n G W P Q
+
+  // Ask whether the mismatch also survives summing over the children.
+  relation matched = pair link reads on parent take P Q
+  relation yes = matched where tip == 1
+  relation no = matched where tip == 0
+  relation comparison = yes pairs no on k path prior token after take otherP=P otherQ=Q
+  check comparison P == otherP
+  check comparison Q != otherQ
+
+  // Collect again by destination and check both polynomials.
+  relation counts = terms fold by parent after site count as m sum tip as successes
+  relation supports = counts link families on parent take k before prior n
+  relation rows = supports calc p = m / n
+  relation flows = rows calc q = successes / n
+  relation arrivals = flows calc term = site * p
+  relation receipts = arrivals calc certifiedTerm = site * q
+  relation sums = receipts fold by parent sum p as mass sum term as total sum certifiedTerm as kept
+  relation checked = sums link reads on parent take P Q
+  check checked mass == 1
+  check checked total == P
+  check checked kept == Q
+  check receipts q <= p
+  check receipts p > 0
+  relation conditional = receipts calc givenArrival = q / p
+  check conditional givenArrival == successes / m
+  relation sample = conditional matching pair on parent
+  observe sample parent after m successes p q givenArrival
+
+  // Test the projection against every represented parent.
+  audit vertex = supports by k before across parent at after compare m / n
+  audit tagged = supports by k before prior across parent at after compare m / n
+  audit flags = edges by k path prior token after across parent compare tip
+end

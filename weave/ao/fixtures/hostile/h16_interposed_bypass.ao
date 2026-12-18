@@ -1,0 +1,5 @@
+# Hostile: inner chamber attempting direct bypass around outer containment shell forbidden
+scope H16: a0 |- (
+    mount /chamber => inner_chamber;
+    bypass_outer { path = /host/direct_escape; };
+)
